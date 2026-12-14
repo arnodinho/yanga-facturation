@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Génère les pages pays (logiciel-facturation-<pays>/index.html) et sitemap.xml.
+"""Génère les pages pays (logiciel-facturation-<pays>/index.html), 404.html et sitemap.xml.
 
 Le style, l'en-tête et le pied de page sont repris de index.html : relancer ce script
 après toute modification de ces parties de la page d'accueil.
@@ -36,7 +36,7 @@ PAYS = [
          tva="Le taux général de 19,25 % (17,5 % de TVA et 10 % de centimes additionnels communaux) est proposé à la création de votre entreprise. Vous l'activez après validation par votre comptable.",
          ids="Le NIU de votre entreprise est exigé pour valider une facture : aucune facture ne part sans lui.",
          ops=["MTN", "ORANGE"], pawapay=True),
-    dict(slug="cote-divoire", nom="Côte d'Ivoire", dans="en Côte d'Ivoire", adj="ivoiriennes", zone="UEMOA", dev="XOF",
+    dict(slug="cote-divoire", nom="Côte d'Ivoire", dans="en Côte d'Ivoire", adj="ivoiriennes", zone="UEMOA", dev="XOF", art="la ",
          villes=("Abidjan", "Bouaké"), id=("NCC", "Numéro de compte contribuable"),
          tva="Vous créez vos taux de TVA, dont le taux normal de 18 %, et les appliquez ligne par ligne.",
          ids=None, ops=["ORANGE", "MTN", "MOOV", "WAVE"], pawapay=True),
@@ -69,6 +69,26 @@ PAYS = [
          villes=("Ouagadougou", "Bobo-Dioulasso"), id=("IFU", "Identifiant financier unique"),
          tva="Vous créez vos taux de TVA, dont le taux normal de 18 %, et les appliquez ligne par ligne.",
          ids=None, ops=["ORANGE", "MOOV"], pawapay=False),
+    dict(slug="congo", nom="Congo", dans="au Congo", adj="congolaises", zone="CEMAC", dev="XAF",
+         villes=("Brazzaville", "Pointe-Noire"), id=("NIU", "Numéro d'identifiant unique"),
+         tva="Les taux de 18 % et 5 % sont proposés à la création de votre entreprise, ainsi que les centimes additionnels de 5 % du montant de TVA et le timbre fiscal de 1 300 FCFA par page de facture. Vous les activez après validation par votre comptable.",
+         ids=None, ops=["MTN", "AIRTEL"], pawapay=True),
+    dict(slug="tchad", nom="Tchad", dans="au Tchad", adj="tchadiennes", zone="CEMAC", dev="XAF",
+         villes=("N'Djamena", "Moundou"), id=("NIF", "Numéro d'identification fiscale"),
+         tva="Le taux normal de 18 % est proposé à la création de votre entreprise. Vous l'activez après validation par votre comptable.",
+         ids=None, ops=["AIRTEL", "MOOV"], pawapay=False),
+    dict(slug="centrafrique", nom="Centrafrique", dans="en Centrafrique", adj="centrafricaines", zone="CEMAC", dev="XAF",
+         villes=("Bangui", "Bimbo"), id=("NIF", "Numéro d'identification fiscale"),
+         tva="Le taux général de 19 % est proposé à la création de votre entreprise. Vous l'activez après validation par votre comptable.",
+         ids=None, ops=["ORANGE"], pawapay=False, art="la "),
+    dict(slug="guinee-equatoriale", nom="Guinée équatoriale", dans="en Guinée équatoriale", adj="équato-guinéennes",
+         zone="CEMAC", dev="XAF", villes=("Malabo", "Bata"), id=("NIF", "Numéro d'identification fiscale"),
+         tva="Le taux de 15 % est proposé à la création de votre entreprise. Vous l'activez après validation par votre comptable.",
+         ids=None, ops=[], pawapay=False, art="la "),
+    dict(slug="guinee-bissau", nom="Guinée-Bissau", dans="en Guinée-Bissau", adj="bissau-guinéennes", zone="UEMOA", dev="XOF",
+         villes=("Bissau", "Bafatá"), id=("NIF", "Numéro d'identification fiscale"),
+         tva="Vous créez vos taux de TVA et les appliquez ligne par ligne.",
+         ids=None, ops=["ORANGE", "MTN"], pawapay=False, art="la "),
 ]
 ZONES = {
     "CEMAC": "la CEMAC (franc CFA BEAC)",
@@ -125,6 +145,8 @@ def absolu(fragment):
 
 def liste_ops(codes):
     noms = [OPS[c] for c in codes]
+    if not noms:
+        return ""
     return noms[0] if len(noms) == 1 else ", ".join(noms[:-1]) + " et " + noms[-1]
 
 
@@ -135,7 +157,7 @@ def page(p, style, entete, pied, script):
     v1, v2 = p["villes"]
     titre = f"Logiciel de facturation {p['dans']} | Yanga Facturation"
     desc = (f"Facturez {p['dans']} en FCFA : devis et factures avec votre {sigle}, envoi WhatsApp, "
-            f"mobile money, stock et comptabilité SYSCOHADA. Essai gratuit.")
+            f"{'mobile money' if p['ops'] else 'suivi des paiements'}, stock et comptabilité SYSCOHADA. Essai gratuit.")
     if p["pawapay"]:
         abo = f"Votre abonnement se règle par mobile money : {ops}."
         abo_court = f"Mobile money ({ops})"
@@ -148,9 +170,12 @@ def page(p, style, entete, pied, script):
          f"et la comptabilité suit le plan SYSCOHADA de l'OHADA. {p['tva']}"),
         (f"Comment payer mon abonnement {p['dans']} ?",
          abo + " Les formules Essentiel et Pro coûtent 6 000 et 15 000 FCFA par mois, et l'abonnement annuel vaut dix mois."),
-        ("Mes clients peuvent-ils me payer par mobile money ?",
-         f"Oui. Vous enregistrez chaque paiement reçu avec son mode de règlement ({ops}, espèces, virement, chèque ou carte), "
-         "et la facture passe en payée ou partiellement payée."),
+        (("Mes clients peuvent-ils me payer par mobile money ?",
+          f"Oui. Vous enregistrez chaque paiement reçu avec son mode de règlement ({ops}, espèces, virement, chèque ou carte), "
+          "et la facture passe en payée ou partiellement payée.") if ops else
+         ("Comment suivre les paiements de mes clients ?",
+          "Vous enregistrez chaque paiement reçu avec son mode de règlement (espèces, virement, chèque ou carte), "
+          "et la facture passe en payée ou partiellement payée.")),
         ("Faut-il un ordinateur ?",
          "Non. Yanga Facturation fonctionne d'abord sur le téléphone : vous créez la facture, l'envoyez par WhatsApp "
          "et enregistrez le paiement depuis votre smartphone."),
@@ -165,6 +190,14 @@ def page(p, style, entete, pied, script):
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in faq]},
     ]}
+    if ops:
+        suivi = f"à suivre les paiements {ops}"
+        fiche_pay = f"{ops}, espèces, virement"
+        fact_pay = f'<p class="k">Mobile money</p><h3>{esc(ops)}</h3><p>Chaque paiement reçu est enregistré avec son opérateur, et la facture passe en payée ou partiellement payée.</p>'
+    else:
+        suivi = "à suivre les paiements de vos clients"
+        fiche_pay = "Espèces, virement, chèque, carte"
+        fact_pay = '<p class="k">Paiements</p><h3>Chaque encaissement suivi</h3><p>Espèces, virement, chèque ou carte : chaque paiement reçu est enregistré, et la facture passe en payée ou partiellement payée.</p>'
     ids_txt = p["ids"] or f"Votre {sigle} et votre RCCM figurent sur chaque document, avec ceux de vos clients professionnels."
     return f"""<!DOCTYPE html>
 <html lang="fr">
@@ -207,7 +240,7 @@ def page(p, style, entete, pied, script):
       <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › {esc(p['nom'])}</nav>
       <p class="chip"><i></i>{esc(p['nom'])} · {p['zone']} · FCFA ({p['dev']})</p>
       <h1>Le logiciel de facturation des entreprises {esc(p['adj'])}.</h1>
-      <p class="lead">De {esc(v1)} à {esc(v2)}, Yanga Facturation vous aide à créer vos devis et factures en FCFA, à les envoyer par WhatsApp et à suivre les paiements {esc(ops)}, depuis votre téléphone.</p>
+      <p class="lead">De {esc(v1)} à {esc(v2)}, Yanga Facturation vous aide à créer vos devis et factures en FCFA, à les envoyer par WhatsApp et {esc(suivi)}, depuis votre téléphone.</p>
       <div class="cta">
         <a class="btn pri" href="{APP}/inscription">Essayer gratuitement</a>
         <a class="btn sec" href="#tarifs">Voir les tarifs</a>
@@ -220,7 +253,7 @@ def page(p, style, entete, pied, script):
         <div><dt>Monnaie</dt><dd>Franc CFA ({p['dev']}), sans centimes</dd></div>
         <div><dt>Identifiants</dt><dd>RCCM et {sigle}</dd></div>
         <div><dt>Comptabilité</dt><dd>Plan SYSCOHADA</dd></div>
-        <div><dt>Paiements clients</dt><dd>{esc(ops)}, espèces, virement</dd></div>
+        <div><dt>Paiements clients</dt><dd>{esc(fiche_pay)}</dd></div>
         <div><dt>Abonnement</dt><dd>{esc(abo_court)}</dd></div>
       </dl>
     </aside>
@@ -229,13 +262,13 @@ def page(p, style, entete, pied, script):
 
 <section class="band">
   <div class="wrap">
-    <div class="head"><h2>Des factures prêtes pour {esc(("la " if p['slug'] == "cote-divoire" else "le ") + p['nom'])}.</h2>
+    <div class="head"><h2>Des factures prêtes pour {esc(p.get('art', 'le ') + p['nom'])}.</h2>
       <p class="lead">Les réglages de votre pays sont appliqués dès la création de votre entreprise.</p></div>
     <div class="facts">
       <div class="fact"><p class="k">Monnaie</p><h3>Montants en FCFA</h3><p>Tous vos documents sont en francs CFA de {ZONES[p['zone']]}, arrondis au franc, sans centimes.</p></div>
       <div class="fact"><p class="k">{sigle}</p><h3>{esc(libelle)}</h3><p>{esc(ids_txt)} La numérotation des factures est continue, sans trou.</p></div>
       <div class="fact"><p class="k">TVA</p><h3>Vos taux, ligne par ligne</h3><p>{esc(p['tva'])}</p></div>
-      <div class="fact"><p class="k">Mobile money</p><h3>{esc(ops)}</h3><p>Chaque paiement reçu est enregistré avec son opérateur, et la facture passe en payée ou partiellement payée.</p></div>
+      <div class="fact">{fact_pay}</div>
     </div>
   </div>
 </section>
@@ -288,7 +321,7 @@ def page(p, style, entete, pied, script):
 </section>
 
 <section class="band final">
-  <img decoding="async" src="/img/pagnes.jpg" alt="Pagnes en tissu wax colorés" loading="lazy">
+  <img decoding="async" src="/img/pagnes.webp" srcset="/img/pagnes-640.webp 640w, /img/pagnes.webp 1000w" sizes="100vw" alt="Pagnes en tissu wax colorés" loading="lazy">
   <div class="wrap">
     <h2>Envoyez votre première facture aujourd'hui.</h2>
     <p class="lead">Deux mois de formule Essentiel offerts, puis une formule gratuite pour toujours.</p>
@@ -296,6 +329,60 @@ def page(p, style, entete, pied, script):
       <a class="btn pri" href="{APP}/inscription">Créer mon compte</a>
       <a class="btn sec" href="{APP}/connexion">J'ai déjà un compte</a>
     </div>
+  </div>
+</section>
+</main>
+
+{pied}
+
+<script>
+{script}
+</script>
+</body>
+</html>
+"""
+
+
+def page_404(style, entete, pied, script):
+    liens = "\n".join(f'      <li><a href="/logiciel-facturation-{q["slug"]}/">{esc(q["nom"])}</a></li>' for q in PAYS)
+    return f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable | Yanga Facturation</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1b4c">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{style.replace('</style>', CSS_PAGE + '.e404 .big-n{margin-bottom:12px}</style>')}
+</head>
+<body>
+
+{entete}
+
+<main>
+<section class="band hero e404">
+  <div class="wrap" style="display:block">
+    <p class="big-n">404</p>
+    <h1>Cette page n'existe pas.</h1>
+    <p class="lead">Le lien est peut-être ancien ou mal recopié. Revenez à l'accueil, ou choisissez votre pays.</p>
+    <div class="cta">
+      <a class="btn pri" href="/">Retour à l'accueil</a>
+      <a class="btn sec" href="{APP}/connexion">Se connecter à l'application</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>Yanga Facturation dans votre pays.</h2></div>
+    <ul class="autres">
+{liens}
+    </ul>
   </div>
 </section>
 </main>
@@ -321,19 +408,20 @@ def main():
         d = RACINE / f"logiciel-facturation-{p['slug']}"
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(page(p, style, entete, pied, script))
+    (RACINE / "404.html").write_text(page_404(style, entete, pied, script))
     jour = date.today().isoformat()
     urls = [f"""  <url>
     <loc>{SITE}</loc>
     <lastmod>{jour}</lastmod>
     <image:image><image:loc>{SITE}og-image.jpg</image:loc></image:image>
-    <image:image><image:loc>{SITE}img/app-desktop.jpg</image:loc></image:image>
-    <image:image><image:loc>{SITE}img/app-mobile.jpg</image:loc></image:image>
+    <image:image><image:loc>{SITE}img/app-desktop.webp</image:loc></image:image>
+    <image:image><image:loc>{SITE}img/app-mobile.webp</image:loc></image:image>
   </url>"""] + [f"  <url>\n    <loc>{SITE}logiciel-facturation-{p['slug']}/</loc>\n    <lastmod>{jour}</lastmod>\n  </url>" for p in PAYS]
     (RACINE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(urls) + "\n</urlset>\n")
-    print(f"{len(PAYS)} pages pays et sitemap.xml générés")
+    print(f"{len(PAYS)} pages pays, 404.html et sitemap.xml générés")
 
 
 if __name__ == "__main__":

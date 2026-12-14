@@ -4,8 +4,8 @@
     <loc>https://www.yanga-facturation.com/</loc>
     <lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://www.yanga-facturation.com/og-image.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yanga-facturation.com/img/app-desktop.jpg</image:loc></image:image>
-    <image:image><image:loc>https://www.yanga-facturation.com/img/app-mobile.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.yanga-facturation.com/img/app-desktop.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.yanga-facturation.com/img/app-mobile.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.yanga-facturation.com/logiciel-facturation-cameroun/</loc>
@@ -41,6 +41,26 @@
   </url>
   <url>
     <loc>https://www.yanga-facturation.com/logiciel-facturation-burkina-faso/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://www.yanga-facturation.com/logiciel-facturation-congo/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://www.yanga-facturation.com/logiciel-facturation-tchad/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://www.yanga-facturation.com/logiciel-facturation-centrafrique/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://www.yanga-facturation.com/logiciel-facturation-guinee-equatoriale/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://www.yanga-facturation.com/logiciel-facturation-guinee-bissau/</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>
