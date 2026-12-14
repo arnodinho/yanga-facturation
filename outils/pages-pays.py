@@ -625,9 +625,9 @@ EDITEUR = {
 def page_apropos(style, entete, pied, script):
     e = EDITEUR
     url = f"{SITE}a-propos/"
-    titre = "À propos de Yanga Facturation | Logiciel de facturation pour l'Afrique"
-    desc = ("Yanga Facturation, logiciel de facturation en ligne pour les TPE et PME de l'UEMOA et de la CEMAC, "
-            "est édité par YANGA CONSULTING (Paris). Mission, engagements et informations légales.")
+    titre = "À propos | Yanga Facturation, logiciel de facturation"
+    desc = ("Yanga Facturation, logiciel de facturation des TPE et PME de l'UEMOA et de la CEMAC, "
+            "est édité par YANGA CONSULTING. Mission, engagements et mentions légales.")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "AboutPage", "@id": url, "url": url, "name": titre, "description": desc, "inLanguage": "fr",
          "isPartOf": {"@id": SITE + "#site"}, "about": {"@id": SITE + "#org"}},

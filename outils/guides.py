@@ -90,6 +90,7 @@ AVERTISSEMENT = ('<div class="encart"><p><b>À savoir.</b> Ce guide donne des re
 # ---------------------------------------------------------------------------------------------------------------
 GUIDE_MENTIONS = dict(
     slug="mentions-obligatoires-facture-cameroun",
+    titre_court="Mentions obligatoires d'une facture au Cameroun",
     titre="Mentions obligatoires d'une facture au Cameroun : la liste complète",
     court="Mentions obligatoires d'une facture au Cameroun",
     cat="Cameroun · Facturation",
@@ -282,6 +283,7 @@ GUIDE_SYSCOHADA = dict(
 # ---------------------------------------------------------------------------------------------------------------
 GUIDE_MOMO = dict(
     slug="encaisser-paiements-mobile-money",
+    titre_court="Encaisser par mobile money : le guide des entreprises",
     titre="Encaisser les paiements par mobile money : le guide pour les entreprises",
     court="Encaisser les paiements par mobile money",
     cat="Paiements · Mobile money",
@@ -462,6 +464,7 @@ GUIDE_BENIN = dict(
 # ---------------------------------------------------------------------------------------------------------------
 GUIDE_FNE = dict(
     slug="facture-normalisee-electronique-fne-cote-divoire",
+    titre_court="FNE en Côte d'Ivoire : la facture normalisée électronique",
     titre="FNE en Côte d'Ivoire : la facture normalisée électronique expliquée",
     court="La FNE en Côte d'Ivoire",
     cat="Côte d'Ivoire · Facturation",
@@ -530,6 +533,7 @@ GUIDE_FNE = dict(
 # ---------------------------------------------------------------------------------------------------------------
 GUIDE_FEC_BF = dict(
     slug="facture-electronique-certifiee-burkina-faso",
+    titre_court="Facture électronique certifiée au Burkina Faso dès 2027",
     titre="FEC au Burkina Faso : la facture électronique certifiée dès 2027",
     court="La FEC au Burkina Faso",
     cat="Burkina Faso · Facturation",
@@ -684,6 +688,7 @@ GUIDE_TOGO = dict(
 # ---------------------------------------------------------------------------------------------------------------
 GUIDE_MALI = dict(
     slug="facture-normalisee-mali",
+    titre_court="Facture normalisée au Mali : hologramme et mentions",
     titre="Facture normalisée au Mali : hologramme, mentions et obligations",
     court="La facture normalisée au Mali",
     cat="Mali · Facturation",
@@ -830,6 +835,7 @@ GUIDE_NIGER = dict(
 # ---------------------------------------------------------------------------------------------------------------
 GUIDE_GW = dict(
     slug="facturation-guinee-bissau-kontaktu",
+    titre_court="Facturer en Guinée-Bissau : système DGCI et Kontaktu",
     titre="Facturer en Guinée-Bissau : le système de la DGCI et Kontaktu",
     court="Facturer en Guinée-Bissau",
     cat="Guinée-Bissau · Facturation",
@@ -920,6 +926,7 @@ GUIDE_GW = dict(
 # ---------------------------------------------------------------------------------------------------------------
 GUIDE_TCHAD = dict(
     slug="facture-electronique-normalisee-fen-tchad",
+    titre_court="FEN au Tchad : la facture électronique normalisée",
     titre="FEN au Tchad : la facture électronique normalisée expliquée",
     court="La FEN au Tchad",
     cat="Tchad · Facturation",
@@ -982,11 +989,12 @@ GUIDE_TCHAD = dict(
 # ---------------------------------------------------------------------------------------------------------------
 GUIDE_GABON = dict(
     slug="facture-electronique-normalisee-gabon",
+    titre_court="Facture électronique normalisée au Gabon : la loi 2026",
     titre="Facture électronique normalisée au Gabon : ce que dit la loi de 2026",
     court="La facture électronique au Gabon",
     cat="Gabon · Facturation",
     desc=("Gabon : facture électronique normalisée de la loi de finances 2026, entreprises concernées, déduction "
-          "de la TVA et des charges, logiciels homologués et sanctions."),
+          "de la TVA, logiciels homologués et sanctions."),
     lead=("Depuis la loi de finances 2026, les entreprises gabonaises doivent émettre des factures électroniques "
           "normalisées avec un dispositif homologué par la DGI. Ce qui change pour vous et vos clients."),
     photo=("bureau", "Deux professionnelles souriantes avec leurs ordinateurs portables"),
@@ -1051,6 +1059,7 @@ GUIDE_GABON = dict(
 # ---------------------------------------------------------------------------------------------------------------
 GUIDE_CONGO = dict(
     slug="facture-electronique-certifiee-congo-sfec",
+    titre_court="Facture électronique certifiée au Congo : le SFEC",
     titre="Facture électronique certifiée au Congo : le SFEC expliqué",
     court="Le SFEC au Congo",
     cat="Congo · Facturation",
@@ -1193,7 +1202,10 @@ def _carte(g):
 def page_guide(g, c, operateurs_html):
     SITE = c["SITE"]
     url = f"{SITE}guides/{g['slug']}/"
-    titre = g["titre"] if len(g["titre"]) > 55 else f"{g['titre']} | Yanga Facturation"
+    # <title> : version courte si besoin (Google coupe vers 60-65 caractères), marque ajoutée si elle tient
+    titre = g.get("titre_court", g["titre"])
+    if len(titre) + len(" | Yanga Facturation") <= 65:
+        titre += " | Yanga Facturation"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "@id": url + "#article", "headline": g["titre"], "description": g["desc"],
          "inLanguage": "fr", "datePublished": PUBLIE, "dateModified": PUBLIE, "mainEntityOfPage": url,
