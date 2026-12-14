@@ -122,6 +122,17 @@ ZONES = {
     "UEMOA": "l'UEMOA (franc CFA BCEAO)",
 }
 
+CSS_APROPOS = """
+.ap-2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+.ap-txt{display:grid;gap:16px;font-size:18px;color:var(--muted)}
+.ap-txt a{color:inherit}
+.ap-dl{margin:0;display:grid}
+.ap-dl div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ap-dl dt{color:var(--muted)}
+.ap-dl dd{margin:0;font-weight:600}
+@media(max-width:800px){.ap-2{grid-template-columns:minmax(0,1fr);gap:24px}.ap-dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+"""
+
 CSS_PAGE = """
 /* Pages pays */
 @media(min-width:901px){.ph-hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
@@ -463,6 +474,154 @@ def page_404(style, entete, pied, script):
 """
 
 
+# Informations de l'éditeur : reprises des mentions légales de l'application (../invoices, web/src/legal/*.md)
+EDITEUR = {
+    "societe": "YANGA CONSULTING",
+    "forme": "EURL au capital de 1 000 euros",
+    "rue": "14 rue Bausset", "cp": "75015", "ville": "Paris", "pays": "France",
+    "rcs": "RCS Paris 883 971 236", "siret": "883 971 236 00020", "tva": "FR68883971236",
+    "directeur": "Arnaud YANGA-ESSO",
+    "contact_editeur": "contact@yanga-consulting.com",
+    "contact": "contact@yanga-facturation.com",
+}
+
+
+def page_apropos(style, entete, pied, script):
+    e = EDITEUR
+    url = f"{SITE}a-propos/"
+    titre = "À propos de Yanga Facturation | Logiciel de facturation pour l'Afrique"
+    desc = ("Yanga Facturation, logiciel de facturation en ligne pour les TPE et PME de l'UEMOA et de la CEMAC, "
+            "est édité par YANGA CONSULTING (Paris). Mission, engagements et informations légales.")
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "AboutPage", "@id": url, "url": url, "name": titre, "description": desc, "inLanguage": "fr",
+         "isPartOf": {"@id": SITE + "#site"}, "about": {"@id": SITE + "#org"}},
+        {"@type": "Organization", "@id": SITE + "#org", "name": "Yanga | Facturation", "alternateName": "Yanga Facturation",
+         "legalName": e["societe"], "url": SITE, "logo": SITE + "icon-512.png", "email": e["contact"], "vatID": e["tva"],
+         "identifier": {"@type": "PropertyValue", "propertyID": "SIRET", "value": e["siret"].replace(" ", "")},
+         "address": {"@type": "PostalAddress", "streetAddress": e["rue"], "postalCode": e["cp"],
+                     "addressLocality": e["ville"], "addressCountry": "FR"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": "À propos", "item": url}]},
+    ]}
+    pays = ", ".join(f'<a href="/logiciel-facturation-{q["slug"]}/">{esc(q["nom"])}</a>' for q in PAYS)
+    return f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(titre)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="theme-color" content="#0f1b4c">
+<link rel="canonical" href="{url}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Yanga | Facturation">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="À propos de Yanga Facturation">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{SITE}og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}og-image.jpg">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{style.replace('</style>', CSS_PAGE + CSS_APROPOS + '</style>')}
+</head>
+<body>
+
+{entete}
+
+<main>
+<section class="band hero ph-hero">
+  <div class="wrap">
+    <div>
+      <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › À propos</nav>
+      <p class="chip"><i></i>À propos</p>
+      <h1>Un logiciel de facturation pensé pour les entreprises africaines.</h1>
+      <p class="lead">Yanga Facturation aide les commerçants, artisans, prestataires et PME de la zone franc CFA à créer leurs devis et factures, à se faire payer et à tenir leur comptabilité, depuis leur téléphone.</p>
+      <div class="cta">
+        <a class="btn pri" href="{APP}/inscription">Essayer gratuitement</a>
+        <a class="btn sec" href="#editeur">Qui sommes-nous</a>
+      </div>
+    </div>
+    <div class="ph-visu">
+      <figure><img decoding="async" fetchpriority="high" src="/img/equipe-bureau.webp" srcset="/img/equipe-bureau-640.webp 640w, /img/equipe-bureau.webp 1600w" sizes="(max-width: 900px) 100vw, 40vw" alt="Deux collègues travaillant sur leurs ordinateurs portables dans un bureau"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap ap-2">
+    <div><h2>Notre mission.</h2></div>
+    <div class="ap-txt">
+      <p>La plupart des logiciels de facturation sont conçus pour l'Europe : montants en euros avec centimes, identifiants français, paiement par carte ou virement. Les entreprises d'Afrique centrale et de l'Ouest travaillent autrement.</p>
+      <p>Yanga Facturation part de leur réalité : des montants en francs CFA sans centimes, les identifiants fiscaux de chaque pays (NIU, NIF, NCC, NINEA, IFU), le plan comptable SYSCOHADA de l'OHADA, les paiements par mobile money, l'envoi des factures par WhatsApp et une application pensée d'abord pour le téléphone, même avec peu de réseau.</p>
+      <p>Le service couvre les 14 pays de l'UEMOA et de la CEMAC : {pays}.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="head"><h2>Nos engagements.</h2></div>
+    <div class="facts">
+      <div class="fact"><p class="k">Vos données</p><h3>Elles vous appartiennent</h3><p>Vos factures, clients et produits restent votre propriété. Vous les exportez à tout moment : PDF, export comptable, FEC.</p></div>
+      <div class="fact"><p class="k">Hébergement</p><h3>Dans l'Union européenne</h3><p>L'application, la base de données et les documents sont hébergés en France, chez OVH à Roubaix. Une sauvegarde est faite chaque nuit et conservée 14 jours.</p></div>
+      <div class="fact"><p class="k">Factures</p><h3>Une numérotation sans trou</h3><p>Une facture émise ne se modifie ni ne se supprime : toute correction passe par un avoir, comme l'exige la réglementation.</p></div>
+      <div class="fact"><p class="k">Transparence</p><h3>Un outil, pas un conseil fiscal</h3><p>Les taux de taxe proposés pour chaque pays sont créés inactifs : vous les activez après validation par votre comptable.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="editeur">
+  <div class="wrap ap-2">
+    <div><h2>Qui sommes-nous.</h2><p class="lead" style="margin-top:14px">Yanga Facturation est un service de YANGA CONSULTING, dirigée par Arnaud Yanga-Esso.</p></div>
+    <div>
+      <dl class="ap-dl">
+        <div><dt>Éditeur</dt><dd>{e['societe']}, {e['forme']}</dd></div>
+        <div><dt>Siège</dt><dd>{e['rue']}, {e['cp']} {e['ville']}, {e['pays']}</dd></div>
+        <div><dt>Immatriculation</dt><dd>{e['rcs']}, SIRET {e['siret']}</dd></div>
+        <div><dt>TVA intracommunautaire</dt><dd>{e['tva']}</dd></div>
+        <div><dt>Directeur de la publication</dt><dd>{e['directeur']}</dd></div>
+        <div><dt>Hébergement</dt><dd>OVH SAS, 2 rue Kellermann, 59100 Roubaix, France</dd></div>
+        <div><dt>Contact</dt><dd><a href="mailto:{e['contact']}">{e['contact']}</a></dd></div>
+      </dl>
+      <p class="more"><a href="{APP}/mentions-legales">Mentions légales</a> · <a href="{APP}/confidentialite">Politique de confidentialité</a> · <a href="{APP}/cgv">Conditions générales de vente</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band final">
+  <img decoding="async" src="/img/pagnes.webp" srcset="/img/pagnes-640.webp 640w, /img/pagnes.webp 1000w" sizes="100vw" alt="Pagnes en tissu wax colorés" loading="lazy">
+  <div class="wrap">
+    <h2>Une question ? Écrivez-nous.</h2>
+    <p class="lead">{e['contact']} · Démonstration, formule Business ou simple question : nous vous répondons.</p>
+    <div class="cta">
+      <a class="btn pri" href="mailto:{e['contact']}">Nous écrire</a>
+      <a class="btn sec" href="{APP}/inscription">Créer mon compte</a>
+    </div>
+  </div>
+</section>
+</main>
+
+{pied}
+
+<script>
+{script}
+</script>
+</body>
+</html>
+"""
+
+
 def main():
     s = (RACINE / "index.html").read_text()
     style = partie(s, "<style>", "</style>")
@@ -475,6 +634,8 @@ def main():
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(page(p, style, entete, pied, script))
     (RACINE / "404.html").write_text(page_404(style, entete, pied, script))
+    (RACINE / "a-propos").mkdir(exist_ok=True)
+    (RACINE / "a-propos" / "index.html").write_text(page_apropos(style, entete, pied, script))
     jour = date.today().isoformat()
     urls = [f"""  <url>
     <loc>{SITE}</loc>
@@ -482,12 +643,12 @@ def main():
     <image:image><image:loc>{SITE}og-image.jpg</image:loc></image:image>
     <image:image><image:loc>{SITE}img/app-desktop.webp</image:loc></image:image>
     <image:image><image:loc>{SITE}img/app-mobile.webp</image:loc></image:image>
-  </url>"""] + [f"  <url>\n    <loc>{SITE}logiciel-facturation-{p['slug']}/</loc>\n    <lastmod>{jour}</lastmod>\n  </url>" for p in PAYS]
+  </url>"""] + [f"  <url>\n    <loc>{SITE}logiciel-facturation-{p['slug']}/</loc>\n    <lastmod>{jour}</lastmod>\n  </url>" for p in PAYS] + [f"  <url>\n    <loc>{SITE}a-propos/</loc>\n    <lastmod>{jour}</lastmod>\n  </url>"]
     (RACINE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(urls) + "\n</urlset>\n")
-    print(f"{len(PAYS)} pages pays, 404.html et sitemap.xml générés")
+    print(f"{len(PAYS)} pages pays, a-propos, 404.html et sitemap.xml générés")
 
 
 if __name__ == "__main__":
