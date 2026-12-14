@@ -243,6 +243,17 @@ NORMALISEE = {
              "d'application : en attendant, la facture normalisée reste la règle. Une entreprise non redevable de la "
              "TVA y porte la mention « NE FACTURE PAS LA TVA »."),
         lien="Facturer au Togo"),
+    "mali": dict(
+        guide="GUIDE_MALI", fiche="Imprimée avec hologramme, hors Yanga",
+        faq=("Au Mali, la facture normalisée est un document imprimé en double feuillet et sécurisé par un "
+             "hologramme (décret n° 2022-0733 du 25 novembre 2022) : jusqu'à 1,5 milliard FCFA de chiffre "
+             "d'affaires, elle est imprimée par un imprimeur agréé. Une facture éditée par Yanga Facturation ne la "
+             "remplace pas."),
+        encart=("Au Mali, la facture normalisée est imprimée sur un support sécurisé par un hologramme, par un "
+                "imprimeur agréé ; seules les entreprises d'au moins 1,5 milliard FCFA de chiffre d'affaires peuvent "
+                "éditer leurs propres factures, avec l'autorisation de la DGI. Une facture éditée par Yanga "
+                "Facturation ne remplace pas la facture normalisée."),
+        lien="Tout comprendre sur la facture normalisée au Mali"),
     "cote-divoire": dict(
         guide="GUIDE_FNE", fiche="FNE pas encore prise en charge",
         faq=("En Côte d'Ivoire, les entreprises doivent émettre des factures normalisées électroniques (FNE), "

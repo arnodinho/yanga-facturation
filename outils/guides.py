@@ -13,6 +13,7 @@ Sources des faits, à reprendre si un texte change :
   d'après LookupTax (non vérifié sur les textes : sites de la DGI inaccessibles le 14/12/2026).
 - Burkina Faso, FEC : communiqué de la DGI du 28/10/2026 (PDF scanné, lu par reconnaissance de texte).
 - Togo : facture normalisée d'après AUDITCOM-TOGO (LPF art. 64, 124, 125) ; FEC d'après CNP-Togo (11/09/2026).
+- Mali : décret n° 2022-0733/PT-RM du 25/11/2022 (PDF scanné de la DGI, lu par reconnaissance de texte).
 - Opérateurs de mobile money : ../invoices, src/billing/rules.ts (MOBILE_MONEY_COUNTRIES, liste indicative).
 """
 import html
@@ -673,7 +674,90 @@ GUIDE_TOGO = dict(
              ("Office togolais des recettes", "https://www.otr.tg")],
 )
 
-GUIDES = [GUIDE_MENTIONS, GUIDE_FNE, GUIDE_BENIN, GUIDE_FEC_BF, GUIDE_TOGO, GUIDE_SYSCOHADA, GUIDE_MOMO]
+# ---------------------------------------------------------------------------------------------------------------
+GUIDE_MALI = dict(
+    slug="facture-normalisee-mali",
+    titre="Facture normalisée au Mali : hologramme, mentions et obligations",
+    court="La facture normalisée au Mali",
+    cat="Mali · Facturation",
+    desc=("Facture normalisée au Mali (décret de 2022) : qui est concerné, hologramme, imprimeur agréé, "
+          "mentions obligatoires et risques pour l'acheteur."),
+    lead=("Au Mali, la facture qui fait foi est une facture normalisée, imprimée et sécurisée par un hologramme. "
+          "Voici ce que prévoit le décret de 2022, article par article."),
+    photo=("menuiserie", "Artisan ponçant une pièce de bois dans son atelier"),
+    minutes=7,
+    cta=("Devis, stock et paiements depuis votre téléphone",
+         "Yanga Facturation ne remplace pas la facture normalisée à hologramme, mais gère vos devis, commandes, "
+         "clients, stock, paiements Orange Money et Moov Money et votre comptabilité SYSCOHADA."),
+    sommaire=[("quoi", "Qu'est-ce que la facture normalisée ?"), ("qui", "Qui doit la délivrer ?"),
+              ("formes", "Les trois formes de facture normalisée"), ("obtenir", "Comment se procurer ses factures"),
+              ("mentions", "Les mentions obligatoires"), ("securite", "Hologramme, avoirs et annulations"),
+              ("acheteur", "Le risque pour l'acheteur"), ("yanga", "Avec Yanga Facturation")],
+    corps="""
+<h2 id="quoi">Qu'est-ce que la facture normalisée ?</h2>
+<p>Le <b>décret n° 2022-0733/PT-RM du 25 novembre 2022</b> institue un système sécurisé de facture normalisée. Il remplace un décret de décembre 2020. Selon son article 2, la facture normalisée est un document comptable et commercial <b>obligatoire dans toute transaction</b>. Elle porte des mentions obligatoires et est sécurisée par un <b>hologramme</b>. C'est le seul document qui fait foi lors des contrôles de l'administration fiscale.</p>
+<p>Elle est établie en <b>double feuillet autocopiant</b>, au format A4 ou A5 (article 9). Ce n'est donc pas, aujourd'hui, une facture électronique.</p>
+
+<h2 id="qui">Qui doit la délivrer ?</h2>
+<p>Toutes les personnes physiques et morales au <b>régime du bénéfice réel</b> ou de l'<b>impôt synthétique</b>, qu'elles soient assujetties à la TVA ou non (article 3). Les contribuables à l'impôt synthétique en sont toutefois dispensés, sauf si le client la demande (article 8).</p>
+<p>L'article 4 dispense aussi, sauf demande expresse du client, certaines activités : les ventes au détail des grandes surfaces et des pharmacies équipées d'une caisse homologuée, les stations-service pour le carburant à la pompe, les banques, les assurances, les compagnies aériennes et agences de voyage pour les billets, les opérateurs de téléphonie, la Poste, les transports urbains et interurbains de personnes, les entreprises sans installation permanente au Mali, entre autres.</p>
+
+<h2 id="formes">Les trois formes de facture normalisée</h2>
+<table>
+<thead><tr><th>Forme</th><th>Pour qui</th></tr></thead>
+<tbody>
+<tr><td>Facture normalisée personnalisée</td><td>Entreprises au régime du bénéfice réel</td></tr>
+<tr><td>Facture pré-imprimée</td><td>Contribuables à l'impôt synthétique</td></tr>
+<tr><td>Bordereau de réception personnalisé</td><td>Achats « bord champ » auprès d'agriculteurs et de fournisseurs qui ne peuvent pas délivrer de facture</td></tr>
+</tbody>
+</table>
+
+<h2 id="obtenir">Comment se procurer ses factures</h2>
+<table>
+<thead><tr><th>Votre situation</th><th>Procédure</th></tr></thead>
+<tbody>
+<tr><td>Impôt synthétique</td><td>Carnets de 50 factures pré-imprimées, vendus avec l'hologramme par le concessionnaire ou la DGI, à personnaliser avec un tampon (nom, adresse, NIF, NINA, centre des impôts).</td></tr>
+<tr><td>Bénéfice réel, chiffre d'affaires inférieur à 1,5 milliard FCFA</td><td>Factures personnalisées imprimées par un <b>imprimeur agréé</b>, puis sécurisées par un hologramme apposé par le concessionnaire.</td></tr>
+<tr><td>Bénéfice réel, chiffre d'affaires d'au moins 1,5 milliard FCFA</td><td>Édition des factures par l'entreprise elle-même, <b>sur autorisation de la DGI</b>, chaque facture recevant un sticker acheté au concessionnaire.</td></tr>
+</tbody>
+</table>
+<p>Chaque trimestre, au plus tard le 15 du mois suivant, l'entreprise déclare à la DGI les factures reçues de son imprimeur (article 21). Le prix de la facture normalisée est fixé par décision du ministre des Finances.</p>
+
+<h2 id="mentions">Les mentions obligatoires</h2>
+<p><b>Sur toute facture normalisée</b> (article 10) :</p>
+<ul>
+<li>le numéro de facture, dans une série ininterrompue ;</li>
+<li>la date de la facture ; la nature, l'objet et la date de la transaction ;</li>
+<li>le prix unitaire hors TVA, la quantité et le prix net ;</li>
+<li>le taux et le montant de la TVA, et le total toutes taxes comprises ;</li>
+<li>le <b>mode de paiement</b> et les <b>modalités de paiement</b> ;</li>
+<li>le nom et le NIF de l'imprimeur, l'année et le mois d'édition ;</li>
+<li>le <b>code QR</b>.</li>
+</ul>
+<p><b>Pour le vendeur</b> (article 11) : nom ou raison sociale et forme juridique, RCCM, références bancaires, <b>NIF</b>, <b>NINA</b> (numéro d'identification national), téléphone, régime d'imposition, adresse géographique et postale, service des impôts de rattachement et capital social.</p>
+<p><b>Pour un client professionnel</b> : nom ou raison sociale et forme juridique, adresse, RCCM, NIF, NINA et téléphone. <b>Pour les autres clients</b> : nom et adresse.</p>
+
+<h2 id="securite">Hologramme, avoirs et annulations</h2>
+<ul>
+<li>Les factures originales, les <b>factures d'avoir</b> et les facturations internes qui touchent les charges ou les produits portent un hologramme ou un sticker ; les copies n'en reprennent que la référence (article 13).</li>
+<li>Une vente annulée avant la remise de la facture : tous les volets sont conservés avec la mention « annulée ». Après remise : une facture d'avoir sécurisée, qui reprend les références de la facture initiale (article 14).</li>
+<li>L'authenticité de l'hologramme se vérifie à l'œil, à la lampe ultraviolette, par le code QR ou sur le site de la DGI (article 15).</li>
+</ul>
+
+<h2 id="acheteur">Le risque pour l'acheteur</h2>
+<p>Selon l'article 23, tout achat commercial pour lequel l'acheteur ne peut pas présenter de facture normalisée est <b>réputé fait en fraude</b> des taxes sur le chiffre d'affaires. L'acheteur doit alors payer ces taxes et les pénalités, seul ou avec le vendeur, et elles ne sont déductibles d'aucun impôt. Vos clients professionnels ont donc toutes les raisons d'exiger une facture normalisée.</p>
+
+<h2 id="yanga">Avec Yanga Facturation</h2>
+<p>Soyons clairs : <b>une facture éditée par Yanga Facturation ne remplace pas la facture normalisée à hologramme</b>. Si vous y êtes tenu, votre facture officielle reste celle de votre carnet ou de votre imprimeur agréé.</p>
+<p>Yanga reste utile au Mali pour tout le reste : devis et commandes, fichier clients avec leur NIF, stock et achats, suivi des paiements par Orange Money et Moov Money, relances et comptabilité SYSCOHADA.</p>
+""",
+    sources=[("Décret n° 2022-0733/PT-RM du 25 novembre 2022 instituant un système sécurisé de facture normalisée (DGI Mali)",
+              "https://www.dgi.gouv.ml/wp-content/uploads/2022/12/Decret-N2022_0733-du-25-nov-2022-facture-normal.pdf"),
+             ("DGI Mali : le Président de la Transition signe le décret (8 décembre 2022)",
+              "https://www.dgi.gouv.ml/institution-du-systeme-securise-de-factures-normalisee-le-president-de-la-transition-signe-le-decret/")],
+)
+
+GUIDES = [GUIDE_MENTIONS, GUIDE_FNE, GUIDE_BENIN, GUIDE_MALI, GUIDE_FEC_BF, GUIDE_TOGO, GUIDE_SYSCOHADA, GUIDE_MOMO]
 
 
 def _head(c, url, titre, desc, ld, og_type="article"):
