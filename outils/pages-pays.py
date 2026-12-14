@@ -51,7 +51,9 @@ PAYS = [
     dict(slug="benin", nom="Bénin", dans="au Bénin", adj="béninoises", zone="UEMOA", dev="XOF",
          villes=("Cotonou", "Porto-Novo"), id=("IFU", "Identifiant fiscal unique"),
          tva="Vous créez vos taux de TVA, dont le taux normal de 18 %, et les appliquez ligne par ligne.",
-         ids=None, ops=["MTN", "MOOV"], pawapay=True),
+         ids=None, ops=["MTN", "MOOV"], pawapay=True,
+         # Facture normalisée MECeF / e-MECeF obligatoire au Bénin, pas encore prise en charge par l'application
+         normalisee=True),
     dict(slug="togo", nom="Togo", dans="au Togo", adj="togolaises", zone="UEMOA", dev="XOF",
          villes=("Lomé", "Kara"), id=("NIF", "Numéro d'identification fiscale"),
          tva="Vous créez vos taux de TVA, dont le taux normal de 18 %, et les appliquez ligne par ligne.",
@@ -146,6 +148,8 @@ CSS_PAGE = """
 .fiche div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid #e6eaf5}
 .fiche dt{color:#4a5375;font-size:14px}
 .fiche dd{margin:0;font-weight:700}
+.avis{margin-top:28px;background:#fff7e6;color:#4a3500;border-left:4px solid #f0a500;border-radius:12px;padding:16px 20px;font-size:16px;line-height:1.6}
+.avis p{margin:0;color:#4a3500}.avis a{color:#7a4a00;font-weight:700}
 .crumb{font-size:14px;color:#9fb0e8;margin-bottom:18px}
 .crumb a{color:#c9d3f5}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
@@ -224,10 +228,19 @@ def page(p, style, entete, pied, script):
     else:
         abo = "Votre abonnement se règle par carte bancaire (Visa, Mastercard)."
         abo_court = "Carte bancaire"
+    adapte = (f"Les montants sont en francs CFA ({p['dev']}), sans centimes. Vos factures portent votre RCCM et votre {sigle}, "
+              f"et la comptabilité suit le plan SYSCOHADA de l'OHADA. {p['tva']}")
+    if p.get("normalisee"):
+        adapte = ("En partie. Au Bénin, les factures doivent être des factures normalisées, émises par une MECeF ou "
+                  "par la plateforme e-MECeF de la DGI, d'abord pour les entreprises assujetties à la TVA. Yanga "
+                  "Facturation ne délivre pas encore de factures normalisées : si vous y êtes tenu, vos factures "
+                  "doivent passer par la MECeF ou l'e-MECeF. Yanga reste utile pour vos devis, commandes, clients, stock, "
+                  "le suivi des paiements et la comptabilité SYSCOHADA. " + adapte)
+    else:
+        adapte = "Oui. " + adapte
     faq = [
         (f"Yanga Facturation est-il adapté aux entreprises {p['adj']} ?",
-         f"Oui. Les montants sont en francs CFA ({p['dev']}), sans centimes. Vos factures portent votre RCCM et votre {sigle}, "
-         f"et la comptabilité suit le plan SYSCOHADA de l'OHADA. {p['tva']}"),
+         adapte),
         (f"Comment payer mon abonnement {p['dans']} ?",
          abo + " Les formules Essentiel et Pro coûtent 6 000 et 15 000 FCFA par mois, et l'abonnement annuel vaut dix mois."),
         (("Mes clients peuvent-ils me payer par mobile money ?",
@@ -258,7 +271,15 @@ def page(p, style, entete, pied, script):
         suivi = "à suivre les paiements de vos clients"
         fiche_pay = "Espèces, virement, chèque, carte"
         fact_pay = '<p class="k">Paiements</p><h3>Chaque encaissement suivi</h3><p>Espèces, virement, chèque ou carte : chaque paiement reçu est enregistré, et la facture passe en payée ou partiellement payée.</p>'
-    gl = ([guides.GUIDE_MENTIONS] if p["slug"] == "cameroun" else []) + [guides.GUIDE_SYSCOHADA, guides.GUIDE_MOMO]
+    gl = ([guides.GUIDE_MENTIONS] if p["slug"] == "cameroun" else []) + ([guides.GUIDE_BENIN] if p.get("normalisee") else []) \
+        + [guides.GUIDE_SYSCOHADA, guides.GUIDE_MOMO]
+    fiche_norm, encart_norm = "", ""
+    if p.get("normalisee"):
+        fiche_norm = '\n        <div><dt>Facture normalisée</dt><dd>Pas encore prise en charge (MECeF, e-MECeF)</dd></div>'
+        encart_norm = ('<div class="avis"><p><b>Facture normalisée.</b> Au Bénin, les entreprises assujetties à la TVA '
+                       "doivent émettre des factures normalisées, par une MECeF ou par la plateforme e-MECeF de la DGI. "
+                       "Yanga Facturation n'est pas encore relié à l'e-MECeF : ses factures ne remplacent pas la facture normalisée. "
+                       f'<a href="/guides/{guides.GUIDE_BENIN["slug"]}/">Tout comprendre sur la facture normalisée</a>.</p></div>')
     liens_guides = " · ".join(f'<a href="/guides/{g["slug"]}/">{esc(g["court"])}</a>' for g in gl)
     photo, photo_alt = PHOTOS[p["slug"]]
     captures = "\n".join(
@@ -322,7 +343,7 @@ def page(p, style, entete, pied, script):
         <div><dt>Identifiants</dt><dd>RCCM et {sigle}</dd></div>
         <div><dt>Comptabilité</dt><dd>Plan SYSCOHADA</dd></div>
         <div><dt>Paiements clients</dt><dd>{esc(fiche_pay)}</dd></div>
-        <div><dt>Abonnement</dt><dd>{esc(abo_court)}</dd></div>
+        <div><dt>Abonnement</dt><dd>{esc(abo_court)}</dd></div>{fiche_norm}
       </dl>
     </aside>
     </div>
@@ -339,6 +360,7 @@ def page(p, style, entete, pied, script):
       <div class="fact"><p class="k">TVA</p><h3>Vos taux, ligne par ligne</h3><p>{esc(p['tva'])}</p></div>
       <div class="fact">{fact_pay}</div>
     </div>
+    {encart_norm}
     <p class="more">À lire : {liens_guides}</p>
   </div>
 </section>

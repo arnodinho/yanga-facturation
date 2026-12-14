@@ -7,6 +7,8 @@ Sources des faits, à reprendre si un texte change :
   (https://impots.cm/sites/default/files/documents/FICHE%20TVA.pdf).
 - Comptes SYSCOHADA : plan révisé (exercices ouverts à compter du 1er janvier 2018) et comptes par défaut de
   l'application (../invoices, src/domain/accounting.ts).
+- Bénin, facture normalisée : guide de facturation normalisée de la DGI (avril 2022, arrêté n° 711 du 05/03/2018),
+  gouv.bj (27/02/2020, sanctions), communiqué de la DGI (2025, CGI art. 481-3 et 502-6).
 - Opérateurs de mobile money : ../invoices, src/billing/rules.ts (MOBILE_MONEY_COUNTRIES, liste indicative).
 """
 import html
@@ -330,7 +332,122 @@ GUIDE_MOMO = dict(
               "https://www.ohada.com/actualite/3999/plan-de-comptes-normalises-du-syscohada-revise.html")],
 )
 
-GUIDES = [GUIDE_MENTIONS, GUIDE_SYSCOHADA, GUIDE_MOMO]
+# ---------------------------------------------------------------------------------------------------------------
+GUIDE_BENIN = dict(
+    slug="facture-normalisee-benin-mecef",
+    titre="Facture normalisée au Bénin : MECeF et e-MECeF expliqués",
+    court="La facture normalisée au Bénin",
+    cat="Bénin · Facturation",
+    desc=("Facture normalisée au Bénin : qui est concerné, MECeF ou e-MECeF, mentions obligatoires, types de "
+          "factures, groupes de taxation et sanctions."),
+    lead=("NIM, code MECeF/DGI, QR code : au Bénin, une facture n'est pas une simple feuille. Voici ce qu'est la "
+          "facture normalisée, comment l'émettre et ce que risquent le vendeur et l'acheteur."),
+    photo=("couture", "Couturier dans son atelier, entouré de tissus wax"),
+    minutes=7,
+    cta=("Devis, stock et paiements depuis votre téléphone",
+         "Yanga Facturation n'émet pas encore de factures normalisées, mais gère vos devis, commandes, clients, "
+         "stock, paiements mobile money et votre comptabilité SYSCOHADA."),
+    sommaire=[("quoi", "Qu'est-ce qu'une facture normalisée ?"), ("qui", "Qui est concerné ?"),
+              ("outils", "MECeF ou e-MECeF"), ("mentions", "Les mentions obligatoires"),
+              ("types", "Types de factures et groupes de taxation"), ("obligations", "Les obligations au quotidien"),
+              ("sanctions", "Les sanctions"), ("logiciel", "Et votre logiciel de facturation ?"),
+              ("yanga", "Avec Yanga Facturation")],
+    corps="""
+<h2 id="quoi">Qu'est-ce qu'une facture normalisée ?</h2>
+<p>Selon le guide de facturation normalisée de la Direction générale des impôts (DGI), c'est une facture qui porte, en plus des mentions classiques, des <b>éléments de sécurité de la DGI</b> :</p>
+<ul>
+<li>le <b>NIM</b>, numéro d'identification de la machine qui a émis la facture ;</li>
+<li>la <b>date et l'heure</b> d'émission ;</li>
+<li>la <b>signature</b>, appelée aussi code MECeF/DGI ;</li>
+<li>le <b>code QR</b>, qui permet de vérifier la facture.</li>
+</ul>
+<p>Ces éléments garantissent que la facture est authentique et qu'elle n'a pas été modifiée. Chaque facture est transmise à l'administration fiscale au moment où elle est émise.</p>
+
+<h2 id="qui">Qui est concerné ?</h2>
+<p>La réforme a été introduite par les lois de finances 2018 à 2020, et généralisée début 2020. En 2020, la DGI précisait que la loi vise toutes les entreprises, mais que l'obligation s'appliquait d'abord aux <b>entreprises assujetties à la TVA</b> (moyennes et grandes entreprises, et petites entreprises qui ont opté pour la TVA), les autres contribuables devant suivre progressivement.</p>
+<p>Les <b>acheteurs</b> sont concernés aussi : selon l'article 481 du Code général des impôts, rappelé par un communiqué de la DGI en 2025, toute personne, entreprise, institution ou particulier, doit exiger une facture normalisée lors de ses achats.</p>
+
+<h2 id="outils">MECeF ou e-MECeF</h2>
+<p>La facture normalisée s'émet avec l'un de ces deux outils :</p>
+<table>
+<thead><tr><th>Outil</th><th>Ce que c'est</th></tr></thead>
+<tbody>
+<tr><td><b>MECeF</b><br>machine électronique certifiée de facturation</td><td>Soit une <b>unité de facturation (UF)</b>, une machine qui enregistre et imprime les factures ; soit un <b>logiciel de facturation autorisé par la DGI</b>, relié à un <b>module de contrôle de facturation (MCF)</b>. Les UF et les MCF s'achètent auprès d'un distributeur agréé par la DGI.</td></tr>
+<tr><td><b>e-MECeF</b></td><td>La version en ligne de la MECeF, mise en place par la DGI : la facture est enregistrée par internet, sur la plateforme ou depuis un logiciel relié à son API.</td></tr>
+</tbody>
+</table>
+
+<h2 id="mentions">Les mentions obligatoires</h2>
+<p>D'après l'arrêté n° 711 du 5 mars 2018, cité par le guide de la DGI, une facture normalisée comporte :</p>
+<ol>
+<li>le numéro d'ordre et la date de la facture ;</li>
+<li>le nom ou la dénomination sociale, l'IFU (identifiant fiscal unique) et l'adresse du vendeur ;</li>
+<li>le nom ou la dénomination sociale, l'adresse et l'IFU de l'acheteur ;</li>
+<li>la quantité et la désignation précise des biens et services vendus ;</li>
+<li>le prix unitaire et le prix global ;</li>
+<li>le montant de la facture, TVA comprise ;</li>
+<li>le numéro d'identification de la MECeF (NIM) ;</li>
+<li>la signature et le code électronique.</li>
+</ol>
+<p>Les deux dernières mentions sont délivrées par la MECeF ou l'e-MECeF : un logiciel ordinaire ne peut pas les produire seul.</p>
+
+<h2 id="types">Types de factures et groupes de taxation</h2>
+<table>
+<thead><tr><th>Sigle</th><th>Type de facture</th></tr></thead>
+<tbody>
+<tr><td><code>FV</code></td><td>Facture de vente</td></tr>
+<tr><td><code>EV</code></td><td>Facture de vente à l'exportation</td></tr>
+<tr><td><code>FA</code></td><td>Facture d'avoir : corrige ou annule une facture de vente, en y faisant référence</td></tr>
+<tr><td><code>EA</code></td><td>Facture d'avoir à l'exportation</td></tr>
+<tr><td><code>CV</code> <code>CA</code> <code>EC</code> <code>ER</code></td><td>Copies, avec la mention « copie »</td></tr>
+</tbody>
+</table>
+<p>Chaque article est aussi rangé dans un <b>groupe de taxation</b> :</p>
+<table>
+<thead><tr><th>Groupe</th><th>Opération</th><th>TVA</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Exonérée, par une entreprise assujettie</td><td>Non facturée</td></tr>
+<tr><td>B</td><td>Taxable</td><td>18 %</td></tr>
+<tr><td>C</td><td>Exportation</td><td>0 %</td></tr>
+<tr><td>D</td><td>Régime d'exception : TVA prise en charge par l'État</td><td>18 %, payée par crédit d'impôt</td></tr>
+<tr><td>E</td><td>Entreprise au régime de la TPS (taxe professionnelle synthétique)</td><td>Non facturée</td></tr>
+<tr><td>F</td><td>Réservé : TVA et autres taxes (taxe de séjour…)</td><td>Selon les taxes</td></tr>
+</tbody>
+</table>
+
+<h2 id="obligations">Les obligations au quotidien</h2>
+<p>Le même arrêté impose notamment à l'utilisateur d'une MECeF de :</p>
+<ul>
+<li>émettre une facture normalisée pour <b>chaque transaction</b>, même si le client refuse de la prendre ;</li>
+<li>installer la MECeF à chaque point de vente, à un endroit visible des clients ;</li>
+<li>disposer d'une connexion internet permanente, pour la transmission des données à la DGI ;</li>
+<li>signaler sans attendre toute panne, pour continuer à facturer par une solution de remplacement ;</li>
+<li>en cas de cessation, demander la désactivation sous 7 jours ouvrables et conserver la MECeF dix ans.</li>
+</ul>
+
+<h2 id="sanctions">Les sanctions</h2>
+<ul>
+<li><b>Pour le vendeur</b> qui ne délivre pas de facture normalisée : la DGI annonçait en 2020 une amende de dix fois la somme en jeu, avec un minimum de 1 000 000 FCFA par opération ; en récidive, vingt fois, avec un minimum de 2 000 000 FCFA et une fermeture administrative de trois mois. Les sources ne s'accordent pas sur la base de calcul (montant de la facture ou TVA éludée) : vérifiez le texte en vigueur avec votre conseil.</li>
+<li><b>Pour l'acheteur</b> qui n'exige pas de facture normalisée : une amende de 1 000 000 FCFA par manquement (article 502 du Code général des impôts, rappelé par la DGI en 2025).</li>
+</ul>
+
+<h2 id="logiciel">Et votre logiciel de facturation ?</h2>
+<p>Un logiciel de facturation ne peut émettre de factures normalisées que s'il est <b>autorisé par la DGI</b> et relié à un MCF ou à l'e-MECeF. Avant de choisir un logiciel, demandez à l'éditeur s'il a cette autorisation. Sinon, ses factures ne remplacent pas la facture normalisée.</p>
+
+<h2 id="yanga">Avec Yanga Facturation</h2>
+<p>Soyons clairs : <b>Yanga Facturation n'est pas encore relié à l'e-MECeF</b> et ne délivre pas de factures normalisées. Si vous y êtes tenu, vos factures doivent passer par une MECeF ou par la plateforme e-MECeF.</p>
+<p>Yanga reste utile au Bénin pour tout le reste : devis et commandes, fichier clients avec leur IFU, stock et achats, suivi des paiements par MTN MoMo et Moov Money, relances et comptabilité SYSCOHADA.</p>
+""",
+    sources=[("Guide de facturation normalisée, Direction générale des impôts du Bénin, avril 2022 (copie en ligne)",
+              "https://www.salesdatacontroller.com/wp-content/uploads/2025/12/GUIDE-DE-FACTURATION-NORMALISEE.pdf"),
+             ("Tout savoir sur les factures normalisées au Bénin, gouv.bj, 27 février 2020",
+              "https://www.gouv.bj/article/522/tout-savoir-sur-les-factures-normalisees-au-benin/"),
+             ("Communiqué de la DGI relatif aux factures normalisées (2025)",
+              "https://lebeninoislibere.bj/wp-content/uploads/2025/07/Communique-relatif-aux-factures-normalisees.pdf"),
+             ("e-MECeF, ministère de l'Économie et des Finances du Bénin", "https://finances.bj/services/e-mecef/")],
+)
+
+GUIDES = [GUIDE_MENTIONS, GUIDE_BENIN, GUIDE_SYSCOHADA, GUIDE_MOMO]
 
 
 def _head(c, url, titre, desc, ld, og_type="article"):
@@ -421,6 +538,9 @@ def page_guide(g, c, operateurs_html):
     corps = g["corps"].replace("{operateurs}", operateurs_html)
     sources = "".join(f'<li><a href="{u}" rel="noopener">{esc(t)}</a></li>' for t, u in g["sources"])
     autres = "".join(_carte(o) for o in GUIDES if o is not g)
+    cta_t, cta_p = g.get("cta", ("Facturez en règle, depuis votre téléphone",
+                                 "Yanga Facturation applique ces règles pour vous : identifiants, TVA, numérotation, "
+                                 "mobile money et écritures SYSCOHADA."))
     return _head(c, url, titre, g["desc"], ld) + f"""
 <main>
 <section class="band hero ph-hero g-hero">
@@ -449,8 +569,8 @@ def page_guide(g, c, operateurs_html):
     </article>
     <aside class="side">
       <div class="cta-card">
-        <h3>Facturez en règle, depuis votre téléphone</h3>
-        <p>Yanga Facturation applique ces règles pour vous : identifiants, TVA, numérotation, mobile money et écritures SYSCOHADA.</p>
+        <h3>{esc(cta_t)}</h3>
+        <p>{esc(cta_p)}</p>
         <a class="btn pri" href="{c['APP']}/inscription">Essayer gratuitement</a>
       </div>
     </aside>
