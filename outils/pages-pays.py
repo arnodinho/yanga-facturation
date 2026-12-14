@@ -273,6 +273,28 @@ NORMALISEE = {
                 "pour les entreprises, ONG, projets, professions libérales et organismes publics. Yanga Facturation "
                 "n'est pas encore relié au système FEN : ses factures ne remplacent pas la FEN."),
         lien="Tout comprendre sur la FEN"),
+    "gabon": dict(
+        fiche="Pas encore homologuée", libelle="Facture électronique normalisée",
+        faq=("Au Gabon, la loi de finances 2026 impose la facture électronique normalisée, validée par la DGI et "
+             "portant un QR code fiscal : sans elle, votre client ne peut déduire ni la TVA ni la charge. Elle doit être "
+             "émise par un logiciel homologué par la DGI ; Yanga Facturation n'est pas encore homologué."),
+        encart=("Au Gabon, la facture électronique normalisée, validée par la DGI avec un QR code fiscal, est "
+                "obligatoire depuis la loi de finances 2026, et le logiciel qui l'émet doit être homologué. Yanga "
+                "Facturation n'est pas encore homologué : ses factures ne remplacent pas la facture électronique "
+                "normalisée.")),
+    "congo": dict(
+        fiche="SFEC pas encore pris en charge", libelle="Facture électronique certifiée",
+        faq=("Au Congo, les factures doivent être émises sous forme électronique certifiée par le système de "
+             "facturation électronique certifiée (SFEC) de la DGID depuis le 1er août 2026 (décret n° 2026-101 du "
+             "31 mars 2026). Yanga Facturation n'est pas encore relié au SFEC."),
+        encart=("Au Congo, les factures doivent être émises sous forme électronique certifiée par le SFEC de la DGID "
+                "depuis le 1er août 2026 (sur le portail sfec.gouv.cg). Yanga Facturation n'est pas encore relié au "
+                "SFEC : ses factures ne remplacent pas la facture électronique certifiée.")),
+    "cameroun": dict(
+        veille=True,
+        faq=("La facture électronique votée par la loi de finances 2026 n'entrera en application qu'avec l'arrêté du "
+             "ministre des Finances, pas encore publié : en attendant, une facture conforme au Code général des impôts, "
+             "avec le NIU du vendeur et du client, reste la règle.")),
     "mali": dict(
         guide="GUIDE_MALI", fiche="Imprimée avec hologramme, hors Yanga",
         faq=("Au Mali, la facture normalisée est un document imprimé en double feuillet et sécurisé par un "
@@ -354,13 +376,14 @@ def page(p, style, entete, pied, script):
         suivi = "à suivre les paiements de vos clients"
         fiche_pay = "Espèces, virement, chèque, carte"
         fact_pay = '<p class="k">Paiements</p><h3>Chaque encaissement suivi</h3><p>Espèces, virement, chèque ou carte : chaque paiement reçu est enregistré, et la facture passe en payée ou partiellement payée.</p>'
-    gl = ([guides.GUIDE_MENTIONS] if p["slug"] == "cameroun" else []) + ([getattr(guides, norm["guide"])] if norm else []) \
+    gl = ([guides.GUIDE_MENTIONS] if p["slug"] == "cameroun" else []) + ([getattr(guides, norm["guide"])] if norm and norm.get("guide") else []) \
         + [guides.GUIDE_SYSCOHADA, guides.GUIDE_MOMO]
     fiche_norm, encart_norm = "", ""
     if norm and not norm.get("veille"):
         fiche_norm = f'\n        <div><dt>{esc(norm.get("libelle", "Facture normalisée"))}</dt><dd>{esc(norm["fiche"])}</dd></div>'
         encart_norm = (f'<div class="avis"><p><b>{esc(norm.get("libelle", "Facture normalisée"))}.</b> {esc(norm["encart"])} '
-                       f'<a href="/guides/{getattr(guides, norm["guide"])["slug"]}/">{esc(norm["lien"])}</a>.</p></div>')
+                       + (f'<a href="/guides/{getattr(guides, norm["guide"])["slug"]}/">{esc(norm["lien"])}</a>.' if norm.get("guide") else "")
+                       + '</p></div>')
     liens_guides = " · ".join(f'<a href="/guides/{g["slug"]}/">{esc(g["court"])}</a>' for g in gl)
     photo, photo_alt = PHOTOS[p["slug"]]
     captures = "\n".join(
