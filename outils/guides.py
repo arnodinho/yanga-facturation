@@ -12,6 +12,7 @@ Sources des faits, à reprendre si un texte change :
 - Côte d'Ivoire, FNE : note du DG des impôts du 29/01/2026 (rapportée par Koaci) ; calendrier, sanctions et agrément
   d'après LookupTax (non vérifié sur les textes : sites de la DGI inaccessibles le 14/12/2026).
 - Burkina Faso, FEC : communiqué de la DGI du 28/10/2026 (PDF scanné, lu par reconnaissance de texte).
+- Togo : facture normalisée d'après AUDITCOM-TOGO (LPF art. 64, 124, 125) ; FEC d'après CNP-Togo (11/09/2026).
 - Opérateurs de mobile money : ../invoices, src/billing/rules.ts (MOBILE_MONEY_COUNTRIES, liste indicative).
 """
 import html
@@ -585,7 +586,94 @@ GUIDE_FEC_BF = dict(
              ("Direction générale des impôts du Burkina Faso", "https://www.impots.gov.bf")],
 )
 
-GUIDES = [GUIDE_MENTIONS, GUIDE_FNE, GUIDE_BENIN, GUIDE_FEC_BF, GUIDE_SYSCOHADA, GUIDE_MOMO]
+# ---------------------------------------------------------------------------------------------------------------
+GUIDE_TOGO = dict(
+    slug="facture-normalisee-togo",
+    titre="Facturer au Togo : facture normalisée et facture certifiée",
+    court="Facturer au Togo",
+    cat="Togo · Facturation",
+    desc=("Togo : mentions de la facture normalisée, vignette, « NE FACTURE PAS LA TVA », sanctions, et la "
+          "facture électronique certifiée de la loi de finances 2026."),
+    lead=("Au Togo, la facture normalisée reste la règle, et la facture électronique certifiée se prépare. "
+          "Ce qu'il faut mettre sur vos factures aujourd'hui, et ce qui va changer."),
+    photo=("vendeuse", "Vendeuse souriante sur un marché"),
+    minutes=6,
+    cta=("Des factures complètes, depuis votre téléphone",
+         "RCCM et NIF, numérotation sans trou, TVA à 18 % ou « NE FACTURE PAS LA TVA », mobile money et "
+         "comptabilité SYSCOHADA."),
+    sommaire=[("aujourdhui", "Aujourd'hui : la facture normalisée"), ("mentions", "Les mentions obligatoires"),
+              ("logiciel", "Éditer ses factures avec un logiciel"), ("sanctions", "Les sanctions"),
+              ("fec", "Demain : la facture électronique certifiée"), ("verifier", "Ce qu'il reste à vérifier"),
+              ("yanga", "Avec Yanga Facturation")],
+    corps="""
+<h2 id="aujourdhui">Aujourd'hui : la facture normalisée</h2>
+<p>Au Togo, les entreprises doivent utiliser des <b>factures normalisées</b>, dont les mentions et les conditions d'édition sont encadrées par l'administration fiscale (article 64 du Livre des procédures fiscales, dans sa rédaction issue de la loi de finances 2026). Le contrôle relève de l'Office togolais des recettes (OTR).</p>
+<p>Cette règle s'applique aux entreprises redevables de la TVA, mais aussi aux autres, qui doivent l'indiquer sur leurs factures.</p>
+
+<h2 id="mentions">Les mentions obligatoires</h2>
+<p>D'après l'analyse de l'article 64 publiée par un cabinet d'audit togolais, une facture normalisée porte :</p>
+<ol>
+<li>un numéro pris dans une série continue, sans saut ni doublon ;</li>
+<li>la <b>vignette</b>, selon le modèle de l'administration fiscale ;</li>
+<li>le NIF (numéro d'identification fiscale) ;</li>
+<li>la date ;</li>
+<li>le nom ou la raison sociale, l'adresse et le numéro RCCM du fournisseur ;</li>
+<li>la nature et l'objet de l'opération ;</li>
+<li>le prix hors taxe ;</li>
+<li>le taux et le montant de la TVA (18 %), ou la mention « exonéré » ;</li>
+<li>le montant total dû ;</li>
+<li>pour une entreprise non redevable de la TVA, la mention <b>« NE FACTURE PAS LA TVA »</b>.</li>
+</ol>
+<p>Indiquez aussi l'identité de votre client professionnel : il en a besoin pour déduire la charge et la TVA.</p>
+
+<h2 id="logiciel">Éditer ses factures avec un logiciel</h2>
+<p>Un communiqué de l'OTR de 2020 autorise les redevables de la TVA à éditer eux-mêmes leurs factures, dans le strict respect des mentions obligatoires ; les entreprises au régime du réel peuvent être autorisées sur demande. Avant d'utiliser un logiciel, faites valider votre modèle de facture par votre service des impôts, et demandez comment la vignette s'applique à vos factures.</p>
+
+<h2 id="sanctions">Les sanctions</h2>
+<p>Selon la même analyse (articles 124 et 125 du Livre des procédures fiscales), lors d'un contrôle :</p>
+<table>
+<thead><tr><th>Manquement</th><th class="n">Amende</th></tr></thead>
+<tbody>
+<tr><td>Facture non normalisée</td><td class="n">100 000 FCFA par facture</td></tr>
+<tr><td>Facture irrégulière ou incomplète</td><td class="n">200 000 FCFA</td></tr>
+<tr><td>Absence de facture</td><td class="n">500 000 FCFA</td></tr>
+<tr><td>Facture de complaisance</td><td class="n">1 000 000 FCFA</td></tr>
+</tbody>
+</table>
+<p>Pour le client, une facture non conforme peut entraîner le rejet de la charge et le rappel de la TVA déduite, avec des majorations.</p>
+
+<h2 id="fec">Demain : la facture électronique certifiée</h2>
+<p>La loi de finances 2026 a réécrit l'article 62 du Livre des procédures fiscales : tout redevable de la TVA qui vend des biens ou des services à un autre redevable devra lui remettre une <b>facture électronique certifiée</b> (FEC). Un arrêté du 19 février 2026 en précise les modalités.</p>
+<ul>
+<li>La facture est créée dans le système de l'entreprise, puis soumise à la plateforme de l'OTR pour être certifiée, avec un QR code, un numéro unique et une empreinte numérique.</li>
+<li>Elle n'est remise au client qu'après certification : un simple PDF ne suffit plus.</li>
+<li>L'entreprise utilise la plateforme nationale, ou relie son propre logiciel à la plateforme, sous conditions et avec l'accord exprès de l'administration.</li>
+<li>Les factures se conservent sous forme électronique pendant dix ans.</li>
+</ul>
+<p>L'OTR a présenté le dispositif au patronat le 10 septembre 2026. <b>Aucune date d'application n'est encore fixée</b> : en attendant, la facture normalisée sur papier reste applicable.</p>
+
+<h2 id="verifier">Ce qu'il reste à vérifier</h2>
+<div class="encart"><p>Les textes officiels (Livre des procédures fiscales, arrêté du 19 février 2026, communiqué de l'OTR de 2020) n'ont pas pu être consultés en ligne. Les mentions et les sanctions viennent d'un cabinet d'audit togolais, les informations sur la FEC du Conseil national du patronat et de la presse. Vérifiez-les auprès de l'OTR ou de votre conseil.</p></div>
+
+<h2 id="yanga">Avec Yanga Facturation</h2>
+<ul>
+<li>Vos factures portent votre RCCM et votre NIF, avec une numérotation continue, sans trou.</li>
+<li>Vous appliquez la TVA à 18 % ligne par ligne, ou la mention « exonéré ».</li>
+<li>Si votre entreprise n'est pas redevable de la TVA, la mention « NE FACTURE PAS LA TVA » peut figurer sur vos factures.</li>
+<li>La vignette de l'administration fiscale reste à apposer selon les règles de l'OTR.</li>
+<li>Yanga n'est pas encore relié à la plateforme de la FEC, qui n'est pas encore obligatoire.</li>
+</ul>
+""",
+    sources=[("CNP-Togo, 11 septembre 2026 : la facturation électronique certifiée, le secteur privé se prépare",
+              "https://www.cnp.tg/facturation-electronique-certifiee-le-secteur-prive-se-prepare-a-la-transition/"),
+             ("Togo Today, 14 septembre 2026 : ce qui va changer pour les entreprises togolaises",
+              "https://togo-today.com/facturation-electronique-ce-qui-va-changer-pour-les-entreprises-togolaises/"),
+             ("AUDITCOM-TOGO : facture normalisée, mentions, vignette, sanctions",
+              "https://auditcomtogo.com/facture-normalisee-togo-mentions-sanctions/"),
+             ("Office togolais des recettes", "https://www.otr.tg")],
+)
+
+GUIDES = [GUIDE_MENTIONS, GUIDE_FNE, GUIDE_BENIN, GUIDE_FEC_BF, GUIDE_TOGO, GUIDE_SYSCOHADA, GUIDE_MOMO]
 
 
 def _head(c, url, titre, desc, ld, og_type="article"):
