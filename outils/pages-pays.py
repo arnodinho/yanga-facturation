@@ -243,6 +243,16 @@ NORMALISEE = {
              "d'application : en attendant, la facture normalisée reste la règle. Une entreprise non redevable de la "
              "TVA y porte la mention « NE FACTURE PAS LA TVA »."),
         lien="Facturer au Togo"),
+    "niger": dict(
+        guide="GUIDE_NIGER", fiche="Pas encore prise en charge (SECeF)", libelle="Facture certifiée",
+        faq=("Au Niger, les entreprises du régime réel doivent émettre des factures certifiées par un système "
+             "électronique certifié de facturation (SECeF) depuis le 1er septembre 2021 : toute autre facture ne "
+             "permet à votre client ni de déduire la TVA ni de justifier sa charge. Yanga Facturation n'est pas "
+             "encore homologué comme SECeF."),
+        encart=("Au Niger, les entreprises du régime réel doivent émettre des factures certifiées par un SECeF "
+                "(machine, logiciel homologué relié à un module de contrôle, ou plateforme e-SECeF de la DGI). Yanga "
+                "Facturation n'est pas encore homologué : ses factures ne remplacent pas la facture certifiée."),
+        lien="Tout comprendre sur la facture certifiée"),
     "mali": dict(
         guide="GUIDE_MALI", fiche="Imprimée avec hologramme, hors Yanga",
         faq=("Au Mali, la facture normalisée est un document imprimé en double feuillet et sécurisé par un "

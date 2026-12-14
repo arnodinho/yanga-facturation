@@ -14,6 +14,8 @@ Sources des faits, à reprendre si un texte change :
 - Burkina Faso, FEC : communiqué de la DGI du 28/10/2026 (PDF scanné, lu par reconnaissance de texte).
 - Togo : facture normalisée d'après AUDITCOM-TOGO (LPF art. 64, 124, 125) ; FEC d'après CNP-Togo (11/09/2026).
 - Mali : décret n° 2022-0733/PT-RM du 25/11/2022 (PDF scanné de la DGI, lu par reconnaissance de texte).
+- Niger : communiqué du DG des impôts du 19/11/2021 (ActuNiger) et présentation DGI du 21/06/2023 ; textes
+  réglementaires d'après des sources tierces (impots.gouv.ne inaccessible, certificat expiré).
 - Opérateurs de mobile money : ../invoices, src/billing/rules.ts (MOBILE_MONEY_COUNTRIES, liste indicative).
 """
 import html
@@ -757,7 +759,70 @@ GUIDE_MALI = dict(
               "https://www.dgi.gouv.ml/institution-du-systeme-securise-de-factures-normalisee-le-president-de-la-transition-signe-le-decret/")],
 )
 
-GUIDES = [GUIDE_MENTIONS, GUIDE_FNE, GUIDE_BENIN, GUIDE_MALI, GUIDE_FEC_BF, GUIDE_TOGO, GUIDE_SYSCOHADA, GUIDE_MOMO]
+# ---------------------------------------------------------------------------------------------------------------
+GUIDE_NIGER = dict(
+    slug="facture-certifiee-niger-secef",
+    titre="Facture certifiée au Niger : le SECeF expliqué",
+    court="La facture certifiée au Niger",
+    cat="Niger · Facturation",
+    desc=("Facture certifiée au Niger : obligatoire depuis 2021 au régime réel, SECeF, logiciel homologué, "
+          "e-SECeF et déduction de la TVA."),
+    lead=("Depuis le 1er septembre 2021, les entreprises nigériennes du régime réel doivent émettre des factures "
+          "certifiées. Ce que c'est, comment s'équiper et pourquoi vos clients y tiennent."),
+    photo=("materiaux", "Livraison de sacs de ciment depuis un camion"),
+    minutes=5,
+    cta=("Devis, stock et paiements depuis votre téléphone",
+         "Yanga Facturation n'est pas encore homologué comme SECeF, mais gère vos devis, commandes, clients, stock, "
+         "paiements Airtel Money et Moov Money et votre comptabilité SYSCOHADA."),
+    sommaire=[("quoi", "Qu'est-ce que la facture certifiée ?"), ("qui", "Qui est concerné, et depuis quand ?"),
+              ("clients", "Pourquoi vos clients l'exigent"), ("secef", "Le SECeF : machine, logiciel ou e-SECeF"),
+              ("textes", "Les textes à connaître"), ("yanga", "Avec Yanga Facturation")],
+    corps="""
+<h2 id="quoi">Qu'est-ce que la facture certifiée ?</h2>
+<p>Selon la Direction générale des impôts (DGI), la facture certifiée est <b>une facture émise et transmise via un système électronique certifié par la DGI</b>. La réforme est née d'un constat : la part de la TVA dans les recettes fiscales baissait d'année en année (43 % en 2018, 25 % en 2020, selon la DGI). La facture certifiée doit rendre les transactions traçables et garantir que la TVA payée par les clients est bien reversée.</p>
+<p>Elle doit être conforme à l'<b>article 368 quinquies du Code général des impôts</b>.</p>
+
+<h2 id="qui">Qui est concerné, et depuis quand ?</h2>
+<p>D'après un communiqué du Directeur général des impôts de novembre 2021, l'utilisation des systèmes électroniques certifiés de facturation (SECeF) est <b>obligatoire depuis le 1er septembre 2021</b>, sauf dérogation.</p>
+<p>La DGI a procédé par étapes :</p>
+<ol>
+<li>dotation gratuite de machines à des contribuables sélectionnés ;</li>
+<li>obligation pour tous les contribuables du <b>régime réel</b>, normal et simplifié ;</li>
+<li>puis extension aux contribuables de l'impôt synthétique, grâce à la plateforme en ligne e-SECeF.</li>
+</ol>
+
+<h2 id="clients">Pourquoi vos clients l'exigent</h2>
+<p>Le communiqué de la DGI est clair : toute autre facture qu'une facture certifiée <b>n'ouvre pas droit à la déduction de la TVA</b> et <b>ne permet pas de justifier une charge</b> pour l'impôt sur les bénéfices. Un client professionnel perd donc de l'argent avec une facture ordinaire : attendez-vous à ce qu'il exige une facture certifiée.</p>
+
+<h2 id="secef">Le SECeF : machine, logiciel ou e-SECeF</h2>
+<p>La facture certifiée s'émet avec un SECeF, sous l'une de ces formes :</p>
+<table>
+<thead><tr><th>Outil</th><th>Ce que c'est</th></tr></thead>
+<tbody>
+<tr><td><b>Unité de facturation (UF)</b></td><td>Une machine qui émet et imprime les factures certifiées.</td></tr>
+<tr><td><b>Logiciel homologué + module de contrôle (MCF)</b></td><td>Le logiciel de facturation de l'entreprise, homologué par la DGI, relié à un module de contrôle qui sécurise et transmet les factures.</td></tr>
+<tr><td><b>e-SECeF</b></td><td>La plateforme en ligne de la DGI, pensée notamment pour étendre la réforme aux petites entreprises.</td></tr>
+</tbody>
+</table>
+<p>Un comité de certification de la DGI certifie les machines, <b>homologue les logiciels</b> et surveille les distributeurs et les éditeurs. Un logiciel de facturation ordinaire, non homologué, ne produit donc pas de factures certifiées.</p>
+
+<h2 id="textes">Les textes à connaître</h2>
+<p>Selon les références citées par des sources spécialisées, la réforme s'appuie notamment sur deux arrêtés du ministre des Finances du 20 novembre 2020 (commercialisation et distribution des SECeF, puis leurs modalités d'utilisation), des circulaires de décembre 2020 sur la certification des machines et l'homologation des logiciels, une circulaire de novembre 2021 sur les sanctions (article 953 du Code général des impôts) et une circulaire de septembre 2025 sur la facture d'avoir certifiée.</p>
+<div class="encart"><p>Le site de la DGI du Niger n'était pas consultable au moment de la rédaction (certificat de sécurité expiré) : ces références et le montant des sanctions sont à vérifier auprès de la DGI ou de votre conseil.</p></div>
+
+<h2 id="yanga">Avec Yanga Facturation</h2>
+<p>Soyons clairs : <b>Yanga Facturation n'est pas encore homologué comme SECeF</b>. Si votre entreprise relève du régime réel, vos factures doivent être émises par un SECeF.</p>
+<p>Yanga reste utile au Niger pour tout le reste : devis et commandes, fichier clients avec leur NIF, stock et achats, suivi des paiements par Airtel Money et Moov Money, relances et comptabilité SYSCOHADA.</p>
+""",
+    sources=[("Communiqué de presse du Directeur général des impôts du Niger, 19 novembre 2021 (ActuNiger)",
+              "https://www.actuniger.com/societe/17681-communique-de-presse-de-la-direction-generale-des-impots.html"),
+             ("La réforme de la facture certifiée, présentation de la DGI du Niger, Lusaka, 21 juin 2023 (PDF)",
+              "https://www.addistaxinitiative.net/sites/default/files/resources/Day%202_Spotlight%20session_Abdou%20Namaioua_Niger.pdf"),
+             ("Direction générale des impôts du Niger, rubrique Facture certifiée",
+              "https://www.impots.gouv.ne/index.php?option=com_content&view=category&layout=blog&id=39&Itemid=184")],
+)
+
+GUIDES = [GUIDE_MENTIONS, GUIDE_FNE, GUIDE_BENIN, GUIDE_MALI, GUIDE_NIGER, GUIDE_FEC_BF, GUIDE_TOGO, GUIDE_SYSCOHADA, GUIDE_MOMO]
 
 
 def _head(c, url, titre, desc, ld, og_type="article"):
