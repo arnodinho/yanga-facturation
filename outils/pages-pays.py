@@ -274,6 +274,7 @@ NORMALISEE = {
                 "n'est pas encore relié au système FEN : ses factures ne remplacent pas la FEN."),
         lien="Tout comprendre sur la FEN"),
     "gabon": dict(
+        guide="GUIDE_GABON", lien="Tout comprendre sur la facture électronique normalisée",
         fiche="Pas encore homologuée", libelle="Facture électronique normalisée",
         faq=("Au Gabon, la loi de finances 2026 impose la facture électronique normalisée, validée par la DGI et "
              "portant un QR code fiscal : sans elle, votre client ne peut déduire ni la TVA ni la charge. Elle doit être "
@@ -283,6 +284,7 @@ NORMALISEE = {
                 "Facturation n'est pas encore homologué : ses factures ne remplacent pas la facture électronique "
                 "normalisée.")),
     "congo": dict(
+        guide="GUIDE_CONGO", lien="Tout comprendre sur le SFEC",
         fiche="SFEC pas encore pris en charge", libelle="Facture électronique certifiée",
         faq=("Au Congo, les factures doivent être émises sous forme électronique certifiée par le système de "
              "facturation électronique certifiée (SFEC) de la DGID depuis le 1er août 2026 (décret n° 2026-101 du "

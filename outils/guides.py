@@ -19,6 +19,8 @@ Sources des faits, à reprendre si un texte change :
 - Guinée-Bissau : document de la DGCI « O que é uma fatura regular? » (Kontaktu ; loi n° 4/2022, Despacho MF n° 01/2023).
 - Tchad : presse (Tchadinfos 29/01/2026, Alwihda 21/01/2026) ; sanctions et base 2023 d'après DDD Invoices ; portail
   fen.finances.gouv.td vérifié (page de connexion).
+- Gabon : Deloitte Société d'Avocats (09/04/2026), Gabon Daily News, Direct Infos Gabon, Gabonmediatime (LFR 2026).
+- Congo : portail officiel sfec.gouv.cg (accueil, réglementation, FAQ, actualités).
 - Opérateurs de mobile money : ../invoices, src/billing/rules.ts (MOBILE_MONEY_COUNTRIES, liste indicative).
 """
 import html
@@ -977,7 +979,146 @@ GUIDE_TCHAD = dict(
              ("Portail FEN de la DGI du Tchad", "https://fen.finances.gouv.td/")],
 )
 
-GUIDES = [GUIDE_MENTIONS, GUIDE_FNE, GUIDE_BENIN, GUIDE_MALI, GUIDE_NIGER, GUIDE_GW, GUIDE_TCHAD, GUIDE_FEC_BF, GUIDE_TOGO, GUIDE_SYSCOHADA, GUIDE_MOMO]
+# ---------------------------------------------------------------------------------------------------------------
+GUIDE_GABON = dict(
+    slug="facture-electronique-normalisee-gabon",
+    titre="Facture électronique normalisée au Gabon : ce que dit la loi de 2026",
+    court="La facture électronique au Gabon",
+    cat="Gabon · Facturation",
+    desc=("Gabon : facture électronique normalisée de la loi de finances 2026, entreprises concernées, déduction "
+          "de la TVA et des charges, logiciels homologués et sanctions."),
+    lead=("Depuis la loi de finances 2026, les entreprises gabonaises doivent émettre des factures électroniques "
+          "normalisées avec un dispositif homologué par la DGI. Ce qui change pour vous et vos clients."),
+    photo=("bureau", "Deux professionnelles souriantes avec leurs ordinateurs portables"),
+    minutes=6,
+    cta=("Devis, stock et paiements depuis votre téléphone",
+         "Yanga Facturation n'est pas encore homologué au Gabon, mais gère vos devis, commandes, clients, stock, "
+         "paiements Airtel Money et Moov Money et votre comptabilité SYSCOHADA."),
+    sommaire=[("quoi", "Qu'est-ce que la facture électronique normalisée ?"), ("qui", "Qui est concerné, et depuis quand ?"),
+              ("clients", "Pourquoi vos clients l'exigent"), ("dispositifs", "Les dispositifs homologués"),
+              ("sanctions", "Les sanctions"), ("verifier", "Ce qu'il reste à vérifier"),
+              ("yanga", "Avec Yanga Facturation")],
+    corps="""
+<h2 id="quoi">Qu'est-ce que la facture électronique normalisée ?</h2>
+<p>La <b>loi de finances 2026</b> (loi n° 041/2025 du 29 décembre 2025) a introduit à l'article P-832 ter du Code général des impôts la <b>facturation électronique obligatoire</b>. Chaque opération doit être accompagnée d'une facture électronique normalisée, émise à l'aide d'un <b>dispositif de facturation homologué par la Direction générale des impôts</b> (DGI).</p>
+<p>La DGI présente sa solution sous le nom <b>e-Fact</b>. Selon des sources spécialisées, chaque facture reçoit un QR code après validation par la DGI. Les mentions obligatoires de l'ancien article 234 sont remplacées par un dispositif adapté : identité fiscale du vendeur et du client, désignation, quantités, prix unitaires et totaux, taxes et montant de TVA.</p>
+
+<h2 id="qui">Qui est concerné, et depuis quand ?</h2>
+<p>L'obligation vise les contribuables soumis à :</p>
+<ul>
+<li>l'impôt sur les sociétés ;</li>
+<li>l'impôt sur les bénéfices professionnels ;</li>
+<li>la taxe sur la valeur ajoutée ;</li>
+<li>l'impôt synthétique libératoire.</li>
+</ul>
+<p>La loi est en vigueur depuis le 1er janvier 2026, mais le déploiement est progressif : la presse annonçait en janvier 2026 une phase de test avec des contribuables pilotes, et la loi de finances rectificative 2026 parle d'une utilisation « progressive » des dispositifs homologués par les PME.</p>
+
+<h2 id="clients">Pourquoi vos clients l'exigent</h2>
+<p>C'est le changement le plus concret : <b>la déduction de la TVA et des charges est conditionnée à la facture électronique normalisée</b>. Seule la TVA figurant distinctement sur une facture normalisée, ou sur un document admis par la réglementation (une tolérance temporaire vise le document de douane), est récupérable. Un client professionnel qui reçoit une facture ordinaire risque donc de perdre sa déduction.</p>
+
+<h2 id="dispositifs">Les dispositifs homologués</h2>
+<p>La facture doit être émise par un dispositif ou un logiciel <b>homologué par la DGI</b>. La loi de finances rectificative 2026 prévoit pour les PME un <b>crédit d'impôt égal au coût d'acquisition</b> d'un système homologué, imputable sur trois ans. Un logiciel de facturation qui n'est pas homologué ne produit pas de facture normalisée.</p>
+
+<h2 id="sanctions">Les sanctions</h2>
+<table>
+<thead><tr><th>Manquement</th><th>Sanction</th></tr></thead>
+<tbody>
+<tr><td>Absence de facture normalisée, minoration ou document de substitution</td><td>100 % de la valeur de la transaction, minimum 200 000 FCFA</td></tr>
+<tr><td>Facture erronée ou incomplète</td><td>50 000 FCFA</td></tr>
+<tr><td>Autre infraction à la réglementation</td><td>1 000 000 FCFA</td></tr>
+<tr><td>Atteinte ou fraude au dispositif, en récidive</td><td>Jusqu'à 10 000 000 FCFA par facture</td></tr>
+</tbody>
+</table>
+<p>S'y ajoutent la fermeture provisoire ou définitive de l'établissement et, pour les dirigeants étrangers, une possible interdiction de séjour.</p>
+
+<h2 id="verifier">Ce qu'il reste à vérifier</h2>
+<div class="encart"><p>Les textes officiels (loi de finances, décret n° 0536/PR du 29 décembre 2025, arrêtés d'homologation) n'étaient pas consultables en ligne : ce guide s'appuie sur l'analyse d'un cabinet d'avocats et sur la presse gabonaise. Le calendrier exact par catégorie d'entreprises et la procédure d'homologation des logiciels sont à confirmer auprès de la DGI ou de votre conseil.</p></div>
+
+<h2 id="yanga">Avec Yanga Facturation</h2>
+<p>Soyons clairs : <b>Yanga Facturation n'est pas encore homologué par la DGI du Gabon</b>. Ses factures ne remplacent pas la facture électronique normalisée : émettez-la avec un dispositif homologué.</p>
+<p>Yanga reste utile au Gabon pour tout le reste : devis et commandes, fichier clients avec leur NIF, stock et achats, suivi des paiements par Airtel Money et Moov Money, relances et comptabilité SYSCOHADA.</p>
+""",
+    sources=[("Deloitte Société d'Avocats, 9 avril 2026 : les principales mesures de la loi de finances 2026 du Gabon",
+              "https://blog.avocats.deloitte.fr/gabon-les-principales-mesures-de-la-loi-de-finances-pour-2026/"),
+             ("Gabon Daily News, 13 janvier 2026 : la loi de finances 2026 instaure la facture électronique normalisée",
+              "https://fr.gabondailynews.com/public/index.php/fr/read/268"),
+             ("Direct Infos Gabon, 29 janvier 2026 : l'Oprag adopte e-Fact",
+              "https://directinfosgabon.com/loprag-adopte-le-nouveau-systeme-de-facturation-electronique-normalisee-e-fact/"),
+             ("Gabonmediatime, 15 juillet 2026 : ce que la LFR 2026 change pour les PME",
+              "https://gabonmediatime.com/gabon-facturation-tva-sanctions-tout-ce-qui-change-pour-les-pme-avec-la-lfr-2026/")],
+)
+
+# ---------------------------------------------------------------------------------------------------------------
+GUIDE_CONGO = dict(
+    slug="facture-electronique-certifiee-congo-sfec",
+    titre="Facture électronique certifiée au Congo : le SFEC expliqué",
+    court="Le SFEC au Congo",
+    cat="Congo · Facturation",
+    desc=("Congo : facture électronique certifiée par le SFEC (décret n° 2026-101), entreprises concernées, "
+          "calendrier, modes d'émission, déduction et vérification."),
+    lead=("Depuis le 1er août 2026, les entreprises congolaises doivent émettre leurs factures sous forme "
+          "électronique certifiée par le SFEC de la DGID. Ce qu'il faut savoir."),
+    photo=("boutique", "Commerçant dans sa boutique, devant ses rayons"),
+    minutes=6,
+    cta=("Devis, stock et paiements depuis votre téléphone",
+         "Yanga Facturation n'est pas encore relié au SFEC, mais gère vos devis, commandes, clients, stock, "
+         "paiements MTN MoMo et Airtel Money et votre comptabilité SYSCOHADA."),
+    sommaire=[("quoi", "Qu'est-ce que le SFEC ?"), ("qui", "Qui est concerné, et quand ?"),
+              ("modes", "Comment émettre une facture certifiée"), ("clients", "Pourquoi vos clients l'exigent"),
+              ("verifier", "Vérifier une facture"), ("textes", "Les textes"), ("yanga", "Avec Yanga Facturation")],
+    corps="""
+<h2 id="quoi">Qu'est-ce que le SFEC ?</h2>
+<p>Le <b>système de facturation électronique certifiée</b> (SFEC) est le dispositif de la Direction générale des impôts et des domaines (DGID). En application du <b>décret n° 2026-101 du 31 mars 2026</b>, les agents économiques doivent, à compter du <b>1er août 2026</b>, émettre leurs factures sous forme électronique certifiée via le SFEC.</p>
+<p>Une facture certifiée est transmise automatiquement à la DGID. Elle porte un <b>QR code</b> et un <b>numéro de signature</b> qui permettent à chacun de vérifier qu'elle est authentique. Une facture simplement signée électroniquement en dehors du SFEC n'est pas une facture certifiée.</p>
+
+<h2 id="qui">Qui est concerné, et quand ?</h2>
+<p>Selon la DGID, sont concernées les entreprises qui exercent au Congo et sont soumises à la TVA. Une entreprise non redevable émet sa facture sans TVA, en mentionnant son régime fiscal. Le portail du SFEC donne ce calendrier :</p>
+<table>
+<thead><tr><th>Entreprises</th><th>Échéance</th></tr></thead>
+<tbody>
+<tr><td>Grandes entreprises (UGE), moyennes entreprises (UME) et secteur pétrolier</td><td>1er août 2026</td></tr>
+<tr><td>Très petites et petites entreprises (commerçants, artisans, prestataires locaux)</td><td>1er décembre 2026</td></tr>
+</tbody>
+</table>
+<p>La DGID a annoncé l'entrée en vigueur des sanctions fiscales au 31 octobre 2026.</p>
+
+<h2 id="modes">Comment émettre une facture certifiée</h2>
+<table>
+<thead><tr><th>Outil</th><th>Pour qui</th></tr></thead>
+<tbody>
+<tr><td><b>e-Facture</b>, la plateforme web de la DGID, et son application mobile</td><td>Petites et moyennes entreprises</td></tr>
+<tr><td><b>TFC</b>, terminal de facturation et de certification</td><td>Entreprises sans logiciel de gestion</td></tr>
+<tr><td><b>TCC</b>, terminal de contrôle et de certification, et TCC serveur</td><td>Grandes entreprises</td></tr>
+<tr><td><b>API SFEC</b>, pour relier un logiciel de facturation homologué</td><td>Grandes entreprises et éditeurs de logiciels</td></tr>
+</tbody>
+</table>
+<p>L'inscription, l'usage de la plateforme e-Facture et la procédure d'homologation sont gratuits. Un logiciel ou un terminal doit être <b>homologué</b> : vérification fiscale par la DGID et labellisation de sécurité par l'ANSSI.</p>
+
+<h2 id="clients">Pourquoi vos clients l'exigent</h2>
+<p>Selon la FAQ de la DGID, la facture non certifiée d'un fournisseur déjà soumis au SFEC <b>n'est pas déductible</b>, et les entreprises doivent rejeter les factures de fournisseurs qui ne sont pas en règle, sous peine de perdre leur déduction et de payer une amende. Les factures de petites entreprises pas encore soumises restent déductibles pendant la transition.</p>
+
+<h2 id="verifier">Vérifier une facture</h2>
+<p>N'importe qui peut vérifier une facture en scannant son QR code ou en saisissant son numéro de signature sur <a href="https://sfec.gouv.cg/verify-invoice" rel="noopener">sfec.gouv.cg/verify-invoice</a>.</p>
+
+<h2 id="textes">Les textes</h2>
+<ul>
+<li>Directive CEMAC sur le Livre des procédures fiscales communautaires (articles 52, 53 et 83) ;</li>
+<li>loi de finances 2025 (articles 30 bis à 30 quater du CGI) et loi de finances 2026 (incitations et sanctions) ;</li>
+<li>décret n° 2026-101 du 31 mars 2026 et arrêtés n° 1518 à 1521 (homologation, exigences techniques, avantages fiscaux, tarifs).</li>
+</ul>
+<div class="encart"><p>Les montants des sanctions figurent dans le Code général des impôts et n'ont pas été repris ici : vérifiez-les auprès de la DGID ou de votre conseil.</p></div>
+
+<h2 id="yanga">Avec Yanga Facturation</h2>
+<p>Soyons clairs : <b>Yanga Facturation n'est pas encore relié au SFEC</b>. Ses factures ne remplacent pas la facture électronique certifiée : émettez-la sur e-Facture ou avec un outil homologué.</p>
+<p>Yanga reste utile au Congo pour tout le reste : devis et commandes, fichier clients avec leur NIU, stock et achats, suivi des paiements par MTN MoMo et Airtel Money, relances et comptabilité SYSCOHADA.</p>
+""",
+    sources=[("SFEC, portail officiel de la DGID du Congo", "https://sfec.gouv.cg/"),
+             ("SFEC, réglementation", "https://sfec.gouv.cg/conformite"),
+             ("SFEC, questions fréquentes", "https://sfec.gouv.cg/faq"),
+             ("SFEC, actualités", "https://sfec.gouv.cg/actualites")],
+)
+
+GUIDES = [GUIDE_MENTIONS, GUIDE_FNE, GUIDE_BENIN, GUIDE_MALI, GUIDE_NIGER, GUIDE_GW, GUIDE_TCHAD, GUIDE_GABON, GUIDE_CONGO, GUIDE_FEC_BF, GUIDE_TOGO, GUIDE_SYSCOHADA, GUIDE_MOMO]
 
 
 def _head(c, url, titre, desc, ld, og_type="article"):
