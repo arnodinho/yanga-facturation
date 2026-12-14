@@ -90,6 +90,33 @@ PAYS = [
          tva="Vous créez vos taux de TVA et les appliquez ligne par ligne.",
          ids=None, ops=["ORANGE", "MTN"], pawapay=False, art="la "),
 ]
+# Photo d'illustration de chaque page (img/<nom>.webp et img/<nom>-640.webp, Pexels) : une par pays,
+# sans prétendre au lieu de la prise de vue.
+PHOTOS = {
+    "cameroun": ("equipe-bureau", "Deux collègues travaillant sur leurs ordinateurs portables dans un bureau"),
+    "cote-divoire": ("marche", "Commerçante souriante à son étal, sur un marché animé"),
+    "senegal": ("restaurant", "Restaurateur en boubou devant son buffet"),
+    "benin": ("couture", "Couturier dans son atelier, entouré de tissus wax"),
+    "togo": ("vendeuse", "Vendeuse de fruits souriante sur un marché"),
+    "gabon": ("bureau", "Deux professionnelles souriantes avec leurs ordinateurs portables"),
+    "mali": ("menuiserie", "Artisan ponçant une pièce de bois dans son atelier"),
+    "niger": ("materiaux", "Livraison de sacs de ciment depuis un camion"),
+    "burkina-faso": ("mecanique", "Deux mécaniciens réparant un moteur dans un garage"),
+    "congo": ("boutique", "Commerçant dans sa boutique, devant ses rayons"),
+    "tchad": ("metallerie", "Soudeur au travail dans un atelier de métallerie"),
+    "centrafrique": ("telephone", "Femme consultant son téléphone"),
+    "guinee-equatoriale": ("coiffure", "Coiffeuse tressant les cheveux d'une cliente"),
+    "guinee-bissau": ("meubles", "Menuisier façonnant une planche dans son atelier"),
+}
+# Captures de l'application (données de démonstration d'une entreprise camerounaise) : clients avec NIU et
+# produits à 19,25 % au Cameroun seulement ; ailleurs commandes et stock, sans le nom de l'entreprise.
+CAPTURES = {
+    "cameroun": [("app-clients", 922, "Liste des clients avec ville et NIU", "Vos clients, avec leur NIU"),
+                 ("app-produits", 922, "Catalogue de produits et services avec prix en FCFA et TVA à 19,25 %", "Produits et services, TVA à 19,25 %")],
+    None: [("app-commandes", 782, "Liste des commandes avec statut Livrée, Brouillon ou En cours et montant en FCFA", "Commandes, du brouillon à la livraison"),
+           ("app-stock", 782, "État du stock avec quantités et valeur au prix moyen pondéré", "Stock et valeur au PMP")],
+}
+
 ZONES = {
     "CEMAC": "la CEMAC (franc CFA BEAC)",
     "UEMOA": "l'UEMOA (franc CFA BCEAO)",
@@ -123,6 +150,24 @@ CSS_PAGE = """
 .autres{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
 .autres a{display:inline-flex;min-height:44px;align-items:center;padding:0 18px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600}
 .autres a:hover{border-color:var(--cyan)}
+.ph-visu{position:relative}
+.ph-visu figure{margin:0;width:100%;aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:#1b2766;box-shadow:0 40px 80px -30px #000c}
+.ph-visu figure img{width:100%;height:100%;object-fit:cover}
+.ph-visu .fiche{position:relative;width:86%;margin:-90px 0 0 -32px;padding:20px 24px}
+.ph-visu .fiche div{grid-template-columns:minmax(0,8em) minmax(0,1fr);padding:9px 0}
+@media(max-width:900px){.ph-visu .fiche{width:auto;margin:-70px 14px 0}}
+.ph-app-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.ph-app ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.ph-app li{display:flex;gap:10px;align-items:baseline;font-weight:600}
+.ph-app li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--og);flex:none;transform:translateY(-1px)}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:560px;width:100%;justify-self:end;align-items:start}
+.phone{margin:0}
+.phone>div{padding:8px;background:#0b0f24;border-radius:32px;box-shadow:0 30px 60px -24px #0b1236aa}
+.phone img{width:100%;height:auto;border-radius:25px}
+.phone:nth-child(2){margin-top:56px}
+.phone figcaption{font-size:14px;font-weight:600;color:var(--muted);margin-top:10px;text-align:center}
+.cap-note{font-size:13px;color:var(--muted);margin-top:18px}
+@media(max-width:900px){.ph-app-g{grid-template-columns:minmax(0,1fr)}.phones{justify-self:center}}
 """
 
 
@@ -198,6 +243,10 @@ def page(p, style, entete, pied, script):
         suivi = "à suivre les paiements de vos clients"
         fiche_pay = "Espèces, virement, chèque, carte"
         fact_pay = '<p class="k">Paiements</p><h3>Chaque encaissement suivi</h3><p>Espèces, virement, chèque ou carte : chaque paiement reçu est enregistré, et la facture passe en payée ou partiellement payée.</p>'
+    photo, photo_alt = PHOTOS[p["slug"]]
+    captures = "\n".join(
+        f'      <figure class="phone"><div><img decoding="async" loading="lazy" src="/img/{n}.webp" width="600" height="{h}" alt="{esc(alt)}"></div><figcaption>{esc(cap)}</figcaption></figure>'
+        for n, h, alt, cap in CAPTURES.get(p["slug"], CAPTURES[None]))
     ids_txt = p["ids"] or f"Votre {sigle} et votre RCCM figurent sur chaque document, avec ceux de vos clients professionnels."
     return f"""<!DOCTYPE html>
 <html lang="fr">
@@ -247,6 +296,8 @@ def page(p, style, entete, pied, script):
       </div>
       <p class="note">Deux mois de formule Essentiel offerts, sans carte bancaire.</p>
     </div>
+    <div class="ph-visu">
+    <figure><img decoding="async" fetchpriority="high" src="/img/{photo}.webp" srcset="/img/{photo}-640.webp 640w, /img/{photo}.webp 1000w" sizes="(max-width: 900px) 100vw, 40vw" alt="{esc(photo_alt)}"></figure>
     <aside class="fiche" aria-labelledby="fiche-t">
       <h2 id="fiche-t">Yanga Facturation {esc(p['dans'])}</h2>
       <dl>
@@ -257,6 +308,7 @@ def page(p, style, entete, pied, script):
         <div><dt>Abonnement</dt><dd>{esc(abo_court)}</dd></div>
       </dl>
     </aside>
+    </div>
   </div>
 </section>
 
@@ -269,6 +321,20 @@ def page(p, style, entete, pied, script):
       <div class="fact"><p class="k">{sigle}</p><h3>{esc(libelle)}</h3><p>{esc(ids_txt)} La numérotation des factures est continue, sans trou.</p></div>
       <div class="fact"><p class="k">TVA</p><h3>Vos taux, ligne par ligne</h3><p>{esc(p['tva'])}</p></div>
       <div class="fact">{fact_pay}</div>
+    </div>
+  </div>
+</section>
+
+<section class="band ph-app">
+  <div class="wrap ph-app-g">
+    <div>
+      <h2>Votre entreprise dans votre poche.</h2>
+      <p class="lead" style="margin-top:18px">Créez une facture, suivez une commande ou vérifiez votre stock depuis votre téléphone, au comptoir comme en déplacement.</p>
+      <ul><li>Factures, devis et commandes</li><li>Clients, produits et services</li><li>Stock, achats et fournisseurs</li></ul>
+      <p class="cap-note">Captures de l'application, avec des données de démonstration.</p>
+    </div>
+    <div class="phones">
+{captures}
     </div>
   </div>
 </section>

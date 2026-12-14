@@ -326,6 +326,24 @@ footer .logo{color:#fff;margin-bottom:12px}
 .autres{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
 .autres a{display:inline-flex;min-height:44px;align-items:center;padding:0 18px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600}
 .autres a:hover{border-color:var(--cyan)}
+.ph-visu{position:relative}
+.ph-visu figure{margin:0;width:100%;aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:#1b2766;box-shadow:0 40px 80px -30px #000c}
+.ph-visu figure img{width:100%;height:100%;object-fit:cover}
+.ph-visu .fiche{position:relative;width:86%;margin:-90px 0 0 -32px;padding:20px 24px}
+.ph-visu .fiche div{grid-template-columns:minmax(0,8em) minmax(0,1fr);padding:9px 0}
+@media(max-width:900px){.ph-visu .fiche{width:auto;margin:-70px 14px 0}}
+.ph-app-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.ph-app ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.ph-app li{display:flex;gap:10px;align-items:baseline;font-weight:600}
+.ph-app li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--og);flex:none;transform:translateY(-1px)}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:560px;width:100%;justify-self:end;align-items:start}
+.phone{margin:0}
+.phone>div{padding:8px;background:#0b0f24;border-radius:32px;box-shadow:0 30px 60px -24px #0b1236aa}
+.phone img{width:100%;height:auto;border-radius:25px}
+.phone:nth-child(2){margin-top:56px}
+.phone figcaption{font-size:14px;font-weight:600;color:var(--muted);margin-top:10px;text-align:center}
+.cap-note{font-size:13px;color:var(--muted);margin-top:18px}
+@media(max-width:900px){.ph-app-g{grid-template-columns:minmax(0,1fr)}.phones{justify-self:center}}
 </style>
 </head>
 <body>
@@ -366,6 +384,8 @@ footer .logo{color:#fff;margin-bottom:12px}
       </div>
       <p class="note">Deux mois de formule Essentiel offerts, sans carte bancaire.</p>
     </div>
+    <div class="ph-visu">
+    <figure><img decoding="async" fetchpriority="high" src="/img/coiffure.webp" srcset="/img/coiffure-640.webp 640w, /img/coiffure.webp 1000w" sizes="(max-width: 900px) 100vw, 40vw" alt="Coiffeuse tressant les cheveux d&#x27;une cliente"></figure>
     <aside class="fiche" aria-labelledby="fiche-t">
       <h2 id="fiche-t">Yanga Facturation en Guinée équatoriale</h2>
       <dl>
@@ -376,6 +396,7 @@ footer .logo{color:#fff;margin-bottom:12px}
         <div><dt>Abonnement</dt><dd>Carte bancaire</dd></div>
       </dl>
     </aside>
+    </div>
   </div>
 </section>
 
@@ -388,6 +409,21 @@ footer .logo{color:#fff;margin-bottom:12px}
       <div class="fact"><p class="k">NIF</p><h3>Numéro d&#x27;identification fiscale</h3><p>Votre NIF et votre RCCM figurent sur chaque document, avec ceux de vos clients professionnels. La numérotation des factures est continue, sans trou.</p></div>
       <div class="fact"><p class="k">TVA</p><h3>Vos taux, ligne par ligne</h3><p>Le taux de 15 % est proposé à la création de votre entreprise. Vous l&#x27;activez après validation par votre comptable.</p></div>
       <div class="fact"><p class="k">Paiements</p><h3>Chaque encaissement suivi</h3><p>Espèces, virement, chèque ou carte : chaque paiement reçu est enregistré, et la facture passe en payée ou partiellement payée.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ph-app">
+  <div class="wrap ph-app-g">
+    <div>
+      <h2>Votre entreprise dans votre poche.</h2>
+      <p class="lead" style="margin-top:18px">Créez une facture, suivez une commande ou vérifiez votre stock depuis votre téléphone, au comptoir comme en déplacement.</p>
+      <ul><li>Factures, devis et commandes</li><li>Clients, produits et services</li><li>Stock, achats et fournisseurs</li></ul>
+      <p class="cap-note">Captures de l'application, avec des données de démonstration.</p>
+    </div>
+    <div class="phones">
+      <figure class="phone"><div><img decoding="async" loading="lazy" src="/img/app-commandes.webp" width="600" height="782" alt="Liste des commandes avec statut Livrée, Brouillon ou En cours et montant en FCFA"></div><figcaption>Commandes, du brouillon à la livraison</figcaption></figure>
+      <figure class="phone"><div><img decoding="async" loading="lazy" src="/img/app-stock.webp" width="600" height="782" alt="État du stock avec quantités et valeur au prix moyen pondéré"></div><figcaption>Stock et valeur au PMP</figcaption></figure>
     </div>
   </div>
 </section>
