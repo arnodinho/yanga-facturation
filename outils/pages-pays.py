@@ -481,6 +481,7 @@ EDITEUR = {
     "rue": "14 rue Bausset", "cp": "75015", "ville": "Paris", "pays": "France",
     "rcs": "RCS Paris 883 971 236", "siret": "883 971 236 00020", "tva": "FR68883971236",
     "directeur": "Arnaud YANGA-ESSO",
+    "linkedin": "https://www.linkedin.com/in/arnaud-y-2b851715/",
     "contact_editeur": "contact@yanga-consulting.com",
     "contact": "contact@yanga-facturation.com",
 }
@@ -500,6 +501,8 @@ def page_apropos(style, entete, pied, script):
          "identifier": {"@type": "PropertyValue", "propertyID": "SIRET", "value": e["siret"].replace(" ", "")},
          "address": {"@type": "PostalAddress", "streetAddress": e["rue"], "postalCode": e["cp"],
                      "addressLocality": e["ville"], "addressCountry": "FR"}},
+        {"@type": "Person", "@id": url + "#dirigeant", "name": "Arnaud Yanga-Esso", "jobTitle": "Gérant",
+         "worksFor": {"@id": SITE + "#org"}, "sameAs": [e["linkedin"]]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE},
             {"@type": "ListItem", "position": 2, "name": "À propos", "item": url}]},
@@ -583,14 +586,15 @@ def page_apropos(style, entete, pied, script):
 
 <section class="band" id="editeur">
   <div class="wrap ap-2">
-    <div><h2>Qui sommes-nous.</h2><p class="lead" style="margin-top:14px">Yanga Facturation est un service de YANGA CONSULTING, dirigée par Arnaud Yanga-Esso.</p></div>
+    <div><h2>Qui sommes-nous.</h2><p class="lead" style="margin-top:14px">Yanga Facturation est un service de YANGA CONSULTING, dirigée par <a href="{e['linkedin']}" rel="me noopener">Arnaud Yanga-Esso</a>.</p></div>
     <div>
       <dl class="ap-dl">
         <div><dt>Éditeur</dt><dd>{e['societe']}, {e['forme']}</dd></div>
         <div><dt>Siège</dt><dd>{e['rue']}, {e['cp']} {e['ville']}, {e['pays']}</dd></div>
         <div><dt>Immatriculation</dt><dd>{e['rcs']}, SIRET {e['siret']}</dd></div>
         <div><dt>TVA intracommunautaire</dt><dd>{e['tva']}</dd></div>
-        <div><dt>Directeur de la publication</dt><dd>{e['directeur']}</dd></div>
+        <div><dt>Directeur de la publication</dt><dd>{e['directeur']}, gérant</dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="{e['linkedin']}" rel="me noopener">Profil d'Arnaud Yanga-Esso</a></dd></div>
         <div><dt>Hébergement</dt><dd>OVH SAS, 2 rue Kellermann, 59100 Roubaix, France</dd></div>
         <div><dt>Contact</dt><dd><a href="mailto:{e['contact']}">{e['contact']}</a></dd></div>
       </dl>
