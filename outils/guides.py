@@ -17,6 +17,8 @@ Sources des faits, à reprendre si un texte change :
 - Niger : communiqué du DG des impôts du 19/11/2021 (ActuNiger) et présentation DGI du 21/06/2023 ; textes
   réglementaires d'après des sources tierces (impots.gouv.ne inaccessible, certificat expiré).
 - Guinée-Bissau : document de la DGCI « O que é uma fatura regular? » (Kontaktu ; loi n° 4/2022, Despacho MF n° 01/2023).
+- Tchad : presse (Tchadinfos 29/01/2026, Alwihda 21/01/2026) ; sanctions et base 2023 d'après DDD Invoices ; portail
+  fen.finances.gouv.td vérifié (page de connexion).
 - Opérateurs de mobile money : ../invoices, src/billing/rules.ts (MOBILE_MONEY_COUNTRIES, liste indicative).
 """
 import html
@@ -913,7 +915,69 @@ GUIDE_GW = dict(
              ("Kontaktu, plateforme de la DGCI de Guinée-Bissau", "https://kontaktu.mef.gw/")],
 )
 
-GUIDES = [GUIDE_MENTIONS, GUIDE_FNE, GUIDE_BENIN, GUIDE_MALI, GUIDE_NIGER, GUIDE_GW, GUIDE_FEC_BF, GUIDE_TOGO, GUIDE_SYSCOHADA, GUIDE_MOMO]
+# ---------------------------------------------------------------------------------------------------------------
+GUIDE_TCHAD = dict(
+    slug="facture-electronique-normalisee-fen-tchad",
+    titre="FEN au Tchad : la facture électronique normalisée expliquée",
+    court="La FEN au Tchad",
+    cat="Tchad · Facturation",
+    desc=("Facture électronique normalisée (FEN) au Tchad : loi de finances 2026, qui est concerné, déduction "
+          "de la TVA, dépenses publiques et portail FEN."),
+    lead=("Depuis la loi de finances 2026, les factures tchadiennes doivent être des factures électroniques "
+          "normalisées, validées par le système fiscal national. Ce qui change pour vous et vos clients."),
+    photo=("metallerie", "Soudeur au travail dans un atelier de métallerie"),
+    minutes=5,
+    cta=("Devis, stock et paiements depuis votre téléphone",
+         "Yanga Facturation n'est pas encore relié au système FEN, mais gère vos devis, commandes, clients, stock, "
+         "paiements Airtel Money et Moov Money et votre comptabilité SYSCOHADA."),
+    sommaire=[("quoi", "Qu'est-ce que la FEN ?"), ("qui", "Qui est concerné ?"),
+              ("consequences", "Ce que la FEN change"), ("portail", "Le portail FEN"),
+              ("verifier", "Ce qu'il reste à vérifier"), ("yanga", "Avec Yanga Facturation")],
+    corps="""
+<h2 id="quoi">Qu'est-ce que la FEN ?</h2>
+<p>La <b>facture électronique normalisée</b> (FEN) est une facture émise par voie électronique et <b>validée par le système fiscal national</b>, géré par la Direction générale des impôts (DGI). Elle s'inscrit dans la numérisation de l'administration fiscale tchadienne, avec la plateforme e-Tax pour les déclarations, les paiements et le contrôle.</p>
+<p>La <b>loi de finances 2026</b>, promulguée le 29 décembre 2025 et entrée en vigueur le 1er janvier 2026, en a fait une obligation générale. Selon une source spécialisée, la FEN existait déjà depuis le 1er janvier 2023, en vertu de la loi de finances pour 2023.</p>
+
+<h2 id="qui">Qui est concerné ?</h2>
+<p>Selon la Direction générale des impôts, citée par la presse tchadienne en janvier 2026, la facturation électronique normalisée devient obligatoire pour :</p>
+<ul>
+<li>les entreprises ;</li>
+<li>les ONG et les projets ;</li>
+<li>les professions libérales ;</li>
+<li>les organismes publics.</li>
+</ul>
+
+<h2 id="consequences">Ce que la FEN change</h2>
+<table>
+<thead><tr><th>Pour</th><th>Conséquence</th></tr></thead>
+<tbody>
+<tr><td>Vos clients assujettis à la TVA</td><td>Les factures papier ou non conformes sont <b>exclues de tout droit à déduction</b> de TVA.</td></tr>
+<tr><td>Les demandes de remboursement de crédit de TVA</td><td>Elles doivent reposer sur des factures électroniques validées ; les autres sont exclues.</td></tr>
+<tr><td>L'État et les organismes publics</td><td><b>Aucune dépense publique</b> ne peut être engagée sans facture électronique normalisée.</td></tr>
+</tbody>
+</table>
+<p>En pratique, si vous vendez à des entreprises ou à l'État, une facture qui n'est pas une FEN risque d'être refusée ou de ne pas être payée.</p>
+
+<h2 id="portail">Le portail FEN</h2>
+<p>La DGI met à disposition un portail en ligne, <a href="https://fen.finances.gouv.td/" rel="noopener">fen.finances.gouv.td</a>, accessible avec un compte. Selon une source spécialisée, l'inscription demande un NIF actif, et le portail permet de créer ses factures, ses clients, ses articles et ses achats.</p>
+
+<h2 id="verifier">Ce qu'il reste à vérifier</h2>
+<div class="encart"><p>Les articles de la loi de finances 2026 sur la FEN n'ont pas pu être consultés : les informations ci-dessus viennent de la presse tchadienne, qui rapporte les propos de la DGI et une circulaire du ministère des Finances du 20 janvier 2026. Selon une source spécialisée non officielle, les sanctions comprendraient une amende de 100 000 FCFA pour une désignation ou un taux de TVA erroné, et 100 000 FCFA par mois en cas de non-adoption après mise en demeure. Les conditions de raccordement d'un logiciel de facturation au système FEN ne sont pas publiées. Vérifiez auprès de la DGI ou de votre conseil.</p></div>
+
+<h2 id="yanga">Avec Yanga Facturation</h2>
+<p>Soyons clairs : <b>Yanga Facturation n'est pas encore relié au système FEN</b>. Vos factures doivent donc être émises sur le portail FEN de la DGI.</p>
+<p>Yanga reste utile au Tchad pour tout le reste : devis et commandes, fichier clients avec leur NIF, stock et achats, suivi des paiements par Airtel Money et Moov Money, relances et comptabilité SYSCOHADA.</p>
+""",
+    sources=[("Tchadinfos, 29 janvier 2026 : la DGI détaille les nouvelles mesures fiscales de la loi de finances 2026",
+              "https://tchadinfos.com/2026/01/29/loi-de-finances-2026-la-direction-generale-des-impots-detaille-les-nouvelles-mesures-fiscales/"),
+             ("Alwihda Info, 21 janvier 2026 : loi de finances 2026, une réforme axée sur la digitalisation",
+              "https://www.alwihdainfo.com/tchad-loi-de-finances-2026-une-reforme-axee-sur-la-digitalisation-et-la-mobilisation-des-ressources-a147610/"),
+             ("DDD Invoices : la facture électronique au Tchad (en anglais, source non officielle)",
+              "https://dddinvoices.com/learn/e-invoicing-in-chad"),
+             ("Portail FEN de la DGI du Tchad", "https://fen.finances.gouv.td/")],
+)
+
+GUIDES = [GUIDE_MENTIONS, GUIDE_FNE, GUIDE_BENIN, GUIDE_MALI, GUIDE_NIGER, GUIDE_GW, GUIDE_TCHAD, GUIDE_FEC_BF, GUIDE_TOGO, GUIDE_SYSCOHADA, GUIDE_MOMO]
 
 
 def _head(c, url, titre, desc, ld, og_type="article"):

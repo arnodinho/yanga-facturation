@@ -264,6 +264,15 @@ NORMALISEE = {
                 "logiciel autorisé ou par un imprimeur agréé. Yanga Facturation ne gère pas encore ce format : ses "
                 "factures ne remplacent pas la facture réglementaire."),
         lien="Tout comprendre sur la facturation en Guinée-Bissau"),
+    "tchad": dict(
+        guide="GUIDE_TCHAD", fiche="FEN pas encore prise en charge",
+        faq=("Au Tchad, la loi de finances 2026 rend obligatoire la facture électronique normalisée (FEN), validée "
+             "par le système fiscal national : les factures papier ou non conformes n'ouvrent droit ni à déduction ni "
+             "à remboursement de TVA. Yanga Facturation n'est pas encore relié au système FEN."),
+        encart=("Au Tchad, la facture électronique normalisée (FEN) est obligatoire depuis la loi de finances 2026 "
+                "pour les entreprises, ONG, projets, professions libérales et organismes publics. Yanga Facturation "
+                "n'est pas encore relié au système FEN : ses factures ne remplacent pas la FEN."),
+        lien="Tout comprendre sur la FEN"),
     "mali": dict(
         guide="GUIDE_MALI", fiche="Imprimée avec hologramme, hors Yanga",
         faq=("Au Mali, la facture normalisée est un document imprimé en double feuillet et sécurisé par un "
