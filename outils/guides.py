@@ -1,0 +1,500 @@
+"""Guides pratiques (/guides/ et /guides/<slug>/), générés par outils/pages-pays.py.
+
+Sources des faits, à reprendre si un texte change :
+- Cameroun, mentions obligatoires : CGI art. 150 (5), repris par l'art. 8 bis (2) (loi de finances 2025) ;
+  exposé des motifs du projet de loi de finances 2025, p. 23-24 (https://rfp.cm/wp-content/uploads/2024/12/expMotif_fr.pdf).
+- Cameroun, TVA 19,25 % (17,5 % + 10 % de centimes additionnels communaux) : fiche TVA de la DGI
+  (https://impots.cm/sites/default/files/documents/FICHE%20TVA.pdf).
+- Comptes SYSCOHADA : plan révisé (exercices ouverts à compter du 1er janvier 2018) et comptes par défaut de
+  l'application (../invoices, src/domain/accounting.ts).
+- Opérateurs de mobile money : ../invoices, src/billing/rules.ts (MOBILE_MONEY_COUNTRIES, liste indicative).
+"""
+import html
+import json
+
+PUBLIE = "2026-12-14"
+PUBLIE_TXT = "14 décembre 2026"
+
+
+def esc(t):
+    return html.escape(t, quote=True)
+
+
+CSS_GUIDES = """
+/* Guides */
+.g-hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.g-meta{margin-top:18px;font-size:14px;color:#9fb0e8}
+.g-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
+.prose{max-width:72ch;font-size:17px;line-height:1.7}
+.prose>*+*{margin-top:18px}
+.prose h2{font-size:clamp(24px,2.6vw,32px);margin-top:44px;scroll-margin-top:90px}
+.prose h3{margin-top:28px}
+.prose p,.prose li{color:var(--ink)}
+.prose ul,.prose ol{padding-left:1.3em;display:grid;gap:8px}
+.prose a{color:var(--blue)}
+:root[data-theme=dark] .prose a{color:#7fd3f7}
+@media(prefers-color-scheme:dark){.prose a{color:#7fd3f7}}
+.prose table{width:100%;border-collapse:collapse;font-size:15px;display:block;overflow-x:auto}
+.prose th,.prose td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.prose th{font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.prose td.n,.prose th.n{text-align:right;white-space:nowrap}
+.prose code{font-size:.92em;background:var(--soft);padding:1px 6px;border-radius:6px}
+.encart{background:var(--soft);border-left:4px solid var(--cyan);border-radius:12px;padding:16px 20px}
+.encart p{margin:0}
+.encart p+p{margin-top:8px}
+.sommaire{background:var(--soft);border-radius:var(--r);padding:22px 24px}
+.sommaire h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 10px}
+.sommaire ol{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:15px}
+.sommaire a{text-decoration:none}
+.side{position:sticky;top:90px;display:grid;gap:18px}
+.side .cta-card{background:var(--night);color:#fff;border-radius:var(--r);padding:24px;display:grid;gap:12px}
+.side .cta-card p{color:#c9d3f5;font-size:15px}
+.facture{background:#fff;color:#1c2033;border-radius:18px;padding:22px;font-size:14px;line-height:1.5;box-shadow:0 24px 50px -24px #0f1b4c66;border:1px solid #e6eaf5}
+.facture .fh{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.facture b{font-weight:700}
+.prose .facture p,.prose .facture td,.prose .facture th{color:#1c2033}.prose .facture th{color:#4a5375}
+.facture .num{display:inline-block;background:#e6f7fd;color:#0b6f95;font-weight:700;border-radius:6px;padding:0 6px;font-size:12px;margin-right:4px}
+.facture table{display:table;font-size:13px;margin-top:12px}
+.facture td,.facture th{border-bottom:1px solid #eef0f6;padding:6px 8px}
+.facture th{color:#4a5375}
+.facture .tot td{font-weight:700;border:0}
+.g-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.g-card{display:grid;grid-template-rows:auto 1fr;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:transform .15s}
+.g-card:hover{transform:translateY(-2px)}
+.g-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.g-card div{padding:22px;display:grid;gap:8px;align-content:start}
+.g-card p{color:var(--muted);font-size:15px}
+.g-card .k{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)}
+:root[data-theme=dark] .g-card .k{color:#7fd3f7}
+@media(prefers-color-scheme:dark){.g-card .k{color:#7fd3f7}}
+@media(max-width:960px){.g-body{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+"""
+
+AVERTISSEMENT = ('<div class="encart"><p><b>À savoir.</b> Ce guide donne des repères généraux, à jour au {date}. '
+                 "Il ne remplace pas l'avis d'un expert-comptable ou d'un conseil fiscal, qui connaît votre situation.</p></div>")
+
+# ---------------------------------------------------------------------------------------------------------------
+GUIDE_MENTIONS = dict(
+    slug="mentions-obligatoires-facture-cameroun",
+    titre="Mentions obligatoires d'une facture au Cameroun : la liste complète",
+    court="Mentions obligatoires d'une facture au Cameroun",
+    cat="Cameroun · Facturation",
+    desc=("Les 9 mentions obligatoires d'une facture au Cameroun (CGI, art. 150) : NIU du fournisseur et du client, "
+          "TVA à 19,25 %, exemple de facture conforme."),
+    lead=("NIU du fournisseur et du client, TVA à 19,25 %, mentions « Exonérée » : voici ce que le Code général des "
+          "impôts exige sur une facture camerounaise, et pourquoi vos clients y tiennent."),
+    photo=("boutique", "Commerçant dans sa boutique, devant ses rayons"),
+    minutes=6,
+    sommaire=[("pourquoi", "Pourquoi c'est important"), ("liste", "Les 9 mentions obligatoires"),
+              ("niu", "Le NIU du fournisseur et du client"), ("tva", "La TVA à 19,25 %"),
+              ("exemple", "Exemple de facture conforme"), ("electronique", "Et la facture électronique ?"),
+              ("yanga", "Avec Yanga Facturation")],
+    corps="""
+<h2 id="pourquoi">Pourquoi c'est important</h2>
+<p>Au Cameroun, les mentions d'une facture sont fixées par l'<b>article 150, alinéa 5, du Code général des impôts</b> (CGI). Cet article encadre le droit à déduction de la TVA : une facture incomplète peut empêcher votre client professionnel de récupérer la TVA qu'il vous a payée.</p>
+<p>Depuis la <b>loi de finances 2025</b>, l'article 8 bis du CGI renvoie à la même liste pour l'impôt sur les sociétés : une charge justifiée par une facture qui ne porte pas ces mentions peut être refusée en déduction. Vos clients ont donc tout intérêt à exiger des factures complètes, et une facture bien faite devient un argument commercial.</p>
+
+<h2 id="liste">Les 9 mentions obligatoires</h2>
+<p>L'exposé des motifs de la loi de finances 2025 reprend la liste de l'article 150 (5) du CGI :</p>
+<table>
+<thead><tr><th>#</th><th>Mention</th><th>En pratique</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Le numéro d'identifiant unique (NIU) du fournisseur et du client</td><td>Votre NIU et celui de votre client, tels qu'ils figurent sur l'attestation d'immatriculation.</td></tr>
+<tr><td>2</td><td>La date de facturation</td><td>Le jour où la facture est émise.</td></tr>
+<tr><td>3</td><td>Le nom, la raison sociale, l'adresse complète et le numéro du registre de commerce du fournisseur</td><td>Votre dénomination, votre adresse et votre numéro RCCM.</td></tr>
+<tr><td>4</td><td>L'identité complète du client</td><td>Nom ou raison sociale et adresse du client.</td></tr>
+<tr><td>5</td><td>La nature, l'objet et le détail de la transaction</td><td>Une ligne par produit ou service : désignation, quantité, prix unitaire.</td></tr>
+<tr><td>6</td><td>Le prix hors taxe</td><td>Le montant HT de chaque ligne et le total HT.</td></tr>
+<tr><td>7</td><td>Le taux et le montant de la taxe correspondante</td><td>Par exemple TVA 19,25 % et son montant en FCFA.</td></tr>
+<tr><td>8</td><td>Le montant total toutes taxes comprises dû par le client</td><td>Le total TTC, en FCFA.</td></tr>
+<tr><td>9</td><td>Les mentions « Exonérée » ou « prise en charge État », le cas échéant, par produit</td><td>Seulement pour les produits concernés, ligne par ligne.</td></tr>
+</tbody>
+</table>
+<p>La liste ne parle pas de numérotation. Numéroter vos factures dans l'ordre, sans trou ni doublon, reste la règle comptable de base : c'est ce qui permet de prouver qu'aucune vente n'a été oubliée.</p>
+
+<h2 id="niu">Le NIU du fournisseur et du client</h2>
+<p>Le texte demande le NIU <b>des deux parties</b>. C'est la mention la plus souvent oubliée : beaucoup de factures portent le NIU du vendeur, mais pas celui du client.</p>
+<ul>
+<li>Demandez le NIU de chaque client professionnel dès la première commande, et enregistrez-le sur sa fiche.</li>
+<li>Vérifiez-le : une erreur d'un caractère suffit à rendre la mention inutilisable.</li>
+<li>Pour un client particulier sans NIU, indiquez au moins son identité complète, et voyez avec votre comptable la conduite à tenir.</li>
+</ul>
+
+<h2 id="tva">La TVA à 19,25 %</h2>
+<p>Le taux général de TVA au Cameroun est de <b>19,25 %</b> : 17,5 % de TVA, plus 10 % de centimes additionnels communaux calculés sur cette TVA (17,5 % × 10 % = 1,75 %). Sur la facture, il apparaît comme un taux unique.</p>
+<table>
+<thead><tr><th>Exemple</th><th class="n">Montant</th></tr></thead>
+<tbody>
+<tr><td>Prix hors taxe</td><td class="n">100 000 FCFA</td></tr>
+<tr><td>TVA (17,5 %)</td><td class="n">17 500 FCFA</td></tr>
+<tr><td>Centimes additionnels communaux (10 % de la TVA)</td><td class="n">1 750 FCFA</td></tr>
+<tr><td><b>Total TVA à 19,25 %</b></td><td class="n"><b>19 250 FCFA</b></td></tr>
+<tr><td><b>Total TTC</b></td><td class="n"><b>119 250 FCFA</b></td></tr>
+</tbody>
+</table>
+<p>Les montants s'écrivent en francs CFA, sans centimes. Pour un produit exonéré, la ligne porte la mention « Exonérée » au lieu du taux.</p>
+
+<h2 id="exemple">Exemple de facture conforme</h2>
+<p>Les numéros renvoient aux mentions du tableau ci-dessus. Entreprises et montants fictifs.</p>
+<div class="facture" role="img" aria-label="Exemple de facture camerounaise avec ses mentions obligatoires numérotées">
+  <div class="fh">
+    <div><span class="num">3</span><b>Boutique Mballa SARL</b><br>Rue Joss, Douala<br>RCCM RC/DLA/2021/B/1234<br><span class="num">1</span>NIU M012345678901A</div>
+    <div><b>Facture FA-2026-0142</b><br><span class="num">2</span>Date : 14/12/2026</div>
+  </div>
+  <p style="margin-top:12px"><span class="num">4</span><b>Client :</b> Hôtel Le Wouri SA, boulevard de la Liberté, Douala · <span class="num">1</span>NIU P098765432109B</p>
+  <table>
+    <thead><tr><th><span class="num">5</span>Désignation</th><th class="n">Qté</th><th class="n">PU HT</th><th class="n"><span class="num">6</span>Total HT</th><th><span class="num">7</span>TVA</th></tr></thead>
+    <tbody>
+      <tr><td>Riz parfumé, sac de 25 kg</td><td class="n">10</td><td class="n">14 000</td><td class="n">140 000</td><td>19,25 %</td></tr>
+      <tr><td>Huile de palme, bidon de 5 L</td><td class="n">20</td><td class="n">8 000</td><td class="n">160 000</td><td>19,25 %</td></tr>
+      <tr class="tot"><td colspan="3">Total HT</td><td class="n">300 000</td><td></td></tr>
+      <tr class="tot"><td colspan="3"><span class="num">7</span>TVA 19,25 %</td><td class="n">57 750</td><td></td></tr>
+      <tr class="tot"><td colspan="3"><span class="num">8</span>Total TTC dû (FCFA)</td><td class="n">357 750</td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="electronique">Et la facture électronique ?</h2>
+<p>La loi de finances 2026 prévoit une facturation électronique, avec des logiciels agréés et une transmission des factures à la Direction générale des impôts. En décembre 2026, ses modalités d'application (texte d'application, spécifications techniques, procédure d'agrément) n'étaient pas encore publiées. D'ici là, une facture qui porte les mentions de l'article 150 reste la référence.</p>
+
+<h2 id="yanga">Avec Yanga Facturation</h2>
+<ul>
+<li>Votre RCCM et votre NIU sont repris sur chaque facture ; le NIU de l'entreprise est exigé pour valider une facture.</li>
+<li>Le NIU de vos clients professionnels s'enregistre sur leur fiche et apparaît sur leurs factures.</li>
+<li>Le taux de 19,25 % est proposé à la création de l'entreprise, à activer après validation par votre comptable.</li>
+<li>Les factures sont numérotées dans l'ordre, sans trou, et ne se modifient plus une fois validées : une correction passe par un avoir.</li>
+<li>La facture part en PDF par WhatsApp ou par e-mail.</li>
+</ul>
+""",
+    sources=[("Exposé des motifs du projet de loi de finances 2025 du Cameroun (article 8 bis, p. 23-24)",
+              "https://rfp.cm/wp-content/uploads/2024/12/expMotif_fr.pdf"),
+             ("Fiche TVA de la Direction générale des impôts du Cameroun",
+              "https://impots.cm/sites/default/files/documents/FICHE%20TVA.pdf")],
+)
+
+# ---------------------------------------------------------------------------------------------------------------
+GUIDE_SYSCOHADA = dict(
+    slug="plan-comptable-syscohada",
+    titre="Le plan comptable SYSCOHADA expliqué simplement",
+    court="Le plan comptable SYSCOHADA expliqué",
+    cat="Comptabilité · OHADA",
+    desc=("Le SYSCOHADA révisé en clair : les 8 classes de comptes, les comptes d'une petite entreprise "
+          "et des exemples d'écritures en FCFA."),
+    lead=("Classes de comptes, comptes clients, TVA, caisse et mobile money : l'essentiel du plan comptable "
+          "SYSCOHADA pour un commerçant, un artisan ou une PME, avec des exemples d'écritures."),
+    photo=("bureau", "Deux professionnelles souriantes avec leurs ordinateurs portables"),
+    minutes=7,
+    sommaire=[("quoi", "Le SYSCOHADA, c'est quoi ?"), ("classes", "Les 8 classes de comptes"),
+              ("comptes", "Les comptes d'une petite entreprise"), ("ecritures", "Exemples d'écritures"),
+              ("journaux", "Les journaux"), ("yanga", "Avec Yanga Facturation")],
+    corps="""
+<h2 id="quoi">Le SYSCOHADA, c'est quoi ?</h2>
+<p>Le <b>SYSCOHADA</b> est le système comptable de l'OHADA, l'Organisation pour l'harmonisation en Afrique du droit des affaires. Il s'applique dans les 17 États membres, dont les 14 pays de l'UEMOA et de la CEMAC. Sa version actuelle, le <b>SYSCOHADA révisé</b>, adoptée en 2017, s'applique aux exercices ouverts à compter du 1er janvier 2018.</p>
+<p>Il fixe un <b>plan de comptes</b> commun : chaque opération (une vente, un achat, un paiement) est enregistrée dans des comptes numérotés, toujours les mêmes d'un pays à l'autre. Votre comptable, votre banque et l'administration lisent ainsi vos chiffres de la même façon.</p>
+
+<h2 id="classes">Les 8 classes de comptes</h2>
+<p>Le premier chiffre d'un compte indique sa classe :</p>
+<table>
+<thead><tr><th>Classe</th><th>Contenu</th><th>Exemples</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Ressources durables</td><td>Capital, emprunts</td></tr>
+<tr><td>2</td><td>Actif immobilisé</td><td>Matériel, véhicules, logiciels</td></tr>
+<tr><td>3</td><td>Stocks</td><td>Marchandises, matières premières</td></tr>
+<tr><td>4</td><td>Tiers</td><td>Clients, fournisseurs, État (TVA)</td></tr>
+<tr><td>5</td><td>Trésorerie</td><td>Banque, caisse, mobile money</td></tr>
+<tr><td>6</td><td>Charges des activités ordinaires</td><td>Achats, loyers, salaires</td></tr>
+<tr><td>7</td><td>Produits des activités ordinaires</td><td>Ventes de marchandises, services</td></tr>
+<tr><td>8</td><td>Autres charges et autres produits (HAO)</td><td>Opérations hors activités ordinaires</td></tr>
+</tbody>
+</table>
+<p>Les classes 1 à 5 forment le bilan (ce que l'entreprise possède et doit) ; les classes 6 à 8, le compte de résultat (ce qu'elle gagne et dépense).</p>
+
+<h2 id="comptes">Les comptes d'une petite entreprise</h2>
+<p>Au quotidien, une poignée de comptes suffit à suivre l'essentiel :</p>
+<table>
+<thead><tr><th>Compte</th><th>Intitulé</th><th>Quand l'utiliser</th></tr></thead>
+<tbody>
+<tr><td><code>4111</code></td><td>Clients</td><td>Ce que vos clients vous doivent</td></tr>
+<tr><td><code>4011</code></td><td>Fournisseurs</td><td>Ce que vous devez à vos fournisseurs</td></tr>
+<tr><td><code>701</code></td><td>Ventes de marchandises</td><td>Vente de produits achetés pour être revendus</td></tr>
+<tr><td><code>706</code></td><td>Services vendus</td><td>Prestations de services</td></tr>
+<tr><td><code>601</code></td><td>Achats de marchandises</td><td>Achats destinés à la revente</td></tr>
+<tr><td><code>4431</code></td><td>TVA facturée sur ventes</td><td>TVA collectée sur vos factures</td></tr>
+<tr><td><code>4452</code></td><td>TVA récupérable sur achats</td><td>TVA payée à vos fournisseurs</td></tr>
+<tr><td><code>521</code></td><td>Banques locales</td><td>Votre compte bancaire</td></tr>
+<tr><td><code>571</code></td><td>Caisse</td><td>Les espèces</td></tr>
+<tr><td><code>552</code></td><td>Monnaie électronique – téléphone portable</td><td>Votre portefeuille de mobile money</td></tr>
+<tr><td><code>585</code></td><td>Virements de fonds</td><td>Passage d'argent d'un compte de trésorerie à un autre</td></tr>
+</tbody>
+</table>
+<p>Votre comptable peut créer des sous-comptes (par exemple un compte 552 par opérateur) pour suivre chaque portefeuille séparément.</p>
+
+<h2 id="ecritures">Exemples d'écritures</h2>
+<p>Chaque écriture équilibre un <b>débit</b> et un <b>crédit</b> du même montant. Exemple au Cameroun, avec une TVA à 19,25 %.</p>
+<h3>1. Vous facturez 300 000 FCFA HT de marchandises</h3>
+<table>
+<thead><tr><th>Compte</th><th class="n">Débit</th><th class="n">Crédit</th></tr></thead>
+<tbody>
+<tr><td>4111 Clients</td><td class="n">357 750</td><td class="n"></td></tr>
+<tr><td>701 Ventes de marchandises</td><td class="n"></td><td class="n">300 000</td></tr>
+<tr><td>4431 TVA facturée sur ventes</td><td class="n"></td><td class="n">57 750</td></tr>
+</tbody>
+</table>
+<h3>2. Le client vous paie par mobile money</h3>
+<table>
+<thead><tr><th>Compte</th><th class="n">Débit</th><th class="n">Crédit</th></tr></thead>
+<tbody>
+<tr><td>552 Monnaie électronique – téléphone portable</td><td class="n">357 750</td><td class="n"></td></tr>
+<tr><td>4111 Clients</td><td class="n"></td><td class="n">357 750</td></tr>
+</tbody>
+</table>
+<p>Le compte client revient à zéro : la facture est soldée. Payée en espèces, elle aurait été débitée au 571 Caisse ; par virement, au 521 Banques.</p>
+
+<h2 id="journaux">Les journaux</h2>
+<p>Les écritures sont classées dans des <b>journaux</b> : le journal des ventes pour les factures, le journal des achats pour les factures fournisseurs, et un journal par compte de trésorerie (banque, caisse, mobile money) pour les paiements. En fin de mois, le solde du compte 552 doit correspondre au solde affiché par votre opérateur.</p>
+
+<h2 id="yanga">Avec Yanga Facturation</h2>
+<ul>
+<li>Chaque facture, avoir et paiement génère son écriture SYSCOHADA, dans le bon journal.</li>
+<li>Les paiements par mobile money vont au compte 552, les espèces au 571, les virements au 521.</li>
+<li>Les comptes proposés sont des valeurs de départ : votre comptable les adapte à votre entreprise.</li>
+<li>Votre comptable est invité gratuitement et exporte le journal en un clic.</li>
+</ul>
+""",
+    sources=[("OHADA, plan de comptes normalisés du SYSCOHADA révisé",
+              "https://www.ohada.com/actualite/3999/plan-de-comptes-normalises-du-syscohada-revise.html")],
+)
+
+# ---------------------------------------------------------------------------------------------------------------
+GUIDE_MOMO = dict(
+    slug="encaisser-paiements-mobile-money",
+    titre="Encaisser les paiements par mobile money : le guide pour les entreprises",
+    court="Encaisser les paiements par mobile money",
+    cat="Paiements · Mobile money",
+    desc=("Orange Money, MTN MoMo, Wave : encaisser vos clients par mobile money sans erreur, éviter les faux SMS "
+          "de paiement et passer les bonnes écritures."),
+    lead=("Le mobile money est devenu le premier moyen de paiement de vos clients. Voici comment l'encaisser "
+          "proprement : séparer les portefeuilles, vérifier chaque paiement, suivre vos factures et votre comptabilité."),
+    photo=("marche", "Commerçante souriante à son étal, sur un marché animé"),
+    minutes=6,
+    sommaire=[("pourquoi", "Pourquoi organiser vos encaissements"), ("regles", "6 règles pour encaisser sans erreur"),
+              ("frais", "Les frais de l'opérateur"), ("compta", "En comptabilité"),
+              ("operateurs", "Les opérateurs par pays"), ("yanga", "Avec Yanga Facturation")],
+    corps="""
+<h2 id="pourquoi">Pourquoi organiser vos encaissements</h2>
+<p>Orange Money, MTN MoMo, Wave, Moov Money, Airtel Money : vos clients paient de plus en plus depuis leur téléphone. C'est rapide, mais vite confus quand les paiements arrivent sur un numéro personnel, sans lien avec les factures. Résultat : des factures crues impayées alors qu'elles sont réglées, des relances gênantes, et une comptabilité impossible à rapprocher.</p>
+
+<h2 id="regles">6 règles pour encaisser sans erreur</h2>
+<ol>
+<li><b>Séparez le professionnel du personnel.</b> Utilisez un numéro, et si possible un compte marchand ou professionnel proposé par votre opérateur, réservé à l'entreprise.</li>
+<li><b>Vérifiez le paiement vous-même.</b> Ne remettez pas la marchandise sur la foi d'une capture d'écran ou d'un SMS montré par le client : les faux messages de paiement existent. Contrôlez la réception sur votre propre téléphone (SMS de l'opérateur, historique ou solde de votre compte).</li>
+<li><b>Notez la référence de la transaction.</b> Chaque paiement a un identifiant unique. Enregistrez-le avec le paiement : c'est votre preuve en cas de litige.</li>
+<li><b>Rattachez chaque paiement à une facture.</b> Indiquez le numéro de facture dans le motif du transfert quand l'opérateur le permet, et enregistrez le paiement sur la facture correspondante.</li>
+<li><b>Acceptez les paiements partiels, mais suivez-les.</b> Un client qui paie en deux fois laisse une facture partiellement payée : le reste dû doit rester visible.</li>
+<li><b>Rapprochez chaque mois.</b> Comparez le solde de votre portefeuille avec les paiements enregistrés. Un écart signale un paiement oublié, des frais non comptés ou une erreur.</li>
+</ol>
+
+<h2 id="frais">Les frais de l'opérateur</h2>
+<p>Selon l'opérateur et le type de compte, des frais peuvent s'appliquer au transfert, au paiement marchand ou au retrait. Mettez-vous d'accord avec vos clients sur qui les supporte, et enregistrez ceux qui restent à votre charge : sans cela, le solde de votre portefeuille ne correspondra jamais à vos factures.</p>
+
+<h2 id="compta">En comptabilité</h2>
+<p>Dans le plan SYSCOHADA révisé, le mobile money a son propre compte de trésorerie : <code>552</code> Monnaie électronique – téléphone portable. Quand un client règle une facture de 357 750 FCFA :</p>
+<table>
+<thead><tr><th>Compte</th><th class="n">Débit</th><th class="n">Crédit</th></tr></thead>
+<tbody>
+<tr><td>552 Monnaie électronique – téléphone portable</td><td class="n">357 750</td><td class="n"></td></tr>
+<tr><td>4111 Clients</td><td class="n"></td><td class="n">357 750</td></tr>
+</tbody>
+</table>
+<p>Quand vous transférez de l'argent du portefeuille vers la banque, l'opération passe par le compte <code>585</code> Virements de fonds. Les frais de l'opérateur sont des charges : votre comptable choisit le compte adapté. Pour aller plus loin, lisez notre guide <a href="/guides/plan-comptable-syscohada/">le plan comptable SYSCOHADA expliqué</a>.</p>
+
+<h2 id="operateurs">Les opérateurs par pays</h2>
+<table>
+<thead><tr><th>Pays</th><th>Principaux opérateurs</th></tr></thead>
+<tbody>
+{operateurs}
+</tbody>
+</table>
+<p>Liste indicative : l'offre évolue, vérifiez auprès des opérateurs de votre pays.</p>
+
+<h2 id="yanga">Avec Yanga Facturation</h2>
+<ul>
+<li>Vous enregistrez chaque paiement avec son opérateur (Orange Money, MTN MoMo, Wave…) et sa référence de transaction.</li>
+<li>La facture passe en payée ou partiellement payée, et le reste dû reste visible.</li>
+<li>Chaque paiement passe son écriture SYSCOHADA au compte 552, sans ressaisie.</li>
+<li>Les relances partent vers les clients qui n'ont pas encore payé, automatiquement en formule Pro.</li>
+<li>Au Cameroun, au Congo, au Gabon, en Côte d'Ivoire, au Sénégal et au Bénin, votre abonnement à Yanga Facturation se règle aussi par mobile money.</li>
+</ul>
+""",
+    sources=[("OHADA, plan de comptes normalisés du SYSCOHADA révisé",
+              "https://www.ohada.com/actualite/3999/plan-de-comptes-normalises-du-syscohada-revise.html")],
+)
+
+GUIDES = [GUIDE_MENTIONS, GUIDE_SYSCOHADA, GUIDE_MOMO]
+
+
+def _head(c, url, titre, desc, ld, og_type="article"):
+    return f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(titre)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="theme-color" content="#0f1b4c">
+<link rel="canonical" href="{url}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="{og_type}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Yanga | Facturation">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{esc(titre)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{c['SITE']}og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{c['SITE']}og-image.jpg">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{c['style'].replace('</style>', c['CSS_PAGE'] + CSS_GUIDES + '</style>')}
+</head>
+<body>
+
+{c['entete']}
+"""
+
+
+def _fin(c):
+    return f"""
+<section class="band final">
+  <img decoding="async" src="/img/pagnes.webp" srcset="/img/pagnes-640.webp 640w, /img/pagnes.webp 1000w" sizes="100vw" alt="Pagnes en tissu wax colorés" loading="lazy">
+  <div class="wrap">
+    <h2>Envoyez votre première facture aujourd'hui.</h2>
+    <p class="lead">Deux mois de formule Essentiel offerts, puis une formule gratuite pour toujours.</p>
+    <div class="cta">
+      <a class="btn pri" href="{c['APP']}/inscription">Créer mon compte</a>
+      <a class="btn sec" href="/guides/">Tous les guides</a>
+    </div>
+  </div>
+</section>
+</main>
+
+{c['pied']}
+
+<script>
+{c['script']}
+</script>
+</body>
+</html>
+"""
+
+
+def _carte(g):
+    p, alt = g["photo"]
+    return (f'<a class="g-card" href="/guides/{g["slug"]}/"><img decoding="async" loading="lazy" src="/img/{p}-640.webp" '
+            f'alt="{esc(alt)}"><div><p class="k">{esc(g["cat"])}</p><h3>{esc(g["court"])}</h3>'
+            f'<p>{esc(g["desc"])}</p></div></a>')
+
+
+def page_guide(g, c, operateurs_html):
+    SITE = c["SITE"]
+    url = f"{SITE}guides/{g['slug']}/"
+    titre = g["titre"] if len(g["titre"]) > 55 else f"{g['titre']} | Yanga Facturation"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "@id": url + "#article", "headline": g["titre"], "description": g["desc"],
+         "inLanguage": "fr", "datePublished": PUBLIE, "dateModified": PUBLIE, "mainEntityOfPage": url,
+         "image": f"{SITE}img/{g['photo'][0]}.webp",
+         "author": {"@id": SITE + "#org"}, "publisher": {"@id": SITE + "#org"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "guides/"},
+            {"@type": "ListItem", "position": 3, "name": g["court"], "item": url}]},
+    ]}
+    p, alt = g["photo"]
+    sommaire = "".join(f'<li><a href="#{a}">{esc(t)}</a></li>' for a, t in g["sommaire"])
+    corps = g["corps"].replace("{operateurs}", operateurs_html)
+    sources = "".join(f'<li><a href="{u}" rel="noopener">{esc(t)}</a></li>' for t, u in g["sources"])
+    autres = "".join(_carte(o) for o in GUIDES if o is not g)
+    return _head(c, url, titre, g["desc"], ld) + f"""
+<main>
+<section class="band hero ph-hero g-hero">
+  <div class="wrap">
+    <div>
+      <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/guides/">Guides</a> › {esc(g['court'])}</nav>
+      <p class="chip"><i></i>{esc(g['cat'])}</p>
+      <h1>{esc(g['titre'])}</h1>
+      <p class="lead">{esc(g['lead'])}</p>
+      <p class="g-meta">Publié le {PUBLIE_TXT} · {g['minutes']} min de lecture · par l'équipe Yanga Facturation</p>
+    </div>
+    <div class="ph-visu">
+      <figure><img decoding="async" fetchpriority="high" src="/img/{p}.webp" srcset="/img/{p}-640.webp 640w, /img/{p}.webp 1000w" sizes="(max-width: 900px) 100vw, 40vw" alt="{esc(alt)}"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap g-body">
+    <article class="prose">
+      <nav class="sommaire" aria-labelledby="som-t"><h2 id="som-t">Sommaire</h2><ol>{sommaire}</ol></nav>
+      {corps}
+      {AVERTISSEMENT.format(date=PUBLIE_TXT)}
+      <h2 id="sources">Sources</h2>
+      <ul>{sources}</ul>
+    </article>
+    <aside class="side">
+      <div class="cta-card">
+        <h3>Facturez en règle, depuis votre téléphone</h3>
+        <p>Yanga Facturation applique ces règles pour vous : identifiants, TVA, numérotation, mobile money et écritures SYSCOHADA.</p>
+        <a class="btn pri" href="{c['APP']}/inscription">Essayer gratuitement</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="head"><h2>À lire aussi.</h2></div>
+    <div class="g-cards">{autres}</div>
+  </div>
+</section>
+""" + _fin(c)
+
+
+def page_index(c):
+    SITE = c["SITE"]
+    url = SITE + "guides/"
+    titre = "Guides de la facturation en Afrique | Yanga Facturation"
+    desc = ("Guides gratuits pour les entreprises de l'UEMOA et de la CEMAC : mentions des factures, "
+            "plan SYSCOHADA, encaissement par mobile money.")
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": url, "url": url, "name": titre, "description": desc, "inLanguage": "fr",
+         "isPartOf": {"@id": SITE + "#site"},
+         "hasPart": [{"@id": f"{SITE}guides/{g['slug']}/#article"} for g in GUIDES]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": "Guides", "item": url}]},
+    ]}
+    cartes = "".join(_carte(g) for g in GUIDES)
+    return _head(c, url, titre, desc, ld, og_type="website") + f"""
+<main>
+<section class="band hero">
+  <div class="wrap" style="display:block">
+    <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › Guides</nav>
+    <p class="chip"><i></i>Guides pratiques</p>
+    <h1>Facturer, encaisser, compter : les guides.</h1>
+    <p class="lead">Des réponses claires aux questions des commerçants, artisans et PME de l'UEMOA et de la CEMAC.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="g-cards">{cartes}</div>
+  </div>
+</section>
+""" + _fin(c)

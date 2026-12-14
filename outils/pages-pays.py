@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Génère les pages pays (logiciel-facturation-<pays>/index.html), 404.html et sitemap.xml.
+"""Génère les pages pays (logiciel-facturation-<pays>/index.html), les guides (guides/, contenu dans
+outils/guides.py), la page À propos, 404.html et sitemap.xml.
 
 Le style, l'en-tête et le pied de page sont repris de index.html : relancer ce script
 après toute modification de ces parties de la page d'accueil.
@@ -15,10 +16,13 @@ Les faits par pays viennent de l'application (../invoices) :
 import html
 import json
 import re
+import sys
 from datetime import date
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import guides  # noqa: E402
 SITE = "https://www.yanga-facturation.com/"
 APP = "https://app.yanga-facturation.com"
 
@@ -254,6 +258,8 @@ def page(p, style, entete, pied, script):
         suivi = "à suivre les paiements de vos clients"
         fiche_pay = "Espèces, virement, chèque, carte"
         fact_pay = '<p class="k">Paiements</p><h3>Chaque encaissement suivi</h3><p>Espèces, virement, chèque ou carte : chaque paiement reçu est enregistré, et la facture passe en payée ou partiellement payée.</p>'
+    gl = ([guides.GUIDE_MENTIONS] if p["slug"] == "cameroun" else []) + [guides.GUIDE_SYSCOHADA, guides.GUIDE_MOMO]
+    liens_guides = " · ".join(f'<a href="/guides/{g["slug"]}/">{esc(g["court"])}</a>' for g in gl)
     photo, photo_alt = PHOTOS[p["slug"]]
     captures = "\n".join(
         f'      <figure class="phone"><div><img decoding="async" loading="lazy" src="/img/{n}.webp" width="600" height="{h}" alt="{esc(alt)}"></div><figcaption>{esc(cap)}</figcaption></figure>'
@@ -333,6 +339,7 @@ def page(p, style, entete, pied, script):
       <div class="fact"><p class="k">TVA</p><h3>Vos taux, ligne par ligne</h3><p>{esc(p['tva'])}</p></div>
       <div class="fact">{fact_pay}</div>
     </div>
+    <p class="more">À lire : {liens_guides}</p>
   </div>
 </section>
 
@@ -638,6 +645,14 @@ def main():
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(page(p, style, entete, pied, script))
     (RACINE / "404.html").write_text(page_404(style, entete, pied, script))
+    ctx = dict(SITE=SITE, APP=APP, CSS_PAGE=CSS_PAGE, style=style, entete=entete, pied=pied, script=script)
+    ops_html = "\n".join(f"<tr><td><a href=\"/logiciel-facturation-{q['slug']}/\">{esc(q['nom'])}</a></td><td>{esc(', '.join(OPS[o] for o in q['ops']))}</td></tr>"
+                          for q in PAYS if q["ops"])
+    (RACINE / "guides").mkdir(exist_ok=True)
+    (RACINE / "guides" / "index.html").write_text(guides.page_index(ctx))
+    for g in guides.GUIDES:
+        (RACINE / "guides" / g["slug"]).mkdir(exist_ok=True)
+        (RACINE / "guides" / g["slug"] / "index.html").write_text(guides.page_guide(g, ctx, ops_html))
     (RACINE / "a-propos").mkdir(exist_ok=True)
     (RACINE / "a-propos" / "index.html").write_text(page_apropos(style, entete, pied, script))
     jour = date.today().isoformat()
@@ -647,12 +662,13 @@ def main():
     <image:image><image:loc>{SITE}og-image.jpg</image:loc></image:image>
     <image:image><image:loc>{SITE}img/app-desktop.webp</image:loc></image:image>
     <image:image><image:loc>{SITE}img/app-mobile.webp</image:loc></image:image>
-  </url>"""] + [f"  <url>\n    <loc>{SITE}logiciel-facturation-{p['slug']}/</loc>\n    <lastmod>{jour}</lastmod>\n  </url>" for p in PAYS] + [f"  <url>\n    <loc>{SITE}a-propos/</loc>\n    <lastmod>{jour}</lastmod>\n  </url>"]
+  </url>"""] + [f"  <url>\n    <loc>{SITE}logiciel-facturation-{p['slug']}/</loc>\n    <lastmod>{jour}</lastmod>\n  </url>" for p in PAYS] + [f"  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{jour}</lastmod>\n  </url>"
+       for u in ["a-propos/", "guides/"] + [f"guides/{g['slug']}/" for g in guides.GUIDES]]
     (RACINE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(urls) + "\n</urlset>\n")
-    print(f"{len(PAYS)} pages pays, a-propos, 404.html et sitemap.xml générés")
+    print(f"{len(PAYS)} pages pays, {len(guides.GUIDES)} guides, a-propos, 404.html et sitemap.xml générés")
 
 
 if __name__ == "__main__":

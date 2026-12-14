@@ -12,6 +12,6 @@ Aperçu en local : ouvrir `index.html` dans un navigateur, ou `python3 -m http.s
 
 ## Pages pays
 
-Les pages `logiciel-facturation-<pays>/`, `404.html` et `sitemap.xml` sont générées par `outils/pages-pays.py`, qui reprend le style, l'en-tête et le pied de page de `index.html`. Après une modification de ces parties de la page d'accueil, ou des informations d'un pays, relancer :
+Les pages `logiciel-facturation-<pays>/`, les guides (`guides/`, contenu dans `outils/guides.py`), `a-propos/`, `404.html` et `sitemap.xml` sont générés par `outils/pages-pays.py`, qui reprend le style, l'en-tête et le pied de page de `index.html`. Après une modification de ces parties de la page d'accueil, ou des informations d'un pays, relancer :
 
     python3 outils/pages-pays.py
