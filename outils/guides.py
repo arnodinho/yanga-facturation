@@ -448,7 +448,7 @@ GUIDE_BENIN = dict(
 
 <h2 id="yanga">Avec Yanga Facturation</h2>
 <p>Soyons clairs : <b>Yanga Facturation n'est pas encore relié à l'e-MECeF</b> et ne délivre pas de factures normalisées. Si vous y êtes tenu, vos factures doivent passer par une MECeF ou par la plateforme e-MECeF.</p>
-<p>Yanga reste utile au Bénin pour tout le reste : devis et commandes, fichier clients avec leur IFU, stock et achats, suivi des paiements par MTN MoMo et Moov Money, relances et comptabilité SYSCOHADA.</p>
+<p>Yanga Facturation reste utile au Bénin pour tout le reste : devis et commandes, fichier clients avec leur IFU, stock et achats, suivi des paiements par MTN MoMo et Moov Money, relances et comptabilité SYSCOHADA.</p>
 """,
     sources=[("Guide de facturation normalisée, Direction générale des impôts du Bénin, avril 2022 (copie en ligne)",
               "https://www.salesdatacontroller.com/wp-content/uploads/2025/12/GUIDE-DE-FACTURATION-NORMALISEE.pdf"),
@@ -518,7 +518,7 @@ GUIDE_FNE = dict(
 
 <h2 id="yanga">Avec Yanga Facturation</h2>
 <p>Soyons clairs : <b>Yanga Facturation n'est pas encore relié à la plateforme FNE</b> et n'émet pas de FNE. Vos factures doivent donc être émises sur la plateforme de la DGI ou par un logiciel agréé.</p>
-<p>Yanga reste utile en Côte d'Ivoire pour tout le reste : devis et commandes, fichier clients avec leur NCC, stock et achats, suivi des paiements par Orange Money, MTN MoMo, Moov Money et Wave, relances et comptabilité SYSCOHADA.</p>
+<p>Yanga Facturation reste utile en Côte d'Ivoire pour tout le reste : devis et commandes, fichier clients avec leur NCC, stock et achats, suivi des paiements par Orange Money, MTN MoMo, Moov Money et Wave, relances et comptabilité SYSCOHADA.</p>
 """,
     sources=[("Koaci, 29 janvier 2026 : note de la DGI sur la fin des factures normalisées physiques",
               "https://www.koaci.com/article/2026/01/29/cote-divoire/economie/cote-divoire-contribuables-assujettis-a-la-taxe-detat-de-lentreprenant-la-date-limite-dutilisation-des-factures-normalisees-physiques-fixee-au-13-fevrier_193942.html"),
@@ -585,7 +585,7 @@ GUIDE_FEC_BF = dict(
 
 <h2 id="yanga">Avec Yanga Facturation</h2>
 <p>Soyons clairs : <b>Yanga Facturation n'est pas encore homologué comme SECeF</b>. Si votre entreprise relève de la DGE ou, plus tard, d'une DME, vos factures doivent être émises par un SECeF.</p>
-<p>Pour les autres entreprises, Yanga gère vos devis, factures, commandes, clients avec leur IFU, stock, paiements par Orange Money et Moov Money, relances et comptabilité SYSCOHADA.</p>
+<p>Pour les autres entreprises, Yanga Facturation gère vos devis, factures, commandes, clients avec leur IFU, stock, paiements par Orange Money et Moov Money, relances et comptabilité SYSCOHADA.</p>
 """,
     sources=[("Communiqué de la Directrice générale des impôts du Burkina Faso, 28 octobre 2026 (PDF)",
               "https://burkina24.com/wp-content/uploads/2026/11/COMMUNIQUE-DIRECTRICE-GENERALE-DES-IMPOTS-UTILISATION-OBLIGATOIRE-DES-SECEF-PAR-LES-GRANDES-ENTREPRISES.pdf"),
@@ -669,7 +669,7 @@ GUIDE_TOGO = dict(
 <li>Vous appliquez la TVA à 18 % ligne par ligne, ou la mention « exonéré ».</li>
 <li>Si votre entreprise n'est pas redevable de la TVA, la mention « NE FACTURE PAS LA TVA » peut figurer sur vos factures.</li>
 <li>La vignette de l'administration fiscale reste à apposer selon les règles de l'OTR.</li>
-<li>Yanga n'est pas encore relié à la plateforme de la FEC, qui n'est pas encore obligatoire.</li>
+<li>Yanga Facturation n'est pas encore relié à la plateforme de la FEC, qui n'est pas encore obligatoire.</li>
 </ul>
 """,
     sources=[("CNP-Togo, 11 septembre 2026 : la facturation électronique certifiée, le secteur privé se prépare",
@@ -756,7 +756,7 @@ GUIDE_MALI = dict(
 
 <h2 id="yanga">Avec Yanga Facturation</h2>
 <p>Soyons clairs : <b>une facture éditée par Yanga Facturation ne remplace pas la facture normalisée à hologramme</b>. Si vous y êtes tenu, votre facture officielle reste celle de votre carnet ou de votre imprimeur agréé.</p>
-<p>Yanga reste utile au Mali pour tout le reste : devis et commandes, fichier clients avec leur NIF, stock et achats, suivi des paiements par Orange Money et Moov Money, relances et comptabilité SYSCOHADA.</p>
+<p>Yanga Facturation reste utile au Mali pour tout le reste : devis et commandes, fichier clients avec leur NIF, stock et achats, suivi des paiements par Orange Money et Moov Money, relances et comptabilité SYSCOHADA.</p>
 """,
     sources=[("Décret n° 2022-0733/PT-RM du 25 novembre 2022 instituant un système sécurisé de facture normalisée (DGI Mali)",
               "https://www.dgi.gouv.ml/wp-content/uploads/2022/12/Decret-N2022_0733-du-25-nov-2022-facture-normal.pdf"),
@@ -817,7 +817,7 @@ GUIDE_NIGER = dict(
 
 <h2 id="yanga">Avec Yanga Facturation</h2>
 <p>Soyons clairs : <b>Yanga Facturation n'est pas encore homologué comme SECeF</b>. Si votre entreprise relève du régime réel, vos factures doivent être émises par un SECeF.</p>
-<p>Yanga reste utile au Niger pour tout le reste : devis et commandes, fichier clients avec leur NIF, stock et achats, suivi des paiements par Airtel Money et Moov Money, relances et comptabilité SYSCOHADA.</p>
+<p>Yanga Facturation reste utile au Niger pour tout le reste : devis et commandes, fichier clients avec leur NIF, stock et achats, suivi des paiements par Airtel Money et Moov Money, relances et comptabilité SYSCOHADA.</p>
 """,
     sources=[("Communiqué de presse du Directeur général des impôts du Niger, 19 novembre 2021 (ActuNiger)",
               "https://www.actuniger.com/societe/17681-communique-de-presse-de-la-direction-generale-des-impots.html"),
@@ -910,7 +910,7 @@ GUIDE_GW = dict(
 
 <h2 id="yanga">Avec Yanga Facturation</h2>
 <p>Soyons clairs : <b>Yanga Facturation ne gère pas encore le format de la DGCI</b> (numéros attribués, QR code et code d'autorisation, avoirs autorisés). Vos factures réglementaires doivent donc être émises sur Kontaktu, par un logiciel autorisé ou par un imprimeur agréé.</p>
-<p>Yanga reste utile en Guinée-Bissau pour tout le reste : devis et commandes, fichier clients avec leur NIF, stock et achats, suivi des paiements par Orange Money et MTN MoMo, relances et comptabilité SYSCOHADA.</p>
+<p>Yanga Facturation reste utile en Guinée-Bissau pour tout le reste : devis et commandes, fichier clients avec leur NIF, stock et achats, suivi des paiements par Orange Money et MTN MoMo, relances et comptabilité SYSCOHADA.</p>
 """,
     sources=[("DGCI, « O que é uma fatura regular? » : présentation du nouveau système de facturation (Kontaktu, PDF, en portugais)",
               "https://kontaktu.mef.gw/api/public_files/h15AI4oBptJKhQVguvAD.pdf"),
@@ -968,7 +968,7 @@ GUIDE_TCHAD = dict(
 
 <h2 id="yanga">Avec Yanga Facturation</h2>
 <p>Soyons clairs : <b>Yanga Facturation n'est pas encore relié au système FEN</b>. Vos factures doivent donc être émises sur le portail FEN de la DGI.</p>
-<p>Yanga reste utile au Tchad pour tout le reste : devis et commandes, fichier clients avec leur NIF, stock et achats, suivi des paiements par Airtel Money et Moov Money, relances et comptabilité SYSCOHADA.</p>
+<p>Yanga Facturation reste utile au Tchad pour tout le reste : devis et commandes, fichier clients avec leur NIF, stock et achats, suivi des paiements par Airtel Money et Moov Money, relances et comptabilité SYSCOHADA.</p>
 """,
     sources=[("Tchadinfos, 29 janvier 2026 : la DGI détaille les nouvelles mesures fiscales de la loi de finances 2026",
               "https://tchadinfos.com/2026/01/29/loi-de-finances-2026-la-direction-generale-des-impots-detaille-les-nouvelles-mesures-fiscales/"),
@@ -1036,7 +1036,7 @@ GUIDE_GABON = dict(
 
 <h2 id="yanga">Avec Yanga Facturation</h2>
 <p>Soyons clairs : <b>Yanga Facturation n'est pas encore homologué par la DGI du Gabon</b>. Ses factures ne remplacent pas la facture électronique normalisée : émettez-la avec un dispositif homologué.</p>
-<p>Yanga reste utile au Gabon pour tout le reste : devis et commandes, fichier clients avec leur NIF, stock et achats, suivi des paiements par Airtel Money et Moov Money, relances et comptabilité SYSCOHADA.</p>
+<p>Yanga Facturation reste utile au Gabon pour tout le reste : devis et commandes, fichier clients avec leur NIF, stock et achats, suivi des paiements par Airtel Money et Moov Money, relances et comptabilité SYSCOHADA.</p>
 """,
     sources=[("Deloitte Société d'Avocats, 9 avril 2026 : les principales mesures de la loi de finances 2026 du Gabon",
               "https://blog.avocats.deloitte.fr/gabon-les-principales-mesures-de-la-loi-de-finances-pour-2026/"),
@@ -1110,7 +1110,7 @@ GUIDE_CONGO = dict(
 
 <h2 id="yanga">Avec Yanga Facturation</h2>
 <p>Soyons clairs : <b>Yanga Facturation n'est pas encore relié au SFEC</b>. Ses factures ne remplacent pas la facture électronique certifiée : émettez-la sur e-Facture ou avec un outil homologué.</p>
-<p>Yanga reste utile au Congo pour tout le reste : devis et commandes, fichier clients avec leur NIU, stock et achats, suivi des paiements par MTN MoMo et Airtel Money, relances et comptabilité SYSCOHADA.</p>
+<p>Yanga Facturation reste utile au Congo pour tout le reste : devis et commandes, fichier clients avec leur NIU, stock et achats, suivi des paiements par MTN MoMo et Airtel Money, relances et comptabilité SYSCOHADA.</p>
 """,
     sources=[("SFEC, portail officiel de la DGID du Congo", "https://sfec.gouv.cg/"),
              ("SFEC, réglementation", "https://sfec.gouv.cg/conformite"),

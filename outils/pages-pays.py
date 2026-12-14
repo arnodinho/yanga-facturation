@@ -341,7 +341,7 @@ def page(p, style, entete, pied, script):
     if norm and (norm.get("leger") or norm.get("veille")):
         adapte = "Oui. " + adapte + " " + norm["faq"]
     elif norm:
-        adapte = ("En partie. " + norm["faq"] + " Yanga reste utile pour vos devis, commandes, clients, stock, "
+        adapte = ("En partie. " + norm["faq"] + " Yanga Facturation reste utile pour vos devis, commandes, clients, stock, "
                   "le suivi des paiements et la comptabilité SYSCOHADA. " + adapte)
     else:
         adapte = "Oui. " + adapte
