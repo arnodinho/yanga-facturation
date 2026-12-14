@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yanga | Facturation</title>
+<meta name="claude:search" content="Site vitrine d'un logiciel de facturation en ligne conçu pour les TPE et PME d'Afrique centrale et de l'Ouest : devis, factures en FCFA, envoi WhatsApp, relances, mobile money, achats, stock et comptabilité SYSCOHADA. Page d'accueil bleu nuit avec carte de l'Afrique, photos de commerçants, couturiers et entrepreneurs africains, maquette de l'application, tarifs en FCFA et questions fréquentes.">
+<meta name="description" content="Le logiciel de facturation pensé pour les entreprises africaines : devis et factures en FCFA, envoi par WhatsApp, mobile money, comptabilité SYSCOHADA. 14 pays de l'UEMOA et de la CEMAC.">
+<meta name="theme-color" content="#0f1b4c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1236);--soft:light-dark(#eef3ff,#121c4d);--card:light-dark(#ffffff,#16215a);
+--ink:light-dark(#0f1b4c,#eef2ff);--muted:light-dark(#4a5375,#aab3d9);--line:light-dark(#dfe5f5,#25306b);
+--blue:#2a3fbf;--cyan:#19b2ec;--night:#0f1b4c;--og:radial-gradient(90% 80% at 100% 0%,rgba(255,255,255,.3),transparent 70%),radial-gradient(80% 70% at 0% 100%,rgba(15,27,76,.1),transparent 70%),var(--cyan);--mid:#4a5fd9;--sun:#ffb23f;
+--grad:linear-gradient(135deg,#2a3fbf,#19b2ec);--r:22px;
+--wax:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='3'%3E%3Ccircle cx='60' cy='60' r='26'/%3E%3Ccircle cx='60' cy='60' r='12'/%3E%3Cpath d='M0 0l30 30M120 0L90 30M0 120l30-30M120 120L90 90'/%3E%3Cpath d='M60 0v18M60 102v18M0 60h18M102 60h18'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(36px,5.2vw,60px);font-weight:700}
+h2{font-size:clamp(30px,3.8vw,46px);font-weight:700}
+h3{font-size:20px;font-weight:700;line-height:1.2}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.pri{background:var(--og);color:#0f1b4c}
+.sec{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.blue{background:var(--blue);color:#fff}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px}
+.head h2{max-width:20ch}
+
+/* Navigation */
+.top{position:sticky;top:0;z-index:20;background:#0f1b4cf2;backdrop-filter:blur(10px);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:68px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;white-space:nowrap}
+.logo b{color:#7fd3f7}
+.links{display:flex;gap:4px;margin-left:12px}
+.links a{padding:10px 12px;border-radius:10px;text-decoration:none;color:#d7defa;font-weight:500}
+.links a:hover{background:#ffffff14;color:#fff}
+.right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.dd{position:relative}
+.dd button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:#d7defa;font:500 16px Manrope,sans-serif;cursor:pointer}
+.dd button:hover,.dd button[aria-expanded=true]{background:#ffffff14;color:#fff}
+.dd button[aria-expanded=true] svg{transform:rotate(180deg)}
+.menu{display:none;position:absolute;top:calc(100% + 8px);left:0;width:330px;background:#fff;color:#0f1b4c;border-radius:16px;padding:8px;box-shadow:0 24px 50px -18px #0009}
+.dd button[aria-expanded=true]+.menu{display:grid}
+.links .menu a{display:grid;gap:2px;padding:10px 12px;color:#0f1b4c;border-radius:10px}
+.links .menu a:hover{background:#eef3ff;color:#0f1b4c}
+.menu b{font-weight:700}
+.menu span{font-size:14px;color:#4a5375}
+.top .btn{min-height:44px;padding:0 18px}
+@media(max-width:640px){.links{display:none}}
+
+/* Héros */
+.hero{background:var(--wax),radial-gradient(900px 500px at 100% 0%,#19b2ec44,transparent 60%),var(--night);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.chip{display:inline-flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:#ffffff14;border:1px solid #ffffff26;color:#e6ecff;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;margin-bottom:24px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--og)}
+.hero .lead{color:#c9d3f5;margin-top:22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .sec,.final .sec{color:#fff}
+.note{margin-top:18px;font-size:14px;color:#9fb0e8}
+.reel{position:relative;aspect-ratio:4/5;max-height:640px;width:100%;justify-self:end}
+.film{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:#1b2766;box-shadow:0 40px 80px -30px #000c}
+.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.film img.on{opacity:1;animation:kb 7s ease-out forwards}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0f1b4ccc)}
+.cap{position:absolute;left:20px;bottom:18px;z-index:2;font-weight:700;font-size:15px;color:#fff}
+.cap small{display:block;font-weight:500;color:#c9d3f5}
+.dots{position:absolute;right:20px;bottom:24px;z-index:2;display:flex;gap:6px}
+.dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:#ffffff66}
+.dots button[aria-current=true]::before{background:var(--og);width:22px;border-radius:9px}
+.float{position:absolute;z-index:3;background:#fff;color:#1c2033;border-radius:16px;box-shadow:0 24px 50px -18px #000b;font-size:13px}
+.inv{left:-36px;top:12%;width:230px;padding:14px}
+.inv .r{display:flex;justify-content:space-between;gap:8px}
+.inv b{font-size:20px;display:block;margin:6px 0 8px;white-space:nowrap}
+.inv small{color:#5b6178}
+.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.t-ok{background:#e3f4ea;color:#1d7a4c}.t-wait{background:#fff1e3;color:#b5540b}.t-sent{background:#eef0fd;color:#2a3fbf}
+.wa{right:-22px;top:52%;width:220px;overflow:hidden}
+.wa header{background:#075e54;color:#fff;padding:9px 12px;font-weight:600}
+.wa p{background:#dcf8c6;margin:10px;padding:8px 10px;border-radius:10px 10px 2px 10px;line-height:1.4}
+.wa p u{display:block;text-decoration:none;font-weight:700;margin-bottom:4px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.reel{justify-self:stretch;max-height:560px;aspect-ratio:4/4.4}.inv{left:12px;top:14px}.wa{right:12px;top:auto;bottom:80px}}
+@media(max-width:480px){.inv{width:190px}.wa{width:190px}}
+
+/* Bandeau des pays */
+.zone .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between}
+.zone strong{font-size:clamp(19px,2vw,24px);font-weight:800;line-height:1.2;max-width:24ch}
+.zone ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.zone li{background:#0f1b4c;color:#fff;padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px}
+.zone li.soon{background:transparent;color:#0f1b4c;box-shadow:inset 0 0 0 2px #0f1b4c}
+
+/* Carte des pays */
+.zone{background:var(--wax),var(--night);color:#fff}
+.zone .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+.zone .lead{color:#c9d3f5;margin-top:18px}
+.africa{width:100%;height:auto;max-height:640px}
+.land path{fill:#26337a;stroke:#0f1b4c;stroke-width:1;transition:opacity .2s}
+.land path.mm{fill:url(#og)}
+.land path.av{fill:var(--mid)}
+.grp{margin-top:28px;display:grid;gap:18px}
+.grp h3{font-size:17px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.grp h3 i{width:16px;height:16px;border-radius:5px;flex:none}
+.cc{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.cc li{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid #ffffff1f;font-size:15px}
+.cc b{font-weight:700}
+.cc span{color:#c9d3f5}
+.big-n{font-size:clamp(56px,8vw,96px);font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--cyan)}
+@media(max-width:900px){.zone .wrap{grid-template-columns:minmax(0,1fr)}.africa{max-height:520px}}
+
+/* Métiers */
+.trades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.trade{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:#1b2766;color:#fff}
+.trade img{width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.trade:hover img{transform:scale(1.08)}
+.trade::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#0b1236ee)}
+.trade div{position:absolute;left:18px;right:18px;bottom:18px;z-index:1}
+.trade h3{margin-bottom:6px}
+.trade p{color:#dfe6ff;font-size:15px}
+@media(max-width:980px){.trades{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.trades{grid-template-columns:minmax(0,1fr)}.trade{aspect-ratio:4/3.6}}
+.credit{margin-top:14px;font-size:13px;color:var(--muted)}
+
+/* Fonctionnalités */
+.feat{background:var(--soft)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.tile{background:var(--card);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:10px;overflow:hidden;position:relative}
+.tile p{color:var(--muted)}
+.w2{grid-column:span 2}.w3{grid-column:span 3}.w4{grid-column:span 4}
+.tile.dark{background:var(--night);color:#fff}.tile.dark p{color:#c9d3f5}
+.tile.photo{padding:0;min-height:340px;color:#fff;background:#1b2766}
+.tile.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.tile.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#0b1236f0)}
+.tile.photo div{position:relative;z-index:1;margin-top:auto;padding:26px}
+.tile.photo p{color:#e6ecff;margin-top:8px}
+.vis{margin-top:auto;padding-top:14px}
+@media(max-width:900px){.w2,.w3,.w4{grid-column:span 6}}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;font-size:14px}
+.flow span{background:var(--soft);border:1px solid var(--line);padding:8px 12px;border-radius:999px}
+.flow b{color:var(--cyan)}
+.mm{display:grid;gap:8px}
+.mm div{display:flex;justify-content:space-between;align-items:center;background:#ffffff1a;border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px}
+.mm em{font-style:normal;background:var(--og);color:#0f1b4c;font-size:12px;padding:3px 9px;border-radius:999px}
+.rel{display:grid;gap:8px;font-size:14px}
+.rel div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:9px 12px}
+.rel b{color:var(--cyan)}
+.ledger{font-size:13px;background:#ffffff14;border-radius:12px;overflow:hidden}
+.ledger div{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:8px;padding:8px 12px;border-top:1px solid #ffffff1f}
+.ledger div:first-child{border:0;font-weight:700;color:#7fd3f7}
+
+/* Captures de l'application */
+.prod{overflow:hidden}
+.ph{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 56px;align-items:end;margin-bottom:48px}
+.prod ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.prod li{display:flex;gap:10px}
+.prod li::before,.big li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%230f1b4c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),var(--og)}
+.shots{position:relative;padding-right:22%;padding-bottom:40px}
+.shots figure{margin:0}
+.browser{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -30px #0f1b4c88,0 0 0 1px var(--line)}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#e9ecf5}
+.bar i{width:11px;height:11px;border-radius:50%;background:#c5cbe0}
+.bar span{margin-left:12px;flex:1;max-width:320px;background:#fff;border-radius:8px;padding:3px 12px;font-size:13px;color:#4a5375;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browser img{width:100%;height:auto}
+.mobile{position:absolute;right:0;bottom:0;width:30%;max-width:300px;padding:10px;background:#0b0f24;border-radius:clamp(26px,4vw,44px);box-shadow:0 40px 70px -24px #0b1236cc}
+.mobile img{width:100%;height:auto;border-radius:clamp(18px,3vw,34px)}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.mh b{font-size:16px}
+.mh em{font-style:normal;background:#2a3fbf;color:#fff;padding:6px 11px;border-radius:999px;font-weight:600;font-size:12px;white-space:nowrap}
+@media(max-width:900px){.ph{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.shots{padding:0}.browser{display:none}.mobile{position:static;width:min(78%,300px);margin:0 auto}}
+
+/* Achats et stock */
+.stock{background:var(--wax),var(--night);color:#fff}
+.stock .lead{color:#c9d3f5}
+.stock .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:28px;font-weight:700;font-size:14px}
+.chain span{background:#ffffff14;border:1px solid #ffffff2e;padding:8px 12px;border-radius:999px}
+.chain b{color:var(--cyan)}
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
+.pts h3{font-size:17px;margin-bottom:6px}
+.pts p{color:#c9d3f5;font-size:15px}
+.pts small{display:inline-block;margin-top:8px;background:var(--og);color:#0f1b4c;font-weight:700;font-size:12px;padding:3px 9px;border-radius:999px}
+.inv-scr{background:#f6f7fb;color:#1c2033;border-radius:18px;padding:16px;box-shadow:0 40px 80px -30px #000c;font-size:13px}
+.inv-scr .mh{margin-bottom:10px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs span{padding:6px 11px;border-radius:999px;background:#fff;border:1px solid #e6e8f0;font-weight:600}
+.tabs .on{background:#0f1b4c;color:#fff;border-color:#0f1b4c}
+.sk{background:#fff;border:1px solid #e6e8f0;border-radius:12px;overflow:hidden}
+.sk div{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.9fr) auto;gap:8px;padding:9px 12px;border-top:1px solid #eef0f5;align-items:center}
+.sk div:first-child{border:0;color:#5b6178;font-weight:600;font-size:12px}
+.sk span:nth-child(2),.sk span:nth-child(3){text-align:right;white-space:nowrap}
+.po{margin-top:12px;background:#fff;border:1px solid #e6e8f0;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.po small{display:block;color:#5b6178}
+@media(max-width:900px){.stock .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.pts{grid-template-columns:minmax(0,1fr)}.sk div{grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr) auto}.sk span:nth-child(3){display:none}}
+
+/* Étapes */
+.steps{background:var(--soft)}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.st div{background:var(--card);border-radius:var(--r);padding:28px;border:1px solid var(--line)}
+.st b{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--grad);color:#fff;font-size:20px;margin-bottom:18px}
+.st p{color:var(--muted);margin-top:8px}
+@media(max-width:800px){.st{grid-template-columns:minmax(0,1fr)}}
+
+/* Comptable */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.big{border-radius:var(--r);padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:16px}
+.big.n{background:var(--wax),var(--night);color:#fff}.big.n p{color:#c9d3f5}
+.big.s{background:var(--soft)}.big.s p{color:var(--muted)}
+.big ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.big li{display:flex;gap:10px}
+.pic{border-radius:var(--r);overflow:hidden;min-height:320px;background:#1b2766}
+.pic img{width:100%;height:100%;object-fit:cover}
+@media(max-width:800px){.duo{grid-template-columns:minmax(0,1fr)}}
+.trust{margin-top:16px}
+
+/* Tarifs */
+.pricing{background:var(--soft)}
+.per{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;width:max-content;max-width:100%}
+.per button{border:0;background:none;color:var(--ink);font:600 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer}
+.per button[aria-pressed=true]{background:var(--blue);color:#fff}
+.per em{font-style:normal;background:var(--og);color:#0f1b4c;font-size:12px;padding:2px 7px;border-radius:999px;margin-left:6px}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px;row-gap:16px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:14px;align-content:start}
+.plan .top-p{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.plan.hot{background:var(--night);color:#fff;border-color:var(--night);box-shadow:0 30px 60px -30px #2a3fbf}
+.plan.hot .d,.plan.hot li{color:#c9d3f5}
+.plan .d{color:var(--muted);font-size:15px}
+.price{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.price small{font-size:15px;font-weight:500;color:var(--muted)}
+.plan.hot .price small,.plan.hot .sub{color:#9fb0e8}
+.sub{font-size:14px;color:var(--muted)}
+.plan ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;font-size:15px}
+.plan.hot ul{border-color:#ffffff26}
+.plan li{color:var(--muted);display:flex;gap:8px}
+.plan li::before{content:"✓";color:var(--cyan);font-weight:800}
+.plan .btn{align-self:start}
+.badge{background:var(--og);color:#0f1b4c;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.fine{margin-top:24px;color:var(--muted);font-size:14px;max-width:90ch}
+@media(max-width:1060px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.plans{grid-template-columns:minmax(0,1fr)}}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;padding:14px 36px 14px 0;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:8px;font-size:28px;font-weight:400;color:var(--cyan)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding:0 0 16px;max-width:65ch}
+@media(max-width:800px){.faq{grid-template-columns:minmax(0,1fr);gap:16px}}
+
+/* Appel final et pied de page */
+.final{position:relative;color:#fff;text-align:center;overflow:hidden;background:#0f1b4c}
+.final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.final::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#2a3fbfdd,#0f1b4cdd)}
+.final .wrap{position:relative}
+.final h2{max-width:18ch;margin:0 auto}
+.final .lead{color:#e6f4ff;margin:18px auto 0}
+.final .cta{justify-content:center}
+footer{background:#0b1236;color:#aab3d9;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:#fff;margin:0 0 12px;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+footer .logo{color:#fff;margin-bottom:12px}
+.legal{border-top:1px solid #ffffff1a;margin-top:40px;padding-top:20px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px}
+@media(max-width:800px){footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap>div:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="icon.svg" alt="" width="34" height="34"><span><b>Yanga |</b> Facturation</span></a>
+    <nav class="links" aria-label="Sections">
+      <div class="dd">
+        <button type="button" id="dd-prod" aria-expanded="false" aria-controls="dd-menu">Produit<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="menu" id="dd-menu">
+          <a href="#fonctions"><b>Facturation</b><span>Devis, factures, relances, WhatsApp</span></a>
+          <a href="#stock"><b>Achats et stock</b><span>Fournisseurs, réceptions, entrepôts</span></a>
+          <a href="#comptable"><b>Comptabilité</b><span>SYSCOHADA, accès gratuit pour votre comptable</span></a>
+          <a href="#metiers"><b>Pour qui</b><span>Commerces, artisans, prestataires, PME</span></a>
+        </div>
+      </div>
+      <a href="#pays">Pays</a>
+      <a href="#tarifs">Tarifs</a>
+    </nav>
+    <div class="right">
+      <a class="btn pri" href="https://app.yanga-facturation.com/inscription">Essai gratuit</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <p class="chip"><i></i>Né en Afrique, pour l'Afrique</p>
+      <h1>La facturation pensée pour les entreprises africaines.</h1>
+      <p class="lead">Devis et factures en FCFA envoyés par WhatsApp, paiements par mobile money, fournisseurs et stock suivis, et une comptabilité SYSCOHADA qui se fait toute seule. Pour la boutique du quartier comme pour la PME qui grandit.</p>
+      <div class="cta">
+        <a class="btn pri" href="https://app.yanga-facturation.com/inscription">Commencer gratuitement</a>
+        <a class="btn sec" href="#tarifs">Voir les tarifs en FCFA</a>
+      </div>
+      <p class="note">Deux mois de formule Essentiel offerts. Sans carte bancaire, sans engagement.</p>
+    </div>
+
+    <div class="reel">
+      <div class="film" id="film" aria-label="Entrepreneurs africains au travail">
+        <img class="on" src="img/marche.jpg" alt="Commerçante souriante à son étal, sur un marché animé" style="object-position:50% 25%">
+        <img src="img/boutique.jpg" alt="Commerçant dans sa boutique, devant ses rayons" style="object-position:50% 35%">
+        <img src="img/couture.jpg" alt="Couturier dans son atelier, entouré de tissus wax" style="object-position:50% 40%">
+        <img src="img/consultant.jpg" alt="Entrepreneur en chemise en pagne, travaillant sur son ordinateur">
+      </div>
+      <p class="cap" id="cap">Commerce de marché<small>Facture envoyée avant la fin de la vente</small></p>
+      <div class="dots" id="dots"></div>
+      <div class="float inv" aria-hidden="true">
+        <div class="r"><small>Facture FA-2026-0142</small><span class="tag t-ok">Payée</span></div>
+        <b>385 000 FCFA</b>
+        <div class="r"><small>Mobile money</small><small>à l'instant</small></div>
+      </div>
+      <div class="float wa" aria-hidden="true">
+        <header>WhatsApp · Boutique Mballa</header>
+        <p><u>FA-2026-0142.pdf</u>Bonjour, voici votre facture. Merci pour votre confiance !</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band zone" id="pays">
+  <div class="wrap">
+    <div>
+      <p class="big-n">14 pays</p>
+      <h2>Disponible dans toute l'UEMOA et toute la CEMAC.</h2>
+      <p class="lead">Une seule application pour la zone franc CFA : montants en FCFA sans centimes, plan SYSCOHADA de l'OHADA, taux de TVA de chaque pays, et les opérateurs mobile money que vos clients utilisent déjà.</p>
+      <div class="grp">
+        <div><h3><i style="background:var(--og)"></i>Abonnement payable par mobile money</h3>
+          <ul class="cc">
+            <li><b>Cameroun</b><span>MTN MoMo, Orange Money</span></li>
+            <li><b>Gabon</b><span>Airtel Money, Moov Money</span></li>
+            <li><b>Congo</b><span>MTN MoMo, Airtel Money</span></li>
+            <li><b>Côte d'Ivoire</b><span>Orange Money, MTN MoMo, Moov Money, Wave</span></li>
+            <li><b>Sénégal</b><span>Orange Money, Wave, Free Money</span></li>
+            <li><b>Bénin</b><span>MTN MoMo, Moov Money</span></li>
+          </ul></div>
+        <div><h3><i style="background:var(--mid)"></i>Abonnement payable par carte bancaire</h3>
+          <ul class="cc"><li><b>Afrique de l'Ouest</b><span>Burkina Faso, Mali, Niger, Togo, Guinée-Bissau</span></li><li><b>Afrique centrale</b><span>Tchad, Centrafrique, Guinée équatoriale</span></li></ul></div>
+      </div>
+    </div>
+    <svg class="africa" viewBox="0 0 560 600" role="img" aria-label="Carte de l'Afrique : les 14 pays de l'UEMOA et de la CEMAC en couleur ; Cameroun, Gabon, Congo, Côte d'Ivoire, Sénégal et Bénin avec mobile money"><defs><radialGradient id="og" cx="1" cy="0" r="1.2"><stop offset="0" stop-color="#6fd0f5"/><stop offset=".7" stop-color="#19b2ec"/><stop offset="1" stop-color="#1599cc"/></radialGradient></defs><g class="land"><path d="M408,470L406,469L404,469L402,469L400,469L398,468L397,468L394,468L394,467L393,467L392,466L392,465L389,464L385,464L385,463L384,461L383,460L383,457L383,456L382,455L380,455L379,453L379,452L376,451L373,448L372,448L370,445L370,444L370,443L369,442L367,439L367,438L365,436L366,435L367,436L368,436L370,436L371,437L372,436L373,436L375,437L376,437L378,437L381,433L382,431L383,430L384,429L388,427L390,426L391,425L391,422L392,421L395,420L397,420L402,420L402,422L402,422L408,422L409,423L411,424L413,425L415,425L417,426L418,427L420,427L419,429L419,430L420,431L420,433L420,435L420,438L420,439L419,442L418,443L418,444L419,445L419,446L418,447L419,448L420,451L420,452L419,453L418,456L417,456L416,457L416,459L415,460L416,461L416,462L409,469Z"/><path d="M402,420L397,420L395,420L392,421L391,422L391,425L390,426L388,427L384,429L383,430L382,431L381,433L378,437L376,437L375,437L373,436L372,436L371,437L370,436L368,436L367,436L366,435L364,434L363,433L359,433L352,434L349,432L345,427L344,427L343,424L343,422L343,400L356,400L357,400L356,399L357,396L357,394L357,391L357,389L357,385L357,385L358,386L359,387L360,388L359,389L360,389L361,389L365,388L366,388L366,389L366,390L367,391L368,391L371,392L375,393L377,393L377,392L378,390L379,390L380,392L381,393L382,395L382,395L384,395L387,397L388,398L389,399L390,399L390,400L392,403L393,403L396,402L396,403L398,403L398,394L396,395L395,395L395,396L395,396L392,396L391,394L388,392L387,389L389,385L389,384L389,382L389,378L389,375L388,373L390,372L391,370L391,368L392,368L404,366L405,367L406,369L407,369L408,369L410,370L410,370L411,371L412,371L413,372L416,373L416,373L419,375L420,376L421,376L422,378L422,379L424,381L424,381L425,383L423,384L422,385L423,387L422,390L422,390L422,392L422,394L422,395L423,396L423,397L420,398L420,399L420,400L420,402L419,404L418,405L418,405L418,406L419,406L420,408L421,407L421,408L411,411L410,412L404,414L401,415L401,416L401,417Z"/><path d="M426,315L405,315L403,316L401,316L400,318L398,318L398,318L396,318L396,315L396,312L396,311L397,308L397,307L398,305L399,302L400,301L401,300L402,300L406,296L408,294L408,293L407,292L407,292L406,291L404,291L404,289L405,288L404,287L405,285L405,284L405,284L405,283L407,282L409,282L410,282L412,282L413,283L414,283L415,282L419,282L420,281L421,282L423,282L424,281L427,279L428,281L430,282L430,283L430,284L430,286L431,286L431,288L432,288L433,291L433,291L434,294L434,297L433,299L433,300L432,300L430,301L430,302L429,303L428,304L427,306L427,307L426,308L427,311Z"/><path d="M269,61L269,63L269,65L269,66L269,67L264,70L263,71L262,73L261,73L259,75L260,79L260,81L258,84L255,85L252,70L247,66L246,63L245,62L242,60L242,59L241,56L241,55L241,53L243,52L243,50L245,49L246,48L247,45L247,44L247,42L247,40L246,38L247,34L246,33L247,31L247,30L249,30L248,29L250,28L252,26L256,25L257,25L257,26L257,27L258,26L259,26L260,26L260,28L261,29L260,30L261,30L262,29L264,29L265,28L266,27L266,29L265,30L264,33L262,34L262,35L263,38L265,40L266,43L266,43L265,46L263,48L262,49L260,51L259,52L259,54L260,55L261,56L262,57L263,57L264,58L265,58L265,57L266,58L267,59L267,60L267,60ZM267,48L266,48L267,47ZM265,56L264,57L264,56L264,55L265,55L266,56Z"/><path class="av" data-c="TG" d="M195,231L194,233L194,235L194,235L198,238L198,241L198,242L199,244L199,244L200,250L200,259L199,259L199,261L199,261L200,263L201,264L200,264L197,265L197,265L195,264L193,263L192,260L192,259L193,256L192,256L192,255L192,254L192,251L193,250L193,248L192,248L191,246L192,246L191,244L192,242L191,241L190,242L190,241L190,240L191,236L190,235L188,233L188,233L188,230L188,230L192,231L192,231Z"/><path d="M466,352L466,353L466,354L465,353L464,352L463,352L464,350L464,349L465,351ZM468,343L468,345L467,347L467,346L467,344L467,343ZM419,375L416,373L416,373L413,372L412,371L411,371L410,370L410,370L408,369L407,369L406,369L405,367L404,366L404,365L402,361L401,359L400,357L397,355L396,353L395,351L396,349L396,347L394,343L394,342L395,340L397,340L399,339L400,337L401,335L401,335L402,333L403,332L403,332L404,331L404,329L402,328L402,327L402,327L403,325L405,325L405,323L405,322L405,319L404,318L403,318L402,316L403,316L405,315L426,315L427,315L437,321L453,330L453,331L452,333L454,334L464,341L464,341L462,347L461,350L461,351L461,353L463,354L464,356L465,357L466,358L466,358L465,360L464,361L464,363L465,363L465,365L465,366L464,368L465,370L466,371L465,371L467,373L467,375L467,376L468,378L467,379L468,379L469,380L470,380L472,381L472,382L469,385L468,385L466,386L464,387L463,387L462,387L461,388L459,389L457,388L456,388L454,388L454,389L453,390L452,391L451,391L449,391L449,390L447,390L446,391L445,391L442,391L442,390L440,389L440,389L439,390L434,390L433,389L432,388L431,386L432,384L431,383L431,381L430,378L429,377L427,375L427,377L425,376L423,376L422,375L421,375ZM467,364L466,364L469,362L468,364Z"/><path d="M413,497L413,498L413,500L414,502L414,504L413,504L413,507L413,508L409,508L408,507L406,506L405,504L405,504L405,501L407,496L409,496L412,497Z"/><path d="M427,279L424,281L423,282L421,282L420,281L419,282L415,282L414,283L413,283L412,282L410,282L409,282L407,282L405,283L405,284L404,283L403,283L403,281L400,280L398,278L397,276L395,276L395,277L393,277L391,277L390,277L388,278L386,278L385,276L383,276L383,274L381,273L381,272L380,271L379,269L378,268L376,266L374,266L373,263L373,262L372,260L371,259L370,258L366,257L365,255L366,254L365,253L364,252L363,251L362,250L359,250L358,249L358,248L358,247L358,246L361,246L361,245L361,243L362,242L362,241L362,239L364,237L364,236L366,235L369,235L370,235L370,236L372,238L375,241L376,241L378,240L383,241L384,240L385,242L391,242L391,241L392,241L394,240L395,239L396,238L396,237L399,236L402,238L404,239L407,239L408,239L411,236L412,234L413,233L416,230L416,230L415,228L415,225L413,223L418,223L418,222L421,222L421,224L421,226L421,226L421,232L421,232L423,233L423,234L426,236L427,237L427,239L426,240L426,241L428,241L428,247L428,248L427,249L423,249L422,249L420,252L420,253L422,254L425,254L426,255L427,256L427,257L429,259L430,260L432,261L433,264L434,266L434,267L435,268L436,270Z"/><path d="M428,241L426,241L426,240L427,239L427,237L426,236L423,234L423,233L421,232L421,232L421,226L421,226L421,224L421,222L418,222L418,223L413,223L415,225L415,228L416,230L416,230L413,233L412,234L411,236L408,239L407,239L404,239L402,238L399,236L396,237L396,238L395,239L394,240L392,241L391,241L391,242L385,242L384,240L383,241L378,240L376,241L375,241L372,238L370,236L370,235L369,235L366,235L364,236L364,237L362,239L362,241L362,242L361,243L361,245L361,246L358,246L358,247L355,247L354,246L354,245L353,244L354,242L354,240L354,239L354,237L352,235L349,232L349,231L349,229L349,228L347,227L347,226L347,223L346,223L345,220L346,219L345,219L344,218L343,218L342,218L342,218L342,216L343,215L344,215L344,214L344,212L343,211L344,210L346,208L345,205L346,204L347,204L347,203L348,201L349,200L350,199L349,198L351,197L353,196L355,196L356,197L357,196L357,169L357,165L364,165L364,150L401,150L408,150L408,148L409,149L409,150L445,150L447,150L448,153L449,155L450,156L450,157L449,157L449,159L450,161L449,162L449,164L450,166L450,168L451,172L451,174L452,174L453,175L455,176L457,178L457,178L459,179L459,180L458,181L458,182L457,183L455,183L454,184L452,185L451,187L448,187L448,188L447,190L448,192L447,194L446,196L445,200L444,201L445,207L444,209L444,210L444,212L443,214L442,215L442,218L440,218L439,219L438,219L436,224L435,225L434,229L434,231L432,232L431,231L430,232L429,234L429,236L429,237L428,240Z"/><path d="M394,468L397,468L398,468L400,469L402,469L404,469L406,469L408,470L409,473L410,476L410,478L412,481L413,486L413,495L412,496L413,497L412,497L409,496L407,496L405,501L405,504L405,504L406,506L408,507L409,508L413,508L413,507L413,504L414,504L415,504L419,504L419,506L418,510L417,515L415,518L413,520L411,521L408,524L407,526L406,529L405,530L404,533L401,537L399,540L397,541L395,543L393,546L391,548L388,551L386,552L384,555L383,555L380,557L378,558L375,560L374,560L371,560L369,560L368,561L368,563L367,563L365,562L364,562L363,564L361,564L358,563L354,562L352,563L349,563L348,563L347,563L344,563L341,566L340,566L338,566L336,566L334,566L332,566L329,569L326,569L324,568L324,568L324,567L322,565L320,566L320,563L318,563L318,564L318,565L317,564L317,562L318,562L318,560L316,558L316,557L315,555L314,554L314,553L314,552L315,552L316,551L317,550L317,547L316,544L312,538L310,533L309,530L307,525L306,521L304,518L305,517L306,517L306,515L307,514L308,514L309,515L310,515L310,516L310,517L311,519L313,519L314,520L315,520L317,520L319,520L321,520L322,521L323,521L324,519L325,519L326,517L329,517L329,488L331,490L332,491L333,494L334,497L334,499L333,501L333,503L334,504L335,504L336,504L339,504L340,504L342,503L343,502L344,501L347,499L347,498L349,493L350,492L352,492L353,492L356,494L358,495L359,496L362,496L364,496L365,496L367,495L368,494L370,489L370,488L374,487L375,485L377,484L378,480L378,479L380,478L381,477L382,476L383,476L384,475L385,473L386,472L388,471L390,471L392,470L392,469L393,468ZM390,530L393,529L393,527L394,526L395,523L394,522L393,522L392,520L389,518L387,519L385,520L383,521L382,523L380,525L379,526L378,527L379,528L380,531L381,532L381,532L383,534L385,535L386,533L388,531ZM454,683L452,683L453,681L454,682Z"/><path d="M480,320L480,319L476,314L476,310L476,288L479,286L482,280L483,279L485,279L489,278L490,278L490,276L491,276L494,274L497,273L504,274L504,274L511,266L514,262L525,252L532,242L532,229L535,228L537,227L540,227L543,225L544,224L545,223L548,225L548,226L547,228L547,230L547,233L547,235L548,234L548,234L549,234L549,235L548,235L546,235L546,236L545,240L545,242L544,243L544,244L542,246L541,248L540,250L538,252L538,254L536,257L535,259L534,261L533,263L533,265L530,270L527,273L525,277L522,280L518,285L512,291L510,292L504,296L500,298L498,300L495,302L494,304L488,309L487,311L485,313L483,315L481,318Z"/><path d="M116,248L115,251L114,251L113,254L112,255L110,256L109,257L107,260L106,258L104,258L100,256L101,255L100,254L99,254L98,253L97,251L96,250L95,249L95,248L96,249L97,248L96,247L96,248L95,247L95,246L96,246L95,245L95,244L96,244L97,244L97,243L99,242L100,240L100,239L102,238L103,239L104,238L104,238L109,238L109,238L112,241L113,243L113,244L114,244L114,246L114,247L113,248L113,249L114,250L115,248ZM100,256L97,255L98,255L100,254L100,255Z"/><path class="mm" data-c="SN" d="M102,203L103,204L102,206L104,207L104,209L104,210L103,212L105,213L105,214L106,213L106,213L107,215L108,217L108,219L108,220L107,220L105,221L104,220L102,221L98,220L97,219L97,220L96,219L92,218L81,218L79,220L77,220L75,220L73,221L71,221L70,220L73,219L72,218L71,219L70,216L71,215L77,215L77,214L81,213L82,212L85,214L87,214L88,214L91,214L91,213L90,212L87,212L86,212L84,211L83,210L82,210L80,211L79,212L74,212L72,212L72,211L71,210L71,209L71,209L70,209L70,208L69,206L68,205L68,204L66,204L66,204L65,203L68,202L70,199L72,196L72,196L73,193L74,190L77,191L79,190L82,190L83,189L84,190L86,190L88,190L90,192L91,193L93,193L94,195L95,197L96,198L97,198L98,199L98,200L99,201L100,201L101,202Z"/><path d="M240,297L240,297L240,296ZM235,307L234,308L234,307L234,306L235,305L236,307Z"/><path d="M396,318L398,318L398,318L400,318L401,316L403,316L402,316L403,318L404,318L405,319L405,322L405,323L405,325L403,325L402,324L401,325L400,325L398,325L398,327L397,328L395,328L394,327L392,327L392,327L391,327L391,325L393,324L393,323L393,321L394,319Z"/><path d="M239,277L238,277L239,276L240,277ZM284,211L287,216L288,221L290,221L291,223L290,225L290,227L288,229L287,229L286,229L283,233L282,236L281,237L281,240L281,241L279,242L279,243L278,246L278,247L277,247L275,248L274,250L274,252L273,254L273,255L271,257L271,258L270,260L269,261L268,263L267,263L266,262L266,261L264,259L263,258L262,260L260,260L259,259L257,261L256,262L254,264L252,266L251,268L250,272L248,275L247,275L246,274L247,275L246,276L242,276L241,276L241,276L239,276L238,275L238,276L237,277L236,277L236,276L236,275L236,277L236,277L235,278L234,277L234,278L231,278L229,277L227,276L226,272L226,271L227,270L227,270L226,270L225,270L225,269L226,269L226,268L224,269L222,266L221,264L219,264L217,263L213,263L212,263L215,262L212,262L212,263L207,263L208,261L207,259L207,259L208,256L208,256L207,255L207,253L207,246L208,244L210,244L210,242L210,242L212,240L212,239L213,238L214,236L213,236L214,235L215,235L215,233L215,232L214,230L213,228L213,227L213,225L214,225L214,224L214,220L216,218L217,216L217,213L219,211L222,211L225,211L227,210L233,212L235,213L236,215L237,216L238,216L239,215L240,215L243,214L245,214L248,216L250,217L253,217L256,217L258,215L260,214L262,214L265,213L268,214L270,214L272,215L273,215L276,215L277,214L280,212L281,212L282,211Z"/><path class="av" data-c="NE" d="M284,211L282,211L281,212L280,212L277,214L276,215L273,215L272,215L270,214L268,214L265,213L262,214L260,214L258,215L256,217L253,217L250,217L248,216L245,214L243,214L240,215L239,215L238,216L237,216L236,215L235,213L233,212L227,210L225,211L222,211L219,211L217,213L217,216L216,218L214,220L214,224L214,225L213,225L213,225L212,224L210,222L208,221L208,221L207,221L205,222L205,223L205,224L203,221L203,221L204,220L204,219L203,218L202,218L201,219L199,219L196,216L195,216L195,213L197,214L195,213L195,212L193,211L193,211L191,209L191,208L191,207L189,205L190,202L190,202L191,202L193,202L195,202L197,200L201,199L209,199L210,199L213,199L213,198L215,196L216,193L217,192L218,190L218,187L218,187L218,171L229,169L229,169L237,161L241,158L272,138L283,141L284,141L288,145L288,145L293,142L295,150L295,153L296,154L298,158L297,158L298,159L300,162L300,163L299,166L297,188L289,196L285,202L284,204L283,206Z"/><path d="M352,434L359,433L363,433L364,434L366,435L363,436L362,436L360,437L359,437L358,437L356,439L355,440L354,440L353,439L352,437L350,437L343,438L337,439L336,439L336,466L336,467L329,467L329,486L329,488L329,517L326,517L325,519L324,519L323,521L322,521L321,520L319,520L317,520L315,520L314,520L313,519L311,519L310,517L310,516L310,515L309,515L308,514L307,514L306,515L306,517L305,517L304,518L299,513L296,508L294,504L295,502L294,501L293,500L293,497L292,495L293,494L292,493L292,490L292,488L291,486L290,484L290,482L290,479L290,477L289,474L290,474L290,472L290,470L289,468L286,465L285,463L283,459L282,456L281,453L280,452L276,444L275,442L273,441L272,439L271,437L271,435L271,433L271,431L273,431L274,431L276,431L280,429L282,430L283,431L286,432L287,432L289,432L313,432L317,432L318,433L320,435L321,435L324,436L326,436L328,436L330,436L331,436L332,436L334,437L336,437L339,437L342,436Z"/><path d="M408,470L409,469L416,462L416,461L415,460L416,459L416,457L417,456L418,456L419,453L420,452L420,451L419,448L418,447L419,446L419,445L418,444L418,443L419,442L420,439L420,438L420,435L420,433L420,431L419,430L419,429L420,427L418,427L417,426L415,425L413,425L411,424L409,423L408,422L402,422L402,422L402,420L401,417L401,416L401,415L404,414L410,412L411,411L421,408L423,410L424,412L425,411L429,411L431,412L431,415L431,417L430,418L430,420L429,421L430,423L430,424L434,428L435,429L434,430L435,430L436,430L436,428L435,426L436,424L437,423L438,423L439,423L440,422L440,418L440,417L440,414L440,412L436,407L434,405L433,404L432,404L431,403L430,398L430,395L430,394L431,392L432,390L434,390L439,390L440,389L440,389L442,390L442,391L445,391L446,391L447,390L449,390L449,391L451,391L452,391L453,390L454,389L454,388L456,388L457,388L459,389L461,388L462,387L463,387L464,387L466,386L468,385L469,385L472,382L473,384L473,384L473,385L473,385L473,386L472,388L472,389L472,391L473,393L473,394L473,396L473,397L473,398L473,399L472,400L473,400L473,403L473,404L473,406L473,409L474,409L474,410L474,411L474,411L475,411L475,413L474,414L474,415L474,416L474,417L473,418L470,422L470,423L469,424L468,424L468,425L467,426L464,428L463,429L461,430L460,430L456,431L455,432L454,432L450,435L448,437L447,438L446,439L445,441L443,443L443,442L443,443L442,443L440,444L439,445L437,448L434,450L433,450L432,449L432,450L432,452L432,455L432,456L434,458L435,461L435,462L436,464L436,467L436,470L437,470L437,468L438,468L438,470L438,472L438,474L438,476L437,480L437,480L438,481L437,483L435,486L434,487L431,488L426,490L422,492L420,494L419,495L418,496L417,498L418,499L419,500L420,498L419,504L415,504L414,504L414,502L413,500L413,498L413,497L412,496L413,495L413,486L412,481L410,478L410,476L409,473ZM432,393L432,393L432,393ZM432,394L432,394L432,394Z"/><path d="M173,45L173,46L176,48L175,49L176,50L176,51L176,52L176,56L177,58L176,60L177,62L178,63L179,65L180,66L181,67L179,68L180,70L179,70L171,70L168,70L168,70L167,72L164,73L162,73L161,74L161,75L162,76L161,77L163,78L162,79L160,80L158,81L155,83L153,83L152,86L150,87L148,88L144,89L143,89L142,90L142,91L138,90L137,91L136,92L134,92L132,94L130,95L127,97L127,98L127,106L126,106L127,107L126,108L127,110L126,110L125,110L122,110L120,112L119,112L118,112L116,112L114,111L111,111L108,112L109,113L109,114L108,115L106,117L106,118L104,119L103,122L102,126L101,128L96,131L95,135L91,136L91,137L90,140L89,144L88,147L85,151L86,152L85,153L84,154L80,154L77,154L71,154L69,154L69,150L70,149L71,148L72,147L73,145L74,143L75,142L74,141L75,140L76,138L77,136L77,136L76,137L76,136L79,134L81,131L83,130L83,129L84,128L84,125L84,124L86,120L86,120L87,118L87,117L89,116L90,115L93,113L93,112L94,110L95,108L96,106L97,105L97,104L98,103L101,103L104,102L107,101L108,100L110,97L113,96L115,95L117,92L118,90L119,89L120,86L121,84L120,83L119,81L119,80L119,75L120,73L122,70L123,69L123,66L126,63L128,61L130,59L135,57L138,55L140,54L141,53L144,47L146,40L147,39L149,38L150,37L151,38L151,39L152,41L154,43L156,44L158,44L160,43L162,43L163,43L164,44L166,43L167,42L168,44Z"/><path d="M127,106L127,109L127,119L104,119L104,138L104,139L101,140L100,140L97,142L96,144L96,146L97,155L69,155L68,158L68,159L68,158L69,154L71,154L77,154L80,154L84,154L85,153L86,152L85,151L88,147L89,144L90,140L91,137L91,136L95,135L96,131L101,128L102,126L103,122L104,119L106,118L106,117L108,115L109,114L109,113L108,112L111,111L114,111L116,112L118,112L119,112L120,112L122,110L125,110L126,110L127,110L126,108L127,107L126,106Z"/><path d="M593,455L591,455L591,455L592,453L593,452L593,452L594,453L594,454Z"/><path d="M73,167L73,168L72,167L73,166ZM102,203L101,202L100,201L99,201L98,200L98,199L97,198L96,198L95,197L94,195L93,193L91,193L90,192L88,190L86,190L84,190L83,189L82,190L79,190L77,191L74,190L73,193L72,196L72,192L72,190L73,188L74,186L75,183L76,180L75,176L74,172L74,171L72,170L73,169L74,168L73,169L74,166L74,163L73,162L73,160L72,159L71,160L70,157L69,157L68,159L68,158L69,155L97,155L96,146L96,144L97,142L100,140L101,140L104,139L104,138L104,119L127,119L127,109L149,123L154,127L142,127L144,146L146,164L146,166L149,190L151,192L149,198L124,198L123,198L122,197L122,197L122,198L118,199L114,198L113,199L112,201L111,200L107,197L106,199L105,200L105,202L104,202L103,203Z"/><path class="av" data-c="ML" d="M108,220L108,219L108,217L107,215L106,213L106,213L105,214L105,213L103,212L104,210L104,209L104,207L102,206L103,204L102,203L103,203L104,202L105,202L105,200L106,199L107,197L111,200L112,201L113,199L114,198L118,199L122,198L122,197L122,197L123,198L124,198L149,198L151,192L149,190L146,166L146,164L144,146L142,127L154,127L156,128L170,138L196,157L196,159L197,159L199,161L200,162L202,163L204,163L205,164L208,165L210,166L211,166L211,168L211,169L210,171L211,172L212,172L218,171L218,187L218,187L218,190L217,192L216,193L215,196L213,198L213,199L210,199L209,199L201,199L197,200L195,202L193,202L191,202L190,202L190,202L187,201L185,202L184,201L183,201L181,203L178,204L176,205L174,206L174,207L173,208L171,207L170,207L169,208L168,209L168,211L167,212L166,211L165,212L165,214L164,215L163,215L161,213L160,213L158,215L158,217L158,218L157,218L157,219L157,221L156,222L154,223L152,224L151,225L151,226L151,227L151,229L150,230L150,232L149,235L148,235L147,235L146,236L144,236L145,235L144,232L143,233L143,234L142,233L141,233L141,235L139,235L139,236L136,236L135,234L134,235L133,236L132,236L132,235L130,234L130,232L130,231L129,230L128,231L127,230L129,228L127,227L127,226L126,226L126,224L125,220L123,220L122,220L122,221L120,222L120,223L119,223L116,222L115,222L113,224L113,224L111,222L110,222L109,223L109,223L107,222Z"/><path d="M432,394L432,394L432,394ZM432,393L432,393L432,393ZM421,408L421,407L420,408L419,406L418,406L418,405L418,405L419,404L420,402L420,400L420,399L420,398L423,397L423,396L422,395L422,394L422,392L422,390L422,390L423,387L422,385L423,384L425,383L424,381L424,381L422,379L422,378L421,376L420,376L419,375L421,375L422,375L423,376L425,376L427,377L427,375L429,377L430,378L431,381L431,383L432,384L431,386L432,388L433,389L434,390L432,390L431,392L430,394L430,395L430,398L431,403L432,404L433,404L434,405L436,407L440,412L440,414L440,417L440,418L440,422L439,423L438,423L437,423L436,424L435,426L436,428L436,430L435,430L434,430L435,429L434,428L430,424L430,423L429,421L430,420L430,418L431,417L431,415L431,412L429,411L425,411L424,412L423,410Z"/><path d="M536,396L537,398L539,401L539,402L540,405L541,408L541,411L541,413L542,414L543,416L543,418L542,419L541,422L540,421L539,418L538,418L537,419L537,422L537,423L538,424L538,426L538,427L538,428L537,429L536,430L535,432L536,434L536,436L535,439L534,443L533,445L532,448L531,451L530,455L529,458L528,462L527,466L525,470L524,476L523,479L522,481L521,484L520,486L520,488L519,490L516,491L514,491L512,492L508,494L506,494L505,494L503,492L500,491L499,491L498,490L496,486L495,485L495,483L495,480L495,478L494,475L493,473L493,472L492,470L492,467L493,465L493,464L494,462L495,461L496,460L497,458L499,455L500,453L500,451L500,447L499,445L499,442L498,441L498,439L497,435L497,434L497,432L500,427L500,424L501,424L504,423L506,422L507,422L509,422L509,421L513,420L514,421L514,421L514,421L514,420L515,419L518,417L518,417L519,418L519,418L519,417L519,416L520,414L521,413L521,413L522,414L521,415L522,415L523,413L524,412L525,412L524,412L524,410L525,407L525,407L525,406L526,405L527,406L528,404L530,403L531,402L532,400L532,399L531,397L532,396L534,394L535,394L535,395ZM528,403L527,403L527,402L528,402ZM539,429L538,430L538,429L540,427Z"/><path d="M255,85L258,84L260,81L260,79L259,75L261,73L262,73L263,71L264,70L269,67L269,66L269,65L269,63L269,61L271,62L274,64L278,64L281,63L284,64L285,64L288,65L290,66L295,67L296,69L296,71L297,74L299,75L301,77L306,77L310,78L313,80L314,80L316,81L319,84L321,85L323,85L324,85L327,83L329,81L330,78L329,77L328,74L328,72L329,71L330,69L331,67L333,66L336,64L339,64L340,63L342,63L344,63L346,64L348,65L350,66L351,67L351,68L352,69L355,69L358,71L360,71L362,71L363,71L364,72L365,74L363,76L363,78L364,81L363,83L362,85L362,88L363,92L364,94L364,150L364,165L357,165L357,169L316,147L300,139L293,142L288,145L288,145L284,141L283,141L272,138L271,135L269,132L263,130L262,131L260,130L259,128L259,126L258,124L255,118L254,117L255,116L257,115L258,112L257,112L257,109L258,105L257,103L257,99L257,95L257,92L256,90L254,86Z"/><path d="M107,260L109,257L110,256L112,255L113,254L114,251L115,251L116,248L117,248L117,249L120,248L121,249L122,253L122,254L122,255L122,256L123,256L124,257L126,257L127,255L127,254L128,254L129,255L129,255L130,258L130,260L128,262L129,263L130,264L131,264L132,264L133,264L133,266L134,267L136,267L136,269L136,271L136,272L135,273L135,274L135,277L135,278L134,278L132,277L130,276L124,273L122,271L120,269L116,265L115,265L114,265L112,264L112,263L109,261Z"/><path d="M390,530L388,531L386,533L385,535L383,534L381,532L381,532L380,531L379,528L378,527L379,526L380,525L382,523L383,521L385,520L387,519L389,518L392,520L393,522L394,522L395,523L394,526L393,527L393,529Z"/><path d="M476,323L477,323L477,323ZM426,315L427,311L426,308L427,307L427,306L428,304L429,303L430,302L430,301L432,300L433,300L433,299L434,297L434,294L433,291L433,291L432,288L431,288L431,286L430,286L430,284L430,283L430,282L428,281L427,279L436,270L436,270L437,270L439,271L440,272L439,274L441,277L442,277L447,277L447,277L455,282L456,283L457,283L459,283L464,284L466,284L467,283L468,281L469,280L475,278L477,280L478,281L482,280L479,286L476,288L476,310L476,314L480,319L480,320L479,321L478,322L477,322L476,322L475,322L476,324L475,325L474,326L472,326L471,327L470,328L471,329L470,331L469,332L468,333L468,335L466,340L465,341L464,341L464,341L464,341L454,334L452,333L453,331L453,330L437,321L427,315Z"/><path class="av" data-c="GW" d="M71,221L73,221L75,220L77,220L79,220L81,218L92,218L92,220L92,221L90,222L92,223L92,225L90,226L88,226L87,227L85,227L84,228L83,230L82,231L82,230L82,229L81,230L81,229L80,229L80,228L79,228L80,227L81,226L82,226L81,226L80,226L79,225L80,224L81,224L82,224L80,224L78,225L77,225L76,225L76,224L76,224L75,224L73,223L74,222L73,222ZM75,230L74,230L75,229ZM76,230L76,230L76,229ZM78,229L78,229L78,229ZM79,227L79,227L79,227ZM76,227L76,227L76,226ZM76,224L75,225L75,224Z"/><path d="M116,248L115,248L114,250L113,249L113,248L114,247L114,246L114,244L113,244L113,243L112,241L109,238L109,238L104,238L104,238L103,239L102,238L100,239L100,240L99,242L97,243L97,244L96,244L95,244L95,244L94,243L94,242L93,241L92,241L92,240L92,238L92,239L90,238L89,237L89,237L87,236L86,234L86,232L85,233L84,231L84,231L83,232L82,232L82,231L83,230L84,228L85,227L87,227L88,226L90,226L92,225L92,223L90,222L92,221L92,220L92,218L96,219L97,220L97,219L98,220L102,221L104,220L105,221L107,220L108,220L107,222L109,223L109,223L110,222L111,222L113,224L113,224L115,222L116,222L119,223L120,223L120,222L122,221L122,220L123,220L125,220L126,224L126,226L127,226L127,227L129,228L127,230L128,231L129,230L130,231L130,232L130,234L132,235L132,236L131,237L131,241L132,242L133,242L133,243L134,244L132,245L132,246L133,247L134,248L134,249L134,249L133,249L132,248L130,249L130,250L132,251L132,251L131,253L131,254L130,255L129,255L129,255L128,254L127,254L127,255L126,257L124,257L123,256L122,256L122,255L122,254L122,253L121,249L120,248L117,249L117,248Z"/><path d="M188,230L188,230L188,233L188,233L190,235L191,236L190,240L190,241L190,242L191,241L192,242L191,244L192,246L191,246L192,248L193,248L193,250L192,251L192,254L192,255L192,256L193,256L192,259L192,260L193,263L195,264L197,265L196,266L195,267L193,268L190,268L187,269L186,270L185,270L183,271L181,272L177,273L174,275L173,275L171,274L169,273L166,272L166,272L167,272L168,272L169,270L169,269L167,269L166,264L165,262L165,260L167,257L167,256L168,254L169,252L170,252L170,251L171,250L170,246L170,245L169,244L169,243L169,241L169,240L169,239L169,237L169,235L168,233L168,232L168,230L169,231L177,230L177,230L180,231L181,230L183,231L184,231L185,230L186,229Z"/><path d="M72,212L74,212L79,212L80,211L82,210L83,210L84,211L86,212L87,212L90,212L91,213L91,214L88,214L87,214L85,214L82,212L81,213L77,214L77,215L71,215L70,216L70,214L71,213L72,214L73,214L74,214L75,213L80,213L79,213L77,213L75,213L73,214L73,214L72,213Z"/><path class="mm" data-c="GA" d="M282,293L281,296L281,297L281,299L281,299L281,300L285,298L288,299L288,299L289,300L290,302L290,303L289,304L288,304L287,304L286,306L286,307L286,310L287,310L288,311L289,312L290,313L289,315L290,318L289,319L290,320L289,322L288,322L288,324L288,325L287,326L286,326L286,325L285,323L283,325L282,325L279,324L278,322L277,321L276,322L276,323L276,325L273,325L272,325L271,325L270,325L270,326L269,328L270,328L271,329L270,330L272,332L271,333L271,334L270,334L269,333L267,334L266,336L266,335L265,334L263,332L263,331L261,329L258,328L257,326L257,326L258,326L259,326L257,325L256,325L255,323L254,322L255,322L255,322L253,321L253,320L252,317L254,320L255,319L255,319L253,319L254,318L253,318L252,317L250,315L249,312L250,313L251,313L252,312L253,311L254,309L254,306L254,306L254,307L257,308L257,307L258,307L257,307L255,306L254,304L254,304L255,304L256,304L256,303L256,301L257,301L258,301L259,301L268,301L268,293L268,292L272,292L275,292L279,292L281,292Z"/><path d="M436,270L435,268L434,267L434,266L433,264L432,261L430,260L429,259L427,257L427,256L426,255L425,254L422,254L420,253L420,252L422,249L423,249L427,249L428,248L428,247L428,241L428,240L429,237L429,236L429,234L430,232L431,231L432,232L434,231L434,229L435,225L436,224L438,219L439,219L440,218L442,218L442,215L443,214L444,212L444,210L444,209L445,207L447,207L448,207L449,206L450,206L452,208L452,208L454,203L455,204L457,204L458,205L459,206L461,205L463,204L464,205L466,205L467,205L468,206L470,206L471,206L473,207L475,208L476,209L477,211L479,213L481,214L482,215L483,217L484,218L486,220L483,224L482,225L482,226L482,231L483,231L485,230L487,230L489,230L490,230L488,233L489,236L491,238L492,238L492,240L494,242L495,242L497,245L508,248L518,252L518,252L525,252L514,262L511,266L504,274L504,274L497,273L494,274L491,276L490,276L490,278L489,278L485,279L483,279L482,280L478,281L477,280L475,278L469,280L468,281L467,283L466,284L464,284L459,283L457,283L456,283L455,282L447,277L447,277L442,277L441,277L439,274L440,272L439,271L437,270L436,270Z"/><path d="M445,207L444,201L445,200L446,196L447,194L448,192L447,190L448,188L448,187L451,187L452,185L454,184L455,183L457,183L458,182L458,181L459,180L462,184L463,189L464,193L464,195L465,196L466,198L467,198L468,201L468,199L468,198L469,199L470,201L471,202L472,202L474,202L475,204L477,204L480,207L481,209L485,212L486,213L486,215L487,215L488,216L489,217L490,217L490,217L491,218L489,219L489,220L488,221L487,220L486,220L484,218L483,217L482,215L481,214L479,213L477,211L476,209L475,208L473,207L471,206L470,206L468,206L467,205L466,205L464,205L463,204L461,205L459,206L458,205L457,204L455,204L454,203L452,208L452,208L450,206L449,206L448,207L447,207ZM470,194L470,194L469,194ZM470,197L471,197L472,197L472,197L469,197L469,196L469,195L470,196Z"/><path class="av" data-c="GQ" d="M250,282L251,282L251,283L249,286L248,285L248,284L248,284L249,282ZM268,293L268,301L259,301L258,301L257,301L256,301L255,300L254,300L255,298L256,297L256,296L257,295L257,294L257,292L258,293Z"/><path d="M447,150L445,150L409,150L409,149L408,148L408,150L401,150L364,150L364,94L363,92L362,88L362,85L363,83L364,81L363,78L363,76L365,74L365,75L366,75L370,74L374,75L376,75L380,76L382,77L384,77L385,78L388,79L392,80L393,80L395,80L398,77L401,77L402,75L403,75L405,74L405,75L403,76L404,76L406,75L406,74L407,74L410,75L410,75L412,75L414,76L412,75L411,77L413,77L414,78L415,77L417,78L421,78L421,78L423,78L425,78L426,77L428,76L429,77L430,82L431,83L432,86L433,91L432,93L431,97L430,100L430,103L429,105L427,105L425,103L424,101L423,100L422,99L421,97L421,95L419,93L418,91L418,89L417,87L416,90L416,91L417,92L417,94L417,95L418,97L419,99L421,102L424,104L424,106L425,108L426,109L426,111L427,114L427,115L429,119L431,121L432,123L433,126L435,131L437,133L440,135L438,135L438,136L438,139L438,140L439,143L440,144L443,145L444,147L447,149Z"/><path d="M492,227L490,230L489,230L487,230L485,230L483,231L482,231L482,226L482,225L483,224L486,220L487,220L488,221L489,220L489,219L491,218L492,220L493,222L492,224L491,225L489,225L488,226L487,227L489,226L491,226Z"/><path class="mm" data-c="CI" d="M166,272L166,272L166,272ZM132,236L133,236L134,235L135,234L136,236L139,236L139,235L141,235L141,233L142,233L143,234L143,233L144,232L145,235L144,236L146,236L147,235L148,235L149,235L150,235L151,235L152,236L153,238L156,240L156,240L158,240L158,239L161,238L163,238L166,238L167,240L168,242L169,241L169,243L169,244L170,245L170,246L171,250L170,251L170,252L169,252L168,254L167,256L167,257L165,260L165,262L166,264L167,269L169,269L169,270L168,272L167,272L166,272L166,271L165,271L165,272L161,272L160,271L159,271L156,271L156,271L159,271L160,271L154,272L153,272L151,272L150,272L152,272L153,272L149,272L147,273L142,275L140,275L139,276L136,277L135,278L135,277L135,274L135,273L136,272L136,271L136,269L136,267L134,267L133,266L133,264L132,264L131,264L130,264L129,263L128,262L130,260L130,258L129,255L129,255L129,255L130,255L131,254L131,253L132,251L132,251L130,250L130,249L132,248L133,249L134,249L134,249L134,248L133,247L132,246L132,245L134,244L133,243L133,242L132,242L131,241L131,237Z"/><path d="M404,366L392,368L391,368L391,370L390,372L388,373L389,375L389,378L389,382L389,384L389,385L387,389L388,392L391,394L392,396L395,396L395,396L395,395L396,395L398,394L398,403L396,403L396,402L393,403L392,403L390,400L390,399L389,399L388,398L387,397L384,395L382,395L382,395L381,393L380,392L379,390L378,390L377,392L377,393L375,393L371,392L368,391L367,391L366,390L366,389L366,388L365,388L361,389L360,389L359,389L360,388L359,387L358,386L357,385L357,385L356,386L353,386L351,387L348,387L347,386L345,387L344,387L344,385L345,384L345,382L344,379L343,378L342,377L341,375L342,373L342,370L342,367L341,365L341,364L342,361L341,360L337,360L333,360L332,358L333,357L332,357L328,357L326,358L325,359L325,361L324,362L324,364L323,365L321,365L319,364L316,365L315,365L314,365L312,365L311,365L309,361L307,359L307,357L306,355L306,354L305,352L304,350L303,350L299,350L292,350L289,350L286,349L280,350L280,349L278,350L277,350L275,350L274,349L276,348L276,344L276,344L277,343L278,342L280,341L280,341L281,341L282,342L284,341L285,340L286,340L289,338L290,340L289,340L289,342L291,343L292,342L294,340L295,339L296,338L298,337L300,336L301,335L302,333L302,330L302,324L302,324L304,321L306,318L307,316L310,315L311,314L313,312L313,310L313,309L314,307L314,304L314,302L314,300L315,297L315,294L316,291L318,288L319,285L319,284L319,282L319,280L319,278L319,278L320,277L320,276L322,274L324,273L325,272L327,272L329,273L330,274L331,275L333,277L335,277L337,278L338,278L339,278L341,278L342,278L346,279L346,279L347,277L348,276L349,275L351,275L353,275L359,273L360,273L362,274L364,273L366,273L367,271L368,271L372,272L377,273L378,272L379,272L381,272L381,273L383,274L383,276L385,276L386,278L388,278L390,277L391,277L393,277L395,277L395,276L397,276L398,278L400,280L403,281L403,283L404,283L405,284L405,284L405,285L404,287L405,288L404,289L404,291L406,291L407,292L407,292L408,293L408,294L406,296L402,300L401,300L400,301L399,302L398,305L397,307L397,308L396,311L396,312L396,315L396,318L394,319L393,321L393,323L393,324L391,325L391,327L392,327L392,328L393,330L393,332L393,336L394,337L395,340L394,342L394,343L396,347L396,349L395,351L396,353L397,355L400,357L401,359L402,361L404,365Z"/><path class="mm" data-c="CG" d="M266,336L267,334L269,333L270,334L271,334L271,333L272,332L270,330L271,329L270,328L269,328L270,326L270,325L271,325L272,325L273,325L276,325L276,323L276,322L277,321L278,322L279,324L282,325L283,325L285,323L286,325L286,326L287,326L288,325L288,324L288,322L289,322L290,320L289,319L290,318L289,315L290,313L289,312L288,311L287,310L286,310L286,307L286,306L287,304L288,304L289,304L290,303L290,302L289,300L288,299L288,299L285,298L281,300L281,299L281,299L281,297L281,296L282,293L290,293L291,293L293,294L295,294L296,295L298,295L299,295L301,296L302,296L301,294L302,292L304,288L304,286L305,284L305,283L308,283L310,283L311,282L314,283L315,283L316,284L318,283L319,284L319,285L318,288L316,291L315,294L315,297L314,300L314,302L314,304L314,307L313,309L313,310L313,312L311,314L310,315L307,316L306,318L304,321L302,324L302,324L302,330L302,333L301,335L300,336L298,337L296,338L295,339L294,340L292,342L291,343L289,342L289,340L290,340L289,338L286,340L285,340L284,341L282,342L281,341L280,341L280,341L279,340L278,339L277,340L275,341L275,342L274,342L273,343L272,342L271,341L271,340L270,339L268,338L268,337Z"/><path d="M501,394L501,395L501,396L499,394L500,394ZM496,395L496,396L495,396L495,395ZM494,392L492,392L492,391L492,389L493,389L493,390L494,392Z"/><path class="av" data-c="TD" d="M357,169L357,196L356,197L355,196L353,196L351,197L349,198L350,199L349,200L348,201L347,203L347,204L346,204L345,205L346,208L344,210L343,211L344,212L344,214L344,215L343,215L342,216L342,218L342,218L343,218L344,218L345,219L346,219L345,220L346,223L347,223L347,226L347,227L349,228L349,229L349,231L346,231L343,232L342,232L341,234L341,235L340,236L339,236L338,238L338,238L336,240L336,240L334,242L331,244L329,244L328,244L326,245L323,245L322,245L321,246L322,247L321,249L319,251L319,251L313,252L312,252L309,253L308,254L307,254L306,255L305,254L304,253L303,253L303,254L301,255L299,256L297,255L297,254L297,253L297,253L295,250L294,248L293,246L292,246L289,243L287,241L286,240L288,238L288,238L289,238L292,238L295,238L297,238L298,238L297,237L295,235L295,234L294,232L294,230L294,228L294,227L294,226L294,224L293,221L292,220L292,219L290,217L290,216L288,216L287,216L284,211L283,206L284,204L285,202L289,196L297,188L299,166L300,163L300,162L298,159L297,158L298,158L296,154L295,153L295,150L293,142L300,139L316,147Z"/><path class="av" data-c="CF" d="M358,247L358,248L358,249L359,250L362,250L363,251L364,252L365,253L366,254L365,255L366,257L370,258L371,259L372,260L373,262L373,263L374,266L376,266L378,268L379,269L380,271L381,272L379,272L378,272L377,273L372,272L368,271L367,271L366,273L364,273L362,274L360,273L359,273L353,275L351,275L349,275L348,276L347,277L346,279L346,279L342,278L341,278L339,278L338,278L337,278L335,277L333,277L331,275L330,274L329,273L327,272L325,272L324,273L322,274L320,276L320,277L319,278L319,278L319,280L319,282L319,284L318,283L316,284L315,283L314,283L311,282L310,283L308,283L305,283L305,284L304,286L304,288L302,292L301,291L301,289L301,288L300,286L299,286L297,284L294,281L294,280L295,280L294,278L292,276L291,275L291,272L290,271L291,270L291,267L290,267L290,266L290,265L292,264L293,262L294,260L295,257L296,256L297,255L299,256L301,255L303,254L303,253L304,253L305,254L306,255L307,254L308,254L309,253L312,252L313,252L319,251L319,251L321,249L322,247L321,246L322,245L323,245L326,245L328,244L329,244L331,244L334,242L336,240L336,240L338,238L338,238L339,236L340,236L341,235L341,234L342,232L343,232L346,231L349,231L349,232L352,235L354,237L354,239L354,240L354,242L353,244L354,245L354,246L355,247Z"/><path d="M11,187L10,187L10,186L12,186L13,186ZM23,202L23,202L22,202L21,201L21,199L23,201ZM13,188L12,189L12,188L13,188ZM27,193L29,193L29,194L28,194L27,194ZM17,203L17,203L16,203L16,202L17,201ZM19,190L19,190L18,190L17,191L17,189ZM27,190L27,190L27,188L27,188ZM25,201L25,200L25,199L26,199L26,200Z"/><path class="mm" data-c="CM" d="M248,275L250,272L251,268L252,266L254,264L256,262L257,261L259,259L260,260L262,260L263,258L264,259L266,261L266,262L267,263L268,263L269,261L270,260L271,258L271,257L273,255L273,254L274,252L274,250L275,248L277,247L278,247L278,246L279,243L279,242L281,241L281,240L281,237L282,236L283,233L286,229L287,229L288,229L290,227L290,225L291,223L290,221L288,221L287,216L288,216L290,216L290,217L292,219L292,220L293,221L294,224L294,226L294,227L294,228L294,230L294,232L295,234L295,235L297,237L298,238L297,238L295,238L292,238L289,238L288,238L288,238L286,240L287,241L289,243L292,246L293,246L294,248L295,250L297,253L297,253L297,254L297,255L296,256L295,257L294,260L293,262L292,264L290,265L290,266L290,267L291,267L291,270L290,271L291,272L291,275L292,276L294,278L295,280L294,280L294,281L297,284L299,286L300,286L301,288L301,289L301,291L302,292L301,294L302,296L301,296L299,295L298,295L296,295L295,294L293,294L291,293L290,293L282,293L281,292L279,292L275,292L272,292L268,292L268,293L258,293L257,292L258,288L258,287L258,285L256,283L257,283L256,283L255,282L256,281L257,281L256,280L255,280L254,281L251,279L251,277L251,276L250,276L249,275L249,276L248,276Z"/><path d="M403,325L402,327L402,327L402,328L404,329L404,331L403,332L403,332L402,333L401,335L401,335L400,337L399,339L397,340L395,340L394,337L393,336L393,332L393,330L392,328L392,327L392,327L394,327L395,328L397,328L398,327L398,325L400,325L401,325L402,324Z"/><path class="av" data-c="BF" d="M195,231L192,231L192,231L188,230L186,229L185,230L184,231L183,231L181,230L180,231L177,230L177,230L169,231L168,230L168,232L168,233L169,235L169,237L169,239L169,240L169,241L168,242L167,240L166,238L163,238L161,238L158,239L158,240L156,240L156,240L153,238L152,236L151,235L150,235L149,235L150,232L150,230L151,229L151,227L151,226L151,225L152,224L154,223L156,222L157,221L157,219L157,218L158,218L158,217L158,215L160,213L161,213L163,215L164,215L165,214L165,212L166,211L167,212L168,211L168,209L169,208L170,207L171,207L173,208L174,207L174,206L176,205L178,204L181,203L183,201L184,201L185,202L187,201L190,202L189,205L191,207L191,208L191,209L193,211L193,211L195,212L195,213L197,214L195,213L195,216L196,216L199,219L201,219L202,218L203,218L204,219L204,220L203,221L203,221L205,224L204,226L202,227L201,227L199,228L198,227L197,228L196,229L196,230L195,230Z"/><path d="M366,435L365,436L367,438L367,439L369,442L370,443L370,444L370,445L372,448L373,448L376,451L379,452L379,453L380,455L382,455L383,456L383,457L383,460L384,461L385,463L385,464L389,464L392,465L392,466L393,467L394,467L394,468L393,468L392,469L392,470L390,471L388,471L386,472L385,473L384,475L383,476L382,476L381,477L380,478L378,479L378,480L377,484L375,485L374,487L370,488L370,489L368,494L367,495L365,496L364,496L362,496L359,496L358,495L356,494L353,492L352,492L350,492L349,493L347,498L347,499L344,501L343,502L342,503L340,504L339,504L336,504L335,504L334,504L333,503L333,501L334,499L334,497L333,494L332,491L331,490L329,488L329,486L329,467L336,467L336,466L336,439L337,439L343,438L350,437L352,437L353,439L354,440L355,440L356,439L358,437L359,437L360,437L362,436L363,436Z"/><path class="mm" data-c="BJ" d="M200,264L201,264L200,263L199,261L199,261L199,259L200,259L200,250L199,244L199,244L198,242L198,241L198,238L194,235L194,235L194,233L195,231L195,230L196,230L196,229L197,228L198,227L199,228L201,227L202,227L204,226L205,224L205,223L205,222L207,221L208,221L208,221L210,222L212,224L213,225L213,225L213,227L213,228L214,230L215,232L215,233L215,235L214,235L213,236L214,236L213,238L212,239L212,240L210,242L210,242L210,244L208,244L207,246L207,253L207,255L208,256L208,256L207,259L207,259L208,261L207,263L204,264Z"/><path d="M280,341L278,342L277,343L276,344L276,344L276,348L274,349L274,348L274,347L274,346L273,343L274,342L275,342L275,341L277,340L278,339L279,340ZM357,385L357,389L357,391L357,394L357,396L356,399L357,400L356,400L343,400L343,422L343,424L344,427L345,427L349,432L352,434L342,436L339,437L336,437L334,437L332,436L331,436L330,436L328,436L326,436L324,436L321,435L320,435L318,433L317,432L313,432L289,432L287,432L286,432L283,431L282,430L280,429L276,431L274,431L273,431L271,431L271,429L271,427L271,422L271,421L272,419L273,417L274,412L275,408L276,406L276,404L279,401L279,399L281,398L282,397L284,395L284,394L285,392L285,389L285,386L285,385L285,384L285,383L283,382L283,381L282,379L281,377L281,375L279,372L282,370L282,367L280,363L279,359L278,357L276,355L275,351L278,351L280,350L286,349L289,350L292,350L299,350L303,350L304,350L305,352L306,354L306,355L307,357L307,359L309,361L311,365L312,365L314,365L315,365L316,365L319,364L321,365L323,365L324,364L324,362L325,361L325,359L326,358L328,357L332,357L333,357L332,358L333,360L337,360L341,360L342,361L341,364L341,365L342,367L342,370L342,373L341,375L342,377L343,378L344,379L345,382L345,384L344,385L344,387L345,387L347,386L348,387L351,387L353,386L356,386Z"/><path d="M248,29L249,30L247,30L247,31L246,33L247,34L246,38L247,40L247,42L247,44L247,45L246,48L245,49L243,50L243,52L241,53L241,55L241,56L242,59L242,60L245,62L246,63L247,66L252,70L255,85L254,86L256,90L257,92L257,95L257,99L257,103L258,105L257,109L257,112L258,112L257,115L255,116L254,117L255,118L258,124L259,126L259,128L260,130L262,131L263,130L269,132L271,135L272,138L241,158L237,161L229,169L229,169L218,171L212,172L211,172L210,171L211,169L211,168L211,166L210,166L208,165L205,164L204,163L202,163L200,162L199,161L197,159L196,159L196,157L170,138L156,128L154,127L149,123L127,109L127,106L127,98L127,97L130,95L132,94L134,92L136,92L137,91L138,90L142,91L142,90L143,89L144,89L148,88L150,87L152,86L153,83L155,83L158,81L160,80L162,79L163,78L161,77L162,76L161,75L161,74L162,73L164,73L167,72L168,70L168,70L171,70L179,70L180,70L179,68L181,67L180,66L179,65L178,63L177,62L176,60L177,58L176,56L176,52L176,51L176,50L175,49L176,48L173,46L173,45L175,45L176,44L179,42L181,40L182,40L185,38L187,38L188,38L189,38L189,36L192,35L195,33L197,32L202,32L205,32L206,32L209,30L213,30L215,29L222,29L223,30L225,31L226,31L228,30L231,29L232,29L233,28L234,27L234,28L237,29L239,28L239,27L242,28L243,29L244,29L245,29Z"/></g></svg>
+  </div>
+</section>
+
+<section class="band" id="metiers">
+  <div class="wrap">
+    <div class="head">
+      <h2>Pour celles et ceux qui font tourner l'économie.</h2>
+      <p class="lead">Commerçants, artisans, prestataires, PME : Yanga Facturation s'adapte à votre façon de travailler, au comptoir, à l'atelier ou au bureau.</p>
+    </div>
+    <div class="trades">
+      <article class="trade"><img src="img/boutique.jpg" alt="Commerçant souriant dans sa boutique d'alimentation" loading="lazy"><div><h3>Boutiques et commerces</h3><p>Un catalogue de produits, une facture en quelques secondes, le stock qui baisse tout seul à chaque vente.</p></div></article>
+      <article class="trade"><img src="img/couture.jpg" alt="Couturier au travail dans son atelier de tissus wax" loading="lazy"><div><h3>Artisans et ateliers</h3><p>Un devis pour la commande, un acompte à la prise de mesures, le solde à la livraison.</p></div></article>
+      <article class="trade"><img src="img/vendeuse.jpg" alt="Vendeuse de fruits souriante sur un marché" loading="lazy"><div><h3>Grossistes et marchés</h3><p>Vos clients réguliers enregistrés, leurs impayés suivis et relancés sans y passer vos soirées.</p></div></article>
+      <article class="trade"><img src="img/consultant.jpg" alt="Prestataire travaillant sur son ordinateur portable" loading="lazy" style="object-position:30% 50%"><div><h3>Prestataires et PME</h3><p>Plusieurs utilisateurs, plusieurs sociétés, votre comptable invité, et la TVA de votre pays déjà prête.</p></div></article>
+    </div>
+    <p class="credit">Photos d'illustration : Pexels.</p>
+  </div>
+</section>
+
+<section class="band feat" id="fonctions">
+  <div class="wrap">
+    <div class="head">
+      <h2>Tout ce qu'il faut pour être payé, et rien de plus.</h2>
+      <p class="lead">Du devis au paiement, chaque document s'enchaîne au suivant. Votre comptable récupère le reste.</p>
+    </div>
+    <div class="bento">
+      <article class="tile photo w2"><img src="img/telephone.jpg" alt="Femme consultant son téléphone" loading="lazy"><div><h3>Envoi par WhatsApp</h3><p>Votre client reçoit le PDF dans la conversation qu'il lit déjà. Plus besoin d'imprimer.</p></div></article>
+      <article class="tile w4">
+        <h3>Devis, commandes, factures : un clic pour passer de l'un à l'autre</h3>
+        <p>Le devis accepté devient une commande, puis une facture, sans rien ressaisir. Acomptes, avoirs et factures de remplacement suivent les règles comptables, avec une numérotation continue sans trou.</p>
+        <div class="vis flow"><span>Devis</span><b>→</b><span>Commande</span><b>→</b><span>Acompte</span><b>→</b><span>Facture</span><b>→</b><span>Payée</span></div>
+      </article>
+      <article class="tile w2 dark">
+        <h3>Paiements suivis, mobile money compris</h3>
+        <p>Espèces, virement ou mobile money : chaque paiement enregistré solde la facture et passe son écriture.</p>
+        <div class="vis mm"><div>Mobile money<em>reçu</em></div><div>Espèces<em>reçu</em></div><div>Virement<em>reçu</em></div></div>
+      </article>
+      <article class="tile w2">
+        <h3>Relances automatiques</h3>
+        <p>Choisissez le calendrier et le ton. Yanga Facturation rappelle vos clients à votre place.</p>
+        <div class="vis rel"><div><b>J+3</b>Petit rappel courtois</div><div><b>J+15</b>Relance avec la facture</div><div><b>J+30</b>Dernier avis</div></div>
+      </article>
+      <article class="tile w2">
+        <h3>Conforme au fisc de votre pays</h3>
+        <p>NIU ou NIF du vendeur et du client, taux de TVA du pays, montants en FCFA sans centimes. Prêt pour la facture électronique des DGI dès l'ouverture de leurs plateformes.</p>
+      </article>
+      <article class="tile w3 dark">
+        <h3>Comptabilité SYSCOHADA intégrée</h3>
+        <p>Chaque facture, avoir et paiement génère son écriture. Votre comptable exporte le journal en un clic.</p>
+        <div class="vis ledger"><div><span>Compte</span><span>Libellé</span><span>FCFA</span></div><div><span>411</span><span>Clients</span><span>385 000</span></div><div><span>701</span><span>Ventes de marchandises</span><span>326 271</span></div><div><span>443</span><span>TVA facturée</span><span>58 729</span></div></div>
+      </article>
+      <article class="tile w3">
+        <h3>Sur le téléphone d'abord, même avec peu de réseau</h3>
+        <p>Installez Yanga Facturation sur l'écran d'accueil comme une application, sans passer par un magasin. L'interface est légère, pensée pour les connexions mobiles, et un bandeau vous prévient quand le réseau coupe.</p>
+        <div class="vis flow"><span>Android</span><span>iPhone</span><span>Ordinateur</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band stock" id="stock">
+  <div class="wrap">
+    <div>
+      <h2>Vos fournisseurs et votre stock, dans le même outil que vos ventes.</h2>
+      <p class="lead" style="margin-top:18px">Commandez, réceptionnez, vendez : chaque mouvement met votre stock à jour, sans cahier ni tableur. Vous savez ce qu'il vous reste en rayon et ce que vous devez à vos fournisseurs.</p>
+      <div class="chain"><span>Commande fournisseur</span><b>→</b><span>Réception</span><b>→</b><span>Stock</span><b>→</b><span>Facture de vente</span><b>→</b><span>Stock à jour</span></div>
+      <div class="pts">
+        <div><h3>Fournisseurs et achats</h3><p>Bons de commande envoyés par WhatsApp ou e-mail, réception ligne par ligne, retours, factures et règlements fournisseurs, journal des achats SYSCOHADA.</p><small>Dès Essentiel</small></div>
+        <div><h3>Stock et entrepôts</h3><p>Plusieurs entrepôts ou points de vente, transferts, inventaire, prix moyen pondéré et alerte quand un article passe sous son seuil.</p><small>Dès Pro</small></div>
+      </div>
+    </div>
+    <div class="inv-scr" aria-hidden="true">
+      <div class="mh"><b>Stock</b><em>+ Commande fournisseur</em></div>
+      <div class="tabs"><span class="on">État du stock</span><span>Mouvements</span><span>Entrepôts</span></div>
+      <div class="sk">
+        <div><span>Article</span><span>Quantité</span><span>Valeur</span><span>État</span></div>
+        <div><span>Riz parfumé, sac de 25 kg</span><span>48</span><span>672 000 F</span><span class="tag t-ok">OK</span></div>
+        <div><span>Huile de palme, bidon 5 L</span><span>6</span><span>39 000 F</span><span class="tag t-wait">Seuil bas</span></div>
+        <div><span>Sucre en morceaux, carton</span><span>21</span><span>157 500 F</span><span class="tag t-ok">OK</span></div>
+        <div><span>Lait concentré, carton de 48</span><span>0</span><span>0 F</span><span class="tag t-wait">À commander</span></div>
+        <div><span>Savon de ménage, lot de 10</span><span>35</span><span>87 500 F</span><span class="tag t-ok">OK</span></div>
+      </div>
+      <div class="po"><div><b>BC-2026-0057 · Grossiste Akwa</b><small>12 lignes · réception partielle</small></div><span class="tag t-sent">8 sur 12 reçues</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band prod">
+  <div class="wrap">
+    <div class="ph">
+      <div>
+        <h2>Votre activité en FCFA, d'un coup d'œil.</h2>
+        <p class="lead" style="margin-top:18px">Sur votre téléphone comme sur ordinateur, vous savez chaque matin ce que vous avez vendu, ce qui est encaissé et qui vous doit encore de l'argent.</p>
+      </div>
+      <ul>
+        <li>Chiffre d'affaires, encaissements, reste à encaisser et devis en attente du mois</li>
+        <li>Factures en retard à relancer, réunies dans la liste « À faire »</li>
+        <li>Sur téléphone, une facture, un encaissement ou un devis en un geste</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <figure class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>app.yanga-facturation.com</span></div><img src="img/app-desktop.jpg" alt="Tableau de bord de Yanga Facturation sur ordinateur : chiffre d'affaires, encaissé, à encaisser, devis en attente, indicateurs et liste des relances à faire" width="1600" height="836" loading="lazy"></figure>
+      <figure class="mobile"><img src="img/app-mobile.jpg" alt="Tableau de bord de Yanga Facturation sur téléphone : reste à encaisser en grand, boutons Facture, Encaisser et Devis, puis les indicateurs du mois" width="600" height="1232" loading="lazy"></figure>
+    </div>
+    <p class="credit">Captures de l'application, avec des données de démonstration.</p>
+  </div>
+</section>
+
+<section class="band steps">
+  <div class="wrap">
+    <div class="head"><h2>Votre première facture en trois étapes.</h2></div>
+    <div class="st">
+      <div><b>1</b><h3>Créez votre compte</h3><p>Votre nom, votre entreprise, votre logo. Les taux de TVA et le plan SYSCOHADA de votre pays sont proposés d'office.</p></div>
+      <div><b>2</b><h3>Ajoutez clients et produits</h3><p>Une fiche par client avec son numéro WhatsApp, un catalogue réutilisable d'une facture à l'autre.</p></div>
+      <div><b>3</b><h3>Validez et envoyez</h3><p>La facture reçoit son numéro définitif, part par WhatsApp ou e-mail, et son paiement est suivi jusqu'au bout.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="comptable">
+  <div class="wrap">
+    <div class="duo">
+      <div class="big n">
+        <h2>Votre comptable est invité, gratuitement.</h2>
+        <p>Le rôle comptable ne compte jamais dans vos utilisateurs, quelle que soit la formule. Il consulte, exporte et prépare vos déclarations sans vous courir après pour les pièces.</p>
+        <ul>
+          <li>Plan comptable SYSCOHADA, journaux de ventes et d'achats</li>
+          <li>Factures fournisseurs reçues, en illimité</li>
+          <li>Export des écritures pour votre logiciel comptable</li>
+        </ul>
+        <div><a class="btn pri" href="https://app.yanga-facturation.com/inscription">Inviter mon comptable</a></div>
+      </div>
+      <div class="pic"><img src="img/bureau.jpg" alt="Deux professionnelles souriantes avec leurs ordinateurs portables" loading="lazy"></div>
+    </div>
+    <div class="big s trust">
+      <h2>Vos données vous appartiennent.</h2>
+      <ul>
+        <li>Si vous arrêtez de payer, vous repassez en formule gratuite, sans rien perdre</li>
+        <li>Avoirs, paiements et exports jamais bloqués, quelle que soit la formule</li>
+        <li>Documents émis consultables pendant les dix ans de conservation légale</li>
+        <li>Brouillons illimités : seuls les documents validés comptent dans vos quotas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band pricing" id="tarifs">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Des prix en FCFA, fixés pour l'Afrique.</h2><p class="lead" style="margin-top:14px">Pensés pour le marché local, et non convertis depuis l'euro. Abonnement payable par mobile money ou par carte bancaire.</p></div>
+      <div class="per" role="group" aria-label="Période de paiement">
+        <button type="button" id="p-m" data-p="m" aria-pressed="true">Mensuel</button>
+        <button type="button" id="p-y" data-p="y" aria-pressed="false">Annuel<em>2 mois offerts</em></button>
+      </div>
+    </div>
+    <div class="plans" id="plans"></div>
+    <p class="fine">Quotas mensuels pour les factures, devis et commandes ; au total pour les produits et les clients. Les brouillons sont illimités. Dès 80 % d'un quota, une alerte vous prévient. Le comptable est gratuit dans toutes les formules. Vous êtes en France ? Yanga Facturation existe aussi en euros, à partir de 9 € HT par mois.</p>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <div><h2>Questions fréquentes</h2><p class="lead" style="margin-top:14px">Une autre question ? Écrivez-nous : contact@yanga-facturation.com</p></div>
+    <div>
+      <details open><summary>Comment fonctionne l'essai gratuit ?</summary><p>Chaque nouveau compte démarre en formule Essentiel pendant deux mois, sans carte bancaire. Ensuite, vous passez automatiquement en Starter, gratuit, sauf si vous choisissez une formule payante. Aucune donnée n'est perdue.</p></details>
+      <details><summary>Puis-je payer mon abonnement par mobile money ?</summary><p>Oui, au Cameroun, au Gabon, au Congo, en Côte d'Ivoire, au Sénégal et au Bénin, avec MTN MoMo, Orange Money, Airtel Money, Moov Money, Wave ou Free Money selon le pays. Dans les autres pays de l'UEMOA et de la CEMAC, l'abonnement se règle par carte bancaire (Visa, Mastercard).</p></details>
+      <details><summary>Mes factures sont-elles conformes ?</summary><p>Elles portent les mentions exigées par le Code général des impôts de votre pays, dont le NIU ou le NIF du vendeur et du client, et une numérotation continue sans trou. Pour la facture électronique normalisée des DGI du Cameroun et du Gabon, Yanga Facturation est prêt à se connecter aux plateformes officielles dès leur ouverture aux logiciels.</p></details>
+      <details><summary>Je n'ai pas d'ordinateur, est-ce un problème ?</summary><p>Non. Yanga Facturation est conçu d'abord pour le téléphone : création des factures, envoi par WhatsApp, enregistrement des paiements, tout se fait depuis votre smartphone.</p></details>
+      <details><summary>Que se passe-t-il si je dépasse mon quota ?</summary><p>La validation d'un nouveau document est suspendue jusqu'au mois suivant, et vous pouvez passer à la formule supérieure à tout moment. Les avoirs, les paiements et la consultation de vos documents ne sont jamais bloqués.</p></details>
+      <details><summary>Puis-je facturer des clients hors de la zone CFA ?</summary><p>Oui, avec la formule Business : documents en devise étrangère et clients en Europe.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band final">
+  <img src="img/pagnes.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <h2>Envoyez votre première facture aujourd'hui.</h2>
+    <p class="lead">Deux mois de formule Essentiel offerts, puis une formule gratuite pour toujours.</p>
+    <div class="cta">
+      <a class="btn pri" href="https://app.yanga-facturation.com/inscription">Créer mon compte</a>
+      <a class="btn sec" href="https://app.yanga-facturation.com/connexion">J'ai déjà un compte</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#"><img src="icon.svg" alt="" width="32" height="32"><span><b>Yanga |</b> Facturation</span></a>
+      <p>La facturation simple et conforme, pensée pour les TPE et PME de l'UEMOA et de la CEMAC.</p>
+    </div>
+    <div><h4>Produit</h4><ul><li><a href="#metiers">Pour qui</a></li><li><a href="#pays">Pays</a></li><li><a href="#fonctions">Fonctionnalités</a></li><li><a href="#stock">Achats et stock</a></li><li><a href="#tarifs">Tarifs</a></li><li><a href="#comptable">Experts-comptables</a></li></ul></div>
+    <div><h4>Aide</h4><ul><li><a href="#faq">Questions fréquentes</a></li><li><a href="https://app.yanga-facturation.com/connexion">Se connecter</a></li><li>contact@yanga-facturation.com</li></ul></div>
+    <div><h4>Légal</h4><ul><li><a href="https://app.yanga-facturation.com/mentions-legales">Mentions légales</a></li><li><a href="https://app.yanga-facturation.com/confidentialite">Confidentialité</a></li><li><a href="https://app.yanga-facturation.com/cgv">Conditions de vente</a></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>© 2026 Yanga | Facturation</span><span>Noms de clients et montants des aperçus donnés à titre d'exemple. Photos : Pexels.</span></div>
+</footer>
+
+<script>
+{
+/* Menu déroulant « Produit » */
+const ddb=document.getElementById('dd-prod');
+const ddSet=o=>ddb.setAttribute('aria-expanded',o);
+ddb.addEventListener('click',e=>{e.stopPropagation();ddSet(ddb.getAttribute('aria-expanded')!=='true')});
+document.getElementById('dd-menu').addEventListener('click',()=>ddSet(false));
+document.addEventListener('click',()=>ddSet(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){ddSet(false)}});
+
+/* Diaporama du héros : fondu enchaîné et zoom lent, à la manière d'une vidéo */
+const imgs=[...document.querySelectorAll('#film img')];
+const caps=[['Commerce de marché',"Facture envoyée avant la fin de la vente"],['Boutique de quartier','Les ventes du jour, encaissées et suivies'],['Atelier de couture',"Un acompte à la commande, le solde à la livraison"],['Prestataire de services','Devis, facture et relance depuis le même outil']];
+const cap=document.getElementById('cap'),dots=document.getElementById('dots');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,timer=null;
+dots.innerHTML=imgs.map((_,i)=>'<button type="button" id="dot-'+i+'" aria-label="Photo '+(i+1)+'"></button>').join('');
+function show(i){
+ imgs[cur].classList.remove('on');cur=(i+imgs.length)%imgs.length;
+ const im=imgs[cur];im.classList.remove('on');void im.offsetWidth;im.classList.add('on');
+ cap.innerHTML=caps[cur][0]+'<small>'+caps[cur][1]+'</small>';
+ [...dots.children].forEach((d,k)=>d.setAttribute('aria-current',k===cur));
+}
+function play(){clearInterval(timer);if(!still)timer=setInterval(()=>show(cur+1),6000)}
+[...dots.children].forEach((d,k)=>d.addEventListener('click',()=>{show(k);play()}));
+show(0);play();
+
+/* Tarifs en FCFA */
+const plans=[
+ {n:'Starter',d:'Pour démarrer et tester, sans limite de durée.',v:0,f:['10 factures, devis et commandes par mois','5 clients, 10 produits','1 utilisateur','Envoi par WhatsApp et e-mail','Paiements et avoirs']},
+ {n:'Essentiel',d:'Pour les commerçants et artisans qui facturent chaque semaine.',v:6000,f:['50 factures, devis et commandes par mois','10 clients, 50 produits','2 utilisateurs','Votre logo, sans mention publicitaire','Acomptes et relances manuelles','Achats et fournisseurs','Export comptable simple']},
+ {n:'Pro',d:'Pour les PME qui veulent être payées plus vite.',v:15000,hot:1,f:['100 factures, devis et commandes par mois','20 clients, 100 produits','5 utilisateurs, 3 entreprises','Relances automatiques','Stock et entrepôts','Banque et rapprochement','Export comptable complet','Support prioritaire']},
+ {n:'Business',d:'Pour les structures qui ont besoin de tout, sans limite.',q:1,f:['Documents, clients et produits illimités','Utilisateurs illimités, 10 entreprises','Devises étrangères','Clients en Europe','Prise en main accompagnée']}
+];
+const F=v=>Math.round(v).toLocaleString('fr-FR').replace(/ | /g,' ')+' FCFA';
+let per='m';
+function render(){
+ const y=per==='y';
+ document.querySelectorAll('.per button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===per));
+ document.getElementById('plans').innerHTML=plans.map(p=>{
+  let price,sub;
+  if(p.q){price='Sur devis';sub='Nous contacter'}
+  else if(!p.v){price='Gratuit';sub='Pour toujours'}
+  else{price=F(y?p.v*10/12:p.v)+'<small> / mois</small>';sub=y?'Soit '+F(p.v*10)+' par an':'Sans engagement'}
+  const href=p.q?'mailto:contact@yanga-facturation.com?subject=Formule%20Business':'https://app.yanga-facturation.com/inscription';
+  return '<article class="plan'+(p.hot?' hot':'')+'"><div class="top-p"><h3>'+p.n+'</h3>'+(p.hot?'<span class="badge">Recommandé</span>':'')+'</div><p class="d">'+p.d+'</p><div class="price">'+price+'</div><p class="sub">'+sub+'</p><a class="btn '+(p.hot?'pri':'blue')+'" href="'+href+'">'+(p.q?'Demander un devis':p.v?'Essayer '+p.n:'Commencer')+'</a><ul>'+p.f.map(f=>'<li>'+f+'</li>').join('')+'</ul></article>';
+ }).join('');
+}
+document.querySelectorAll('.per button').forEach(b=>b.addEventListener('click',()=>{per=b.dataset.p;render()}));
+render();
+}
+</script>
+</body>
+</html>
