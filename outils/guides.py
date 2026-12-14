@@ -11,6 +11,7 @@ Sources des faits, à reprendre si un texte change :
   gouv.bj (27/02/2020, sanctions), communiqué de la DGI (2025, CGI art. 481-3 et 502-6).
 - Côte d'Ivoire, FNE : note du DG des impôts du 29/01/2026 (rapportée par Koaci) ; calendrier, sanctions et agrément
   d'après LookupTax (non vérifié sur les textes : sites de la DGI inaccessibles le 14/12/2026).
+- Burkina Faso, FEC : communiqué de la DGI du 28/10/2026 (PDF scanné, lu par reconnaissance de texte).
 - Opérateurs de mobile money : ../invoices, src/billing/rules.ts (MOBILE_MONEY_COUNTRIES, liste indicative).
 """
 import html
@@ -517,7 +518,74 @@ GUIDE_FNE = dict(
              ("Direction générale des impôts de Côte d'Ivoire", "https://www.dgi.gouv.ci")],
 )
 
-GUIDES = [GUIDE_MENTIONS, GUIDE_FNE, GUIDE_BENIN, GUIDE_SYSCOHADA, GUIDE_MOMO]
+# ---------------------------------------------------------------------------------------------------------------
+GUIDE_FEC_BF = dict(
+    slug="facture-electronique-certifiee-burkina-faso",
+    titre="FEC au Burkina Faso : la facture électronique certifiée dès 2027",
+    court="La FEC au Burkina Faso",
+    cat="Burkina Faso · Facturation",
+    desc=("Facture électronique certifiée au Burkina Faso : grandes entreprises au 1er janvier 2027, SECeF, "
+          "homologation et sanctions."),
+    lead=("À partir du 1er janvier 2027, les grandes entreprises burkinabè devront émettre leurs factures avec un "
+          "système électronique certifié (SECeF). Ce que dit la DGI, qui est concerné et ce que risquent "
+          "fournisseurs et clients."),
+    photo=("mecanique", "Deux mécaniciens réparant un moteur dans un garage"),
+    minutes=5,
+    cta=("Devis, stock et paiements depuis votre téléphone",
+         "Yanga Facturation n'est pas encore homologué comme SECeF, mais gère vos devis, commandes, clients, stock, "
+         "paiements mobile money et votre comptabilité SYSCOHADA."),
+    sommaire=[("quoi", "Qu'est-ce que la FEC ?"), ("qui", "Qui est concerné, et quand ?"),
+              ("equiper", "Comment s'équiper"), ("sanctions", "Les sanctions"),
+              ("clients", "Pourquoi vos clients l'exigeront"), ("yanga", "Avec Yanga Facturation")],
+    corps="""
+<h2 id="quoi">Qu'est-ce que la FEC ?</h2>
+<p>La <b>facture électronique certifiée</b> (FEC) est une facture émise par un <b>système électronique certifié de facturation</b> (SECeF), qui la sécurise et la rattache à la Direction générale des impôts (DGI). L'obligation est prévue par l'<b>article 564-2 du Code général des impôts</b>, et ses conditions sont fixées par l'arrêté n° 2025-0049/MEF/SG/DGI du 5 février 2025.</p>
+
+<h2 id="qui">Qui est concerné, et quand ?</h2>
+<p>Selon le communiqué de la Directrice générale des impôts du 28 octobre 2026, le texte vise les entreprises relevant de la <b>Direction des grandes entreprises (DGE)</b> et des <b>Directions des moyennes entreprises (DME)</b>. La DGI a choisi une mise en œuvre par étapes :</p>
+<table>
+<thead><tr><th>Étape</th><th>Date</th></tr></thead>
+<tbody>
+<tr><td>Mise en vente des SECeF (communiqué DGI et CCI-BF du 28 août 2026)</td><td>7 septembre 2026, pour les entreprises de la DGE</td></tr>
+<tr><td><b>SECeF exigé pour chaque facture des entreprises de la DGE</b></td><td><b>1er janvier 2027</b></td></tr>
+<tr><td>Moyennes entreprises (DME)</td><td>Date non encore annoncée</td></tr>
+</tbody>
+</table>
+<p>Les petites entreprises, qui ne relèvent ni de la DGE ni d'une DME, ne sont pas visées par ce communiqué.</p>
+
+<h2 id="equiper">Comment s'équiper</h2>
+<p>La DGI invite les entreprises concernées à :</p>
+<ul>
+<li>acquérir une <b>unité de facturation (UF)</b> ou un <b>module de contrôle de facturation (MCF)</b> auprès des points de vente de la Chambre de commerce et d'industrie du Burkina Faso (CCI-BF) ou de la DGI ;</li>
+<li>ou, si elles ont leur propre solution de facturation, accomplir les <b>formalités d'homologation</b> de cette solution.</li>
+</ul>
+<p>Un logiciel de facturation ordinaire ne suffit donc pas : il doit être homologué, ou relié à un module de contrôle.</p>
+
+<h2 id="sanctions">Les sanctions</h2>
+<p>À partir du 1er janvier 2027, le communiqué rappelle les sanctions des articles 565 et 798-2 du Code général des impôts.</p>
+<table>
+<thead><tr><th>Pour qui</th><th>Sanction</th></tr></thead>
+<tbody>
+<tr><td>Le fournisseur qui ne délivre pas de FEC (art. 798-2)</td><td>Amende de 100 000 FCFA par facture ; amende de cinq fois la TVA compromise, avec un minimum de 500 000 FCFA ; en récidive, dix fois, avec un minimum de 1 000 000 FCFA ; fermeture administrative possible de dix jours renouvelables.</td></tr>
+<tr><td>Le client qui ne détient pas de FEC (art. 565)</td><td>Rejet de la déduction de la TVA ; rejet de la déduction de la facture pour l'impôt sur les bénéfices et l'impôt sur les sociétés.</td></tr>
+</tbody>
+</table>
+
+<h2 id="clients">Pourquoi vos clients l'exigeront</h2>
+<p>Pour un client, une facture sans certification coûte la TVA et la déduction de la charge. La DGI appelle d'ailleurs les clients à exiger systématiquement une facture électronique certifiée. Même si votre entreprise n'est pas encore concernée, attendez-vous à ce que vos grands clients vous posent la question, et à ce que l'obligation s'étende ensuite aux moyennes entreprises.</p>
+
+<h2 id="yanga">Avec Yanga Facturation</h2>
+<p>Soyons clairs : <b>Yanga Facturation n'est pas encore homologué comme SECeF</b>. Si votre entreprise relève de la DGE ou, plus tard, d'une DME, vos factures doivent être émises par un SECeF.</p>
+<p>Pour les autres entreprises, Yanga gère vos devis, factures, commandes, clients avec leur IFU, stock, paiements par Orange Money et Moov Money, relances et comptabilité SYSCOHADA.</p>
+""",
+    sources=[("Communiqué de la Directrice générale des impôts du Burkina Faso, 28 octobre 2026 (PDF)",
+              "https://burkina24.com/wp-content/uploads/2026/11/COMMUNIQUE-DIRECTRICE-GENERALE-DES-IMPOTS-UTILISATION-OBLIGATOIRE-DES-SECEF-PAR-LES-GRANDES-ENTREPRISES.pdf"),
+             ("Burkina24, 4 novembre 2026 : facturation électronique certifiée obligatoire pour les grandes entreprises",
+              "https://burkina24.com/2026/11/04/communique-dgi-facturation-electronique-certifiee-obligatoire-pour-les-grandes-entreprises-des-le-1er-janvier-2027-2/"),
+             ("Direction générale des impôts du Burkina Faso", "https://www.impots.gov.bf")],
+)
+
+GUIDES = [GUIDE_MENTIONS, GUIDE_FNE, GUIDE_BENIN, GUIDE_FEC_BF, GUIDE_SYSCOHADA, GUIDE_MOMO]
 
 
 def _head(c, url, titre, desc, ld, og_type="article"):

@@ -224,6 +224,18 @@ NORMALISEE = {
                 "ou par la plateforme e-MECeF de la DGI. Yanga Facturation n'est pas encore relié à l'e-MECeF : ses "
                 "factures ne remplacent pas la facture normalisée."),
         lien="Tout comprendre sur la facture normalisée"),
+    # Burkina Faso : obligation limitée aux grandes entreprises (DGE) au 1/1/2027 ; la FAQ reste « Oui » (« leger »).
+    "burkina-faso": dict(
+        guide="GUIDE_FEC_BF", fiche="SECeF pas encore homologué", leger=True, libelle="Facture certifiée",
+        faq=("Les grandes entreprises (DGE) devront émettre des factures électroniques certifiées (FEC), avec un "
+             "système certifié (SECeF), à partir du 1er janvier 2027, et les moyennes entreprises ensuite. Yanga "
+             "Facturation n'est pas encore homologué comme SECeF : si votre entreprise est concernée, vos factures "
+             "doivent passer par un SECeF."),
+        encart=("Au Burkina Faso, les grandes entreprises (DGE) doivent utiliser un système électronique certifié de "
+                "facturation (SECeF) à partir du 1er janvier 2027, puis les moyennes entreprises. Yanga Facturation "
+                "n'est pas encore homologué : si votre entreprise est concernée, ses factures ne remplacent pas la "
+                "facture électronique certifiée."),
+        lien="Tout comprendre sur la FEC"),
     "cote-divoire": dict(
         guide="GUIDE_FNE", fiche="FNE pas encore prise en charge",
         faq=("En Côte d'Ivoire, les entreprises doivent émettre des factures normalisées électroniques (FNE), "
@@ -254,7 +266,9 @@ def page(p, style, entete, pied, script):
     adapte = (f"Les montants sont en francs CFA ({p['dev']}), sans centimes. Vos factures portent votre RCCM et votre {sigle}, "
               f"et la comptabilité suit le plan SYSCOHADA de l'OHADA. {p['tva']}")
     norm = NORMALISEE.get(p["slug"])
-    if norm:
+    if norm and norm.get("leger"):
+        adapte = "Oui. " + adapte + " " + norm["faq"]
+    elif norm:
         adapte = ("En partie. " + norm["faq"] + " Yanga reste utile pour vos devis, commandes, clients, stock, "
                   "le suivi des paiements et la comptabilité SYSCOHADA. " + adapte)
     else:
@@ -296,8 +310,8 @@ def page(p, style, entete, pied, script):
         + [guides.GUIDE_SYSCOHADA, guides.GUIDE_MOMO]
     fiche_norm, encart_norm = "", ""
     if norm:
-        fiche_norm = f'\n        <div><dt>Facture normalisée</dt><dd>{esc(norm["fiche"])}</dd></div>'
-        encart_norm = (f'<div class="avis"><p><b>Facture normalisée.</b> {esc(norm["encart"])} '
+        fiche_norm = f'\n        <div><dt>{esc(norm.get("libelle", "Facture normalisée"))}</dt><dd>{esc(norm["fiche"])}</dd></div>'
+        encart_norm = (f'<div class="avis"><p><b>{esc(norm.get("libelle", "Facture normalisée"))}.</b> {esc(norm["encart"])} '
                        f'<a href="/guides/{getattr(guides, norm["guide"])["slug"]}/">{esc(norm["lien"])}</a>.</p></div>')
     liens_guides = " · ".join(f'<a href="/guides/{g["slug"]}/">{esc(g["court"])}</a>' for g in gl)
     photo, photo_alt = PHOTOS[p["slug"]]
