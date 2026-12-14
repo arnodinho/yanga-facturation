@@ -16,6 +16,7 @@ Sources des faits, à reprendre si un texte change :
 - Mali : décret n° 2022-0733/PT-RM du 25/11/2022 (PDF scanné de la DGI, lu par reconnaissance de texte).
 - Niger : communiqué du DG des impôts du 19/11/2021 (ActuNiger) et présentation DGI du 21/06/2023 ; textes
   réglementaires d'après des sources tierces (impots.gouv.ne inaccessible, certificat expiré).
+- Guinée-Bissau : document de la DGCI « O que é uma fatura regular? » (Kontaktu ; loi n° 4/2022, Despacho MF n° 01/2023).
 - Opérateurs de mobile money : ../invoices, src/billing/rules.ts (MOBILE_MONEY_COUNTRIES, liste indicative).
 """
 import html
@@ -822,7 +823,97 @@ GUIDE_NIGER = dict(
               "https://www.impots.gouv.ne/index.php?option=com_content&view=category&layout=blog&id=39&Itemid=184")],
 )
 
-GUIDES = [GUIDE_MENTIONS, GUIDE_FNE, GUIDE_BENIN, GUIDE_MALI, GUIDE_NIGER, GUIDE_FEC_BF, GUIDE_TOGO, GUIDE_SYSCOHADA, GUIDE_MOMO]
+# ---------------------------------------------------------------------------------------------------------------
+GUIDE_GW = dict(
+    slug="facturation-guinee-bissau-kontaktu",
+    titre="Facturer en Guinée-Bissau : le système de la DGCI et Kontaktu",
+    court="Facturer en Guinée-Bissau",
+    cat="Guinée-Bissau · Facturation",
+    desc=("Guinée-Bissau : autorisation de la DGCI, numéros attribués, QR code, Kontaktu, séries, avoirs et "
+          "sanctions du système de facturation de 2023."),
+    lead=("Depuis 2023, une facture bissau-guinéenne ne se numérote pas librement : c'est la DGCI qui autorise "
+          "l'émission et attribue les numéros. Voici comment fonctionne le système."),
+    photo=("meubles", "Menuisier façonnant une planche dans son atelier"),
+    minutes=6,
+    cta=("Devis, stock et paiements depuis votre téléphone",
+         "Yanga Facturation ne gère pas encore le format de la DGCI, mais gère vos devis, commandes, clients, "
+         "stock, paiements Orange Money et MTN MoMo et votre comptabilité SYSCOHADA."),
+    sommaire=[("cadre", "Le cadre légal"), ("modes", "Trois façons d'émettre ses factures"),
+              ("autorisation", "L'autorisation et la numérotation"), ("mentions", "Ce que doit porter la facture"),
+              ("documents", "Séries, avoirs et autres documents"), ("sanctions", "Les sanctions"),
+              ("yanga", "Avec Yanga Facturation")],
+    corps="""
+<h2 id="cadre">Le cadre légal</h2>
+<p>Le système de facturation de la Guinée-Bissau est institué par le <b>Code de la TVA</b> (loi n° 4/2022, article 29) et réglementé par le <b>Despacho MF n° 01/2023</b>, publié au Bulletin officiel du 4 janvier 2023. La Direction générale des contributions et impôts (DGCI) en présente les règles sur sa plateforme en ligne, <b>Kontaktu</b>.</p>
+<p>Il s'applique aux contribuables qui résident fiscalement en Guinée-Bissau, pour les ventes de biens, les prestations de services et les acomptes, et pour la circulation des marchandises, qui doivent voyager avec une facture ou un bon de transport.</p>
+
+<h2 id="modes">Trois façons d'émettre ses factures</h2>
+<table>
+<thead><tr><th>Mode</th><th>Préfixe du numéro</th></tr></thead>
+<tbody>
+<tr><td>En ligne, sur la plateforme <b>Kontaktu</b> de la DGCI</td><td><code>K</code></td></tr>
+<tr><td>Par le <b>logiciel</b> de l'entreprise</td><td><code>I</code></td></tr>
+<tr><td>Imprimée par un <b>imprimeur agréé</b> par la DGCI</td><td><code>T</code></td></tr>
+<tr><td>Facture de secours, imprimée, quand le mode habituel est indisponible</td><td><code>C</code></td></tr>
+</tbody>
+</table>
+<p>L'entreprise choisit son mode, mais ne peut pas en changer au cours d'une même période de déclaration de TVA. La DGCI met en avant Kontaktu comme un moyen d'économiser l'achat d'un logiciel de facturation.</p>
+
+<h2 id="autorisation">L'autorisation et la numérotation</h2>
+<ul>
+<li>Il faut une <b>autorisation de la DGCI</b> pour imprimer ou émettre ses factures. Les grandes entreprises et les PME la demandent en ligne sur Kontaktu ; les autres contribuables, au guichet de la DGCI.</li>
+<li>Condition : être à jour de ses obligations fiscales.</li>
+<li>La <b>numérotation est attribuée par la DGCI</b>, dans l'ordre croissant, précédée de la lettre du mode d'émission.</li>
+<li>Les imprimeurs ne peuvent imprimer que la quantité, la série et les numéros autorisés, une seule fois par autorisation.</li>
+</ul>
+
+<h2 id="mentions">Ce que doit porter la facture</h2>
+<p>En plus des mentions habituelles (vendeur et acheteur avec leur NIF, numéro, série, date, lieu d'émission, désignation, quantité, prix, remise, taux et montant de la TVA), la DGCI met en avant trois éléments nouveaux :</p>
+<ol>
+<li>l'identification du représentant légal, pour un vendeur non résident sans établissement stable ;</li>
+<li>la <b>forme et le moyen de paiement</b> : à terme avec date d'échéance, ou comptant avec le moyen utilisé ;</li>
+<li>le <b>QR code</b> et l'<b>URL du code d'autorisation</b>.</li>
+</ol>
+<p>La facture comporte aussi un tableau récapitulatif de la TVA, par taux (0, 10 et 19 %), avec le fondement légal de toute exonération et, le cas échéant, la TVA retenue par l'acheteur.</p>
+
+<h2 id="documents">Séries, avoirs et autres documents</h2>
+<table>
+<thead><tr><th>Série</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>Ventes sur le marché intérieur</td></tr>
+<tr><td>B</td><td>Exportations</td></tr>
+<tr><td>C</td><td>Importations</td></tr>
+<tr><td>D</td><td>Rectifications (avoirs)</td></tr>
+<tr><td>E</td><td>Secours</td></tr>
+<tr><td>F</td><td>Transport</td></tr>
+</tbody>
+</table>
+<ul>
+<li><b>Facture simplifiée</b> : pour les entreprises du régime simplifié, avec la mention « IVA Simplificado não confere direito a dedução » ; les microcontribuants utilisent un carnet de factures simplifiées.</li>
+<li><b>Avoir</b> (nota de crédito, série D) : <b>tout contribuable doit demander l'autorisation de la DGCI</b> pour l'émettre ; il indique la TVA rectifiée et la facture d'origine.</li>
+<li>Une facture pro forma, un bon de commande ou un ticket de caisse ne sont pas des factures ; un ticket de caisse ne permet pas de déduire la TVA.</li>
+<li>Les factures émises et reçues se conservent cinq ans.</li>
+</ul>
+
+<h2 id="sanctions">Les sanctions</h2>
+<table>
+<thead><tr><th>Manquement</th><th>Amende (article 87 du régime des infractions fiscales)</th></tr></thead>
+<tbody>
+<tr><td>Le vendeur n'émet pas de facture</td><td>25 % du montant de la facture</td></tr>
+<tr><td>L'acheteur n'exige pas de facture</td><td>De 15 000 à 750 000 FCFA</td></tr>
+</tbody>
+</table>
+
+<h2 id="yanga">Avec Yanga Facturation</h2>
+<p>Soyons clairs : <b>Yanga Facturation ne gère pas encore le format de la DGCI</b> (numéros attribués, QR code et code d'autorisation, avoirs autorisés). Vos factures réglementaires doivent donc être émises sur Kontaktu, par un logiciel autorisé ou par un imprimeur agréé.</p>
+<p>Yanga reste utile en Guinée-Bissau pour tout le reste : devis et commandes, fichier clients avec leur NIF, stock et achats, suivi des paiements par Orange Money et MTN MoMo, relances et comptabilité SYSCOHADA.</p>
+""",
+    sources=[("DGCI, « O que é uma fatura regular? » : présentation du nouveau système de facturation (Kontaktu, PDF, en portugais)",
+              "https://kontaktu.mef.gw/api/public_files/h15AI4oBptJKhQVguvAD.pdf"),
+             ("Kontaktu, plateforme de la DGCI de Guinée-Bissau", "https://kontaktu.mef.gw/")],
+)
+
+GUIDES = [GUIDE_MENTIONS, GUIDE_FNE, GUIDE_BENIN, GUIDE_MALI, GUIDE_NIGER, GUIDE_GW, GUIDE_FEC_BF, GUIDE_TOGO, GUIDE_SYSCOHADA, GUIDE_MOMO]
 
 
 def _head(c, url, titre, desc, ld, og_type="article"):

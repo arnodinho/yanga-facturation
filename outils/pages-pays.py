@@ -253,6 +253,17 @@ NORMALISEE = {
                 "(machine, logiciel homologué relié à un module de contrôle, ou plateforme e-SECeF de la DGI). Yanga "
                 "Facturation n'est pas encore homologué : ses factures ne remplacent pas la facture certifiée."),
         lien="Tout comprendre sur la facture certifiée"),
+    "guinee-bissau": dict(
+        guide="GUIDE_GW", fiche="Format DGCI pas encore pris en charge", libelle="Facture autorisée",
+        faq=("En Guinée-Bissau, les factures suivent le système de la DGCI (Despacho MF n° 01/2023) : émission "
+             "autorisée par la DGCI, numéros attribués par elle, QR code et code d'autorisation sur chaque facture, "
+             "avoirs autorisés au préalable. Yanga Facturation ne gère pas encore ce format : vos factures doivent "
+             "être émises sur Kontaktu, par un logiciel autorisé ou par un imprimeur agréé."),
+        encart=("En Guinée-Bissau, chaque facture doit être émise avec l'autorisation de la DGCI, sous un numéro "
+                "qu'elle attribue, avec un QR code et un code d'autorisation : sur la plateforme Kontaktu, par un "
+                "logiciel autorisé ou par un imprimeur agréé. Yanga Facturation ne gère pas encore ce format : ses "
+                "factures ne remplacent pas la facture réglementaire."),
+        lien="Tout comprendre sur la facturation en Guinée-Bissau"),
     "mali": dict(
         guide="GUIDE_MALI", fiche="Imprimée avec hologramme, hors Yanga",
         faq=("Au Mali, la facture normalisée est un document imprimé en double feuillet et sécurisé par un "
