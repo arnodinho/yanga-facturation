@@ -51,9 +51,7 @@ PAYS = [
     dict(slug="benin", nom="Bénin", dans="au Bénin", adj="béninoises", zone="UEMOA", dev="XOF",
          villes=("Cotonou", "Porto-Novo"), id=("IFU", "Identifiant fiscal unique"),
          tva="Vous créez vos taux de TVA, dont le taux normal de 18 %, et les appliquez ligne par ligne.",
-         ids=None, ops=["MTN", "MOOV"], pawapay=True,
-         # Facture normalisée MECeF / e-MECeF obligatoire au Bénin, pas encore prise en charge par l'application
-         normalisee=True),
+         ids=None, ops=["MTN", "MOOV"], pawapay=True),
     dict(slug="togo", nom="Togo", dans="au Togo", adj="togolaises", zone="UEMOA", dev="XOF",
          villes=("Lomé", "Kara"), id=("NIF", "Numéro d'identification fiscale"),
          tva="Vous créez vos taux de TVA, dont le taux normal de 18 %, et les appliquez ligne par ligne.",
@@ -214,6 +212,31 @@ def liste_ops(codes):
     return noms[0] if len(noms) == 1 else ", ".join(noms[:-1]) + " et " + noms[-1]
 
 
+# Pays où la facture doit être certifiée par un dispositif de la DGI, pas encore pris en charge par l'application :
+# la page le dit (fiche, encart, FAQ) et renvoie au guide du pays (outils/guides.py).
+NORMALISEE = {
+    "benin": dict(
+        guide="GUIDE_BENIN", fiche="Pas encore prise en charge (MECeF, e-MECeF)",
+        faq=("Au Bénin, les factures doivent être des factures normalisées, émises par une MECeF ou par la plateforme "
+             "e-MECeF de la DGI, d'abord pour les entreprises assujetties à la TVA. Yanga Facturation ne délivre pas "
+             "encore de factures normalisées : si vous y êtes tenu, vos factures doivent passer par la MECeF ou l'e-MECeF."),
+        encart=("Au Bénin, les entreprises assujetties à la TVA doivent émettre des factures normalisées, par une MECeF "
+                "ou par la plateforme e-MECeF de la DGI. Yanga Facturation n'est pas encore relié à l'e-MECeF : ses "
+                "factures ne remplacent pas la facture normalisée."),
+        lien="Tout comprendre sur la facture normalisée"),
+    "cote-divoire": dict(
+        guide="GUIDE_FNE", fiche="FNE pas encore prise en charge",
+        faq=("En Côte d'Ivoire, les entreprises doivent émettre des factures normalisées électroniques (FNE), "
+             "certifiées par la plateforme de la DGI : seules les FNE permettent à vos clients de justifier leurs "
+             "charges et de déduire la TVA. Yanga Facturation n'est pas encore relié à la plateforme FNE : vos "
+             "factures doivent être émises sur la plateforme de la DGI ou par un logiciel agréé."),
+        encart=("En Côte d'Ivoire, les factures doivent être des factures normalisées électroniques (FNE), certifiées "
+                "par la DGI, quel que soit le régime d'imposition. Yanga Facturation n'est pas encore relié à la "
+                "plateforme FNE : ses factures ne remplacent pas la FNE."),
+        lien="Tout comprendre sur la FNE"),
+}
+
+
 def page(p, style, entete, pied, script):
     url = f"{SITE}logiciel-facturation-{p['slug']}/"
     sigle, libelle = p["id"]
@@ -230,11 +253,9 @@ def page(p, style, entete, pied, script):
         abo_court = "Carte bancaire"
     adapte = (f"Les montants sont en francs CFA ({p['dev']}), sans centimes. Vos factures portent votre RCCM et votre {sigle}, "
               f"et la comptabilité suit le plan SYSCOHADA de l'OHADA. {p['tva']}")
-    if p.get("normalisee"):
-        adapte = ("En partie. Au Bénin, les factures doivent être des factures normalisées, émises par une MECeF ou "
-                  "par la plateforme e-MECeF de la DGI, d'abord pour les entreprises assujetties à la TVA. Yanga "
-                  "Facturation ne délivre pas encore de factures normalisées : si vous y êtes tenu, vos factures "
-                  "doivent passer par la MECeF ou l'e-MECeF. Yanga reste utile pour vos devis, commandes, clients, stock, "
+    norm = NORMALISEE.get(p["slug"])
+    if norm:
+        adapte = ("En partie. " + norm["faq"] + " Yanga reste utile pour vos devis, commandes, clients, stock, "
                   "le suivi des paiements et la comptabilité SYSCOHADA. " + adapte)
     else:
         adapte = "Oui. " + adapte
@@ -271,15 +292,13 @@ def page(p, style, entete, pied, script):
         suivi = "à suivre les paiements de vos clients"
         fiche_pay = "Espèces, virement, chèque, carte"
         fact_pay = '<p class="k">Paiements</p><h3>Chaque encaissement suivi</h3><p>Espèces, virement, chèque ou carte : chaque paiement reçu est enregistré, et la facture passe en payée ou partiellement payée.</p>'
-    gl = ([guides.GUIDE_MENTIONS] if p["slug"] == "cameroun" else []) + ([guides.GUIDE_BENIN] if p.get("normalisee") else []) \
+    gl = ([guides.GUIDE_MENTIONS] if p["slug"] == "cameroun" else []) + ([getattr(guides, norm["guide"])] if norm else []) \
         + [guides.GUIDE_SYSCOHADA, guides.GUIDE_MOMO]
     fiche_norm, encart_norm = "", ""
-    if p.get("normalisee"):
-        fiche_norm = '\n        <div><dt>Facture normalisée</dt><dd>Pas encore prise en charge (MECeF, e-MECeF)</dd></div>'
-        encart_norm = ('<div class="avis"><p><b>Facture normalisée.</b> Au Bénin, les entreprises assujetties à la TVA '
-                       "doivent émettre des factures normalisées, par une MECeF ou par la plateforme e-MECeF de la DGI. "
-                       "Yanga Facturation n'est pas encore relié à l'e-MECeF : ses factures ne remplacent pas la facture normalisée. "
-                       f'<a href="/guides/{guides.GUIDE_BENIN["slug"]}/">Tout comprendre sur la facture normalisée</a>.</p></div>')
+    if norm:
+        fiche_norm = f'\n        <div><dt>Facture normalisée</dt><dd>{esc(norm["fiche"])}</dd></div>'
+        encart_norm = (f'<div class="avis"><p><b>Facture normalisée.</b> {esc(norm["encart"])} '
+                       f'<a href="/guides/{getattr(guides, norm["guide"])["slug"]}/">{esc(norm["lien"])}</a>.</p></div>')
     liens_guides = " · ".join(f'<a href="/guides/{g["slug"]}/">{esc(g["court"])}</a>' for g in gl)
     photo, photo_alt = PHOTOS[p["slug"]]
     captures = "\n".join(

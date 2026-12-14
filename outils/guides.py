@@ -9,6 +9,8 @@ Sources des faits, à reprendre si un texte change :
   l'application (../invoices, src/domain/accounting.ts).
 - Bénin, facture normalisée : guide de facturation normalisée de la DGI (avril 2022, arrêté n° 711 du 05/03/2018),
   gouv.bj (27/02/2020, sanctions), communiqué de la DGI (2025, CGI art. 481-3 et 502-6).
+- Côte d'Ivoire, FNE : note du DG des impôts du 29/01/2026 (rapportée par Koaci) ; calendrier, sanctions et agrément
+  d'après LookupTax (non vérifié sur les textes : sites de la DGI inaccessibles le 14/12/2026).
 - Opérateurs de mobile money : ../invoices, src/billing/rules.ts (MOBILE_MONEY_COUNTRIES, liste indicative).
 """
 import html
@@ -447,7 +449,75 @@ GUIDE_BENIN = dict(
              ("e-MECeF, ministère de l'Économie et des Finances du Bénin", "https://finances.bj/services/e-mecef/")],
 )
 
-GUIDES = [GUIDE_MENTIONS, GUIDE_BENIN, GUIDE_SYSCOHADA, GUIDE_MOMO]
+# ---------------------------------------------------------------------------------------------------------------
+GUIDE_FNE = dict(
+    slug="facture-normalisee-electronique-fne-cote-divoire",
+    titre="FNE en Côte d'Ivoire : la facture normalisée électronique expliquée",
+    court="La FNE en Côte d'Ivoire",
+    cat="Côte d'Ivoire · Facturation",
+    desc=("Facture normalisée électronique (FNE) en Côte d'Ivoire : qui est concerné, dates, déduction de la TVA, "
+          "modes d'émission et sanctions."),
+    lead=("Depuis fin 2025, la facture papier a disparu en Côte d'Ivoire : seule la facture normalisée électronique, "
+          "certifiée par la DGI, compte pour vos clients. Voici ce qu'il faut savoir."),
+    photo=("marche", "Commerçante souriante à son étal, sur un marché animé"),
+    minutes=6,
+    cta=("Devis, stock et paiements depuis votre téléphone",
+         "Yanga Facturation n'émet pas encore de FNE, mais gère vos devis, commandes, clients, stock, paiements "
+         "mobile money et votre comptabilité SYSCOHADA."),
+    sommaire=[("quoi", "Qu'est-ce que la FNE ?"), ("qui", "Qui est concerné, et depuis quand ?"),
+              ("deduction", "Pourquoi vos clients l'exigent"), ("emettre", "Comment émettre une FNE"),
+              ("sanctions", "Les sanctions"), ("logiciel", "Et votre logiciel de facturation ?"),
+              ("verifier", "Ce qu'il reste à vérifier"), ("yanga", "Avec Yanga Facturation")],
+    corps="""
+<h2 id="quoi">Qu'est-ce que la FNE ?</h2>
+<p>La <b>facture normalisée électronique</b> (FNE) est une facture certifiée par la plateforme de la Direction générale des impôts (DGI). Elle remplace l'ancienne facture normalisée papier. Chaque FNE porte un <b>sticker électronique</b> délivré par la DGI, avec un <b>QR code</b> et un numéro qui permettent de vérifier son authenticité.</p>
+<p>Pour les ventes aux particuliers par certains commerces, son équivalent est le <b>reçu normalisé électronique</b> (RNE).</p>
+
+<h2 id="qui">Qui est concerné, et depuis quand ?</h2>
+<p>La FNE a été étendue à tous les contribuables par l'annexe fiscale à la loi de finances pour 2025 ; ses modalités sont fixées par un arrêté du ministre des Finances du 9 mai 2025. Le déploiement s'est fait par étapes, régime par régime, à partir de juin 2025.</p>
+<p>Selon une note du Directeur général des impôts de janvier 2026, les factures normalisées papier ne sont plus admises :</p>
+<table>
+<thead><tr><th>Régime d'imposition</th><th>Fin de la facture papier</th></tr></thead>
+<tbody>
+<tr><td>Régimes du réel (normal et simplifié)</td><td>1er décembre 2025</td></tr>
+<tr><td>Régime des microentreprises (RME)</td><td>11 décembre 2025</td></tr>
+<tr><td>Taxe d'État de l'entreprenant (TEE), entre entreprises ou avec l'État</td><td>13 février 2026</td></tr>
+</tbody>
+</table>
+<p>La même note fait de l'inscription sur la plateforme FNE une condition pour obtenir l'attestation de régularité fiscale.</p>
+
+<h2 id="deduction">Pourquoi vos clients l'exigent</h2>
+<p>D'après la DGI, <b>seules les FNE sont admises</b> pour justifier les charges et pour déduire la TVA payée sur les achats. Une facture ordinaire, même complète et bien présentée, ne permet donc plus à votre client professionnel de déduire la dépense ni de récupérer la TVA.</p>
+<p>Conséquence pratique : une entreprise ou une administration ivoirienne vous demandera une FNE avant de vous payer.</p>
+
+<h2 id="emettre">Comment émettre une FNE</h2>
+<ul>
+<li><b>Sur la plateforme de la DGI</b> : saisie en ligne, import de fichier ou application mobile. C'est la voie commune, ouverte à toutes les entreprises inscrites.</li>
+<li><b>Par un logiciel relié à la DGI</b> : le logiciel de l'entreprise transmet la facture à la DGI par une API, qui la certifie et renvoie le sticker. Cette voie demande l'accord préalable du Directeur général des impôts, et l'éditeur du logiciel doit être agréé.</li>
+<li><b>Par un terminal agréé</b>, pour les reçus des petits commerces.</li>
+</ul>
+
+<h2 id="sanctions">Les sanctions</h2>
+<p>La DGI renvoie aux sanctions du Livre de procédures fiscales. Selon des analyses spécialisées de l'arrêté et du Livre de procédures fiscales, l'absence de FNE est sanctionnée <b>par facture</b>, avec des montants qui croissent avec le régime d'imposition (de l'ordre de 10 000 FCFA pour les plus petites entreprises à 50 000 FCFA au régime normal, avec des plafonds par contrôle), et le commerce peut être fermé si l'amende n'est pas payée. La déconnexion volontaire du dispositif est punie bien plus lourdement. Faites confirmer les montants qui vous concernent par votre conseil.</p>
+
+<h2 id="logiciel">Et votre logiciel de facturation ?</h2>
+<p>Un logiciel ne peut émettre de FNE que s'il est <b>relié à la plateforme de la DGI</b> par son API, avec l'agrément de la DGI. Avant de choisir un logiciel, demandez à l'éditeur s'il est agréé pour la FNE ; sinon, vous devrez ressaisir vos factures sur la plateforme de la DGI.</p>
+
+<h2 id="verifier">Ce qu'il reste à vérifier</h2>
+<div class="encart"><p>Les textes officiels (annexe fiscale 2025, arrêté du 9 mai 2025) et les pages de la DGI n'étaient pas consultables en ligne au moment de la rédaction. Les dates de fin du papier et la règle de déduction viennent d'une note du DG des impôts rapportée par la presse ; le calendrier de déploiement, les montants des sanctions et les conditions d'agrément viennent de sites spécialisés. Vérifiez-les auprès de la DGI ou de votre conseil.</p></div>
+
+<h2 id="yanga">Avec Yanga Facturation</h2>
+<p>Soyons clairs : <b>Yanga Facturation n'est pas encore relié à la plateforme FNE</b> et n'émet pas de FNE. Vos factures doivent donc être émises sur la plateforme de la DGI ou par un logiciel agréé.</p>
+<p>Yanga reste utile en Côte d'Ivoire pour tout le reste : devis et commandes, fichier clients avec leur NCC, stock et achats, suivi des paiements par Orange Money, MTN MoMo, Moov Money et Wave, relances et comptabilité SYSCOHADA.</p>
+""",
+    sources=[("Koaci, 29 janvier 2026 : note de la DGI sur la fin des factures normalisées physiques",
+              "https://www.koaci.com/article/2026/01/29/cote-divoire/economie/cote-divoire-contribuables-assujettis-a-la-taxe-detat-de-lentreprenant-la-date-limite-dutilisation-des-factures-normalisees-physiques-fixee-au-13-fevrier_193942.html"),
+             ("LookupTax : la FNE en Côte d'Ivoire, échéances et règles de l'API (en anglais)",
+              "https://www.lookuptax.com/docs/einvoicing/fne-einvoicing-cote-divoire"),
+             ("Direction générale des impôts de Côte d'Ivoire", "https://www.dgi.gouv.ci")],
+)
+
+GUIDES = [GUIDE_MENTIONS, GUIDE_FNE, GUIDE_BENIN, GUIDE_SYSCOHADA, GUIDE_MOMO]
 
 
 def _head(c, url, titre, desc, ld, og_type="article"):
