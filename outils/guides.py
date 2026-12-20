@@ -170,7 +170,7 @@ GUIDE_MENTIONS = dict(
 </div>
 
 <h2 id="electronique">Et la facture électronique ?</h2>
-<p>La loi de finances 2026 prévoit une facturation électronique, avec des logiciels agréés et une transmission des factures à la Direction générale des impôts. En décembre 2026, ses modalités d'application (texte d'application, spécifications techniques, procédure d'agrément) n'étaient pas encore publiées. D'ici là, une facture qui porte les mentions de l'article 150 reste la référence.</p>
+<p>La loi de finances 2026 prévoit une facturation électronique, avec des logiciels agréés et une transmission des factures à la Direction générale des impôts. À la mi-décembre 2026, ses modalités d'application (texte d'application, spécifications techniques, procédure d'agrément) ne sont pas encore publiées. D'ici là, une facture qui porte les mentions de l'article 150 reste la référence.</p>
 
 <h2 id="yanga">Avec Yanga Facturation</h2>
 <ul>
@@ -298,7 +298,7 @@ GUIDE_MOMO = dict(
               ("operateurs", "Les opérateurs par pays"), ("yanga", "Avec Yanga Facturation")],
     corps="""
 <h2 id="pourquoi">Pourquoi organiser vos encaissements</h2>
-<p>Orange Money, MTN MoMo, Wave, Moov Money, Airtel Money : vos clients paient de plus en plus depuis leur téléphone. C'est rapide, mais vite confus quand les paiements arrivent sur un numéro personnel, sans lien avec les factures. Résultat : des factures crues impayées alors qu'elles sont réglées, des relances gênantes, et une comptabilité impossible à rapprocher.</p>
+<p>Orange Money, MTN MoMo, Wave, Moov Money, Airtel Money : vos clients paient de plus en plus depuis leur téléphone. C'est rapide, mais vite confus quand les paiements arrivent sur un numéro personnel, sans lien avec les factures. Résultat : des factures considérées comme impayées alors qu'elles sont réglées, des relances gênantes, et une comptabilité impossible à rapprocher.</p>
 
 <h2 id="regles">6 règles pour encaisser sans erreur</h2>
 <ol>
@@ -470,8 +470,8 @@ GUIDE_FNE = dict(
     cat="Côte d'Ivoire · Facturation",
     desc=("Facture normalisée électronique (FNE) en Côte d'Ivoire : qui est concerné, dates, déduction de la TVA, "
           "modes d'émission et sanctions."),
-    lead=("Depuis fin 2025, la facture papier a disparu en Côte d'Ivoire : seule la facture normalisée électronique, "
-          "certifiée par la DGI, compte pour vos clients. Voici ce qu'il faut savoir."),
+    lead=("Depuis février 2026, la facture normalisée papier n'est plus admise en Côte d'Ivoire : seule la facture "
+          "normalisée électronique, certifiée par la DGI, compte pour vos clients. Voici ce qu'il faut savoir."),
     photo=("marche", "Commerçante souriante à son étal, sur un marché animé"),
     minutes=6,
     cta=("Devis, stock et paiements depuis votre téléphone",
@@ -899,7 +899,7 @@ GUIDE_GW = dict(
 </tbody>
 </table>
 <ul>
-<li><b>Facture simplifiée</b> : pour les entreprises du régime simplifié, avec la mention « IVA Simplificado não confere direito a dedução » ; les microcontribuants utilisent un carnet de factures simplifiées.</li>
+<li><b>Facture simplifiée</b> : pour les entreprises du régime simplifié, avec la mention « IVA Simplificado não confere direito a dedução » ; les micro-contribuables utilisent un carnet de factures simplifiées.</li>
 <li><b>Avoir</b> (nota de crédito, série D) : <b>tout contribuable doit demander l'autorisation de la DGCI</b> pour l'émettre ; il indique la TVA rectifiée et la facture d'origine.</li>
 <li>Une facture pro forma, un bon de commande ou un ticket de caisse ne sont pas des factures ; un ticket de caisse ne permet pas de déduire la TVA.</li>
 <li>Les factures émises et reçues se conservent cinq ans.</li>
@@ -1273,8 +1273,8 @@ def page_index(c):
     SITE = c["SITE"]
     url = SITE + "guides/"
     titre = "Guides de la facturation en Afrique | Yanga Facturation"
-    desc = ("Guides gratuits pour les entreprises de l'UEMOA et de la CEMAC : mentions des factures, "
-            "plan SYSCOHADA, encaissement par mobile money.")
+    desc = ("Guides gratuits pour les entreprises de l'UEMOA et de la CEMAC : mentions des factures, facture "
+            "électronique par pays, plan SYSCOHADA, mobile money.")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": url, "url": url, "name": titre, "description": desc, "inLanguage": "fr",
          "isPartOf": {"@id": SITE + "#site"},

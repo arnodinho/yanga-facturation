@@ -205,6 +205,18 @@ def absolu(fragment):
     return fragment
 
 
+def typo(page):
+    """Espace insécable fine avant : ; ? ! » et %, et après «, dans le texte visible seulement."""
+    nb = "\u202f"
+    i = page.index("<body")
+    parts = re.split(r"(<script.*?</script>|<style.*?</style>|<svg.*?</svg>|<[^>]+>)", page[i:], flags=re.S)
+    for k in range(0, len(parts), 2):
+        t = re.sub(r"(?<=\S) ([:;?!»])", nb + r"\1", parts[k])
+        t = re.sub(r"(?<=\d) %", nb + "%", t.replace("« ", "«" + nb))
+        parts[k] = t
+    return page[:i] + "".join(parts)
+
+
 def liste_ops(codes):
     noms = [OPS[c] for c in codes]
     if not noms:
@@ -298,7 +310,7 @@ NORMALISEE = {
              "ministre des Finances, pas encore publié : en attendant, une facture conforme au Code général des impôts, "
              "avec le NIU du vendeur et du client, reste la règle.")),
     "mali": dict(
-        guide="GUIDE_MALI", fiche="Imprimée avec hologramme, hors Yanga",
+        guide="GUIDE_MALI", fiche="Imprimée avec hologramme, hors logiciel",
         faq=("Au Mali, la facture normalisée est un document imprimé en double feuillet et sécurisé par un "
              "hologramme (décret n° 2022-0733 du 25 novembre 2022) : jusqu'à 1,5 milliard FCFA de chiffre "
              "d'affaires, elle est imprimée par un imprimeur agréé. Une facture éditée par Yanga Facturation ne la "
@@ -341,15 +353,15 @@ def page(p, style, entete, pied, script):
     if norm and (norm.get("leger") or norm.get("veille")):
         adapte = "Oui. " + adapte + " " + norm["faq"]
     elif norm:
-        adapte = ("En partie. " + norm["faq"] + " Yanga Facturation reste utile pour vos devis, commandes, clients, stock, "
-                  "le suivi des paiements et la comptabilité SYSCOHADA. " + adapte)
+        adapte = ("En partie. " + norm["faq"] + " Yanga Facturation reste utile pour vos devis, commandes, clients et stock, pour le suivi des paiements "
+                  "et pour la comptabilité SYSCOHADA. " + adapte)
     else:
         adapte = "Oui. " + adapte
     faq = [
         (f"Yanga Facturation est-il adapté aux entreprises {p['adj']} ?",
          adapte),
         (f"Comment payer mon abonnement {p['dans']} ?",
-         abo + " Les formules Essentiel et Pro coûtent 6 000 et 15 000 FCFA par mois, et l'abonnement annuel vaut dix mois."),
+         abo + " Les formules Essentiel et Pro coûtent 6 000 et 15 000 FCFA par mois ; en annuel, vous payez dix mois sur douze."),
         (("Mes clients peuvent-ils me payer par mobile money ?",
           f"Oui. Vous enregistrez chaque paiement reçu avec son mode de règlement ({ops}, espèces, virement, chèque ou carte), "
           "et la facture passe en payée ou partiellement payée.") if ops else
@@ -358,7 +370,8 @@ def page(p, style, entete, pied, script):
           "et la facture passe en payée ou partiellement payée.")),
         ("Faut-il un ordinateur ?",
          "Non. Yanga Facturation fonctionne d'abord sur le téléphone : vous créez la facture, l'envoyez par WhatsApp "
-         "et enregistrez le paiement depuis votre smartphone."),
+         "et enregistrez le paiement depuis votre smartphone, dans le navigateur ou avec l'application Android, "
+         "gratuite sur Google Play (bientôt sur iPhone)."),
     ]
     autres = [q for q in PAYS if q is not p]
     ld = {"@context": "https://schema.org", "@graph": [
@@ -475,7 +488,7 @@ def page(p, style, entete, pied, script):
   <div class="wrap ph-app-g">
     <div>
       <h2>Votre entreprise dans votre poche.</h2>
-      <p class="lead" style="margin-top:18px">Créez une facture, suivez une commande ou vérifiez votre stock depuis votre téléphone, au comptoir comme en déplacement.</p>
+      <p class="lead" style="margin-top:18px">Créez une facture, suivez une commande ou vérifiez votre stock depuis votre téléphone, au comptoir comme en déplacement, avec l'<a href="https://play.google.com/store/apps/details?id=com.yangafacturation.app" rel="noopener">application Android</a>, bientôt aussi sur iPhone.</p>
       <ul><li>Factures, devis et commandes</li><li>Clients, produits et services</li><li>Stock, achats et fournisseurs</li></ul>
       <p class="cap-note">Captures de l'application, avec des données de démonstration.</p>
     </div>
@@ -494,7 +507,7 @@ def page(p, style, entete, pied, script):
       <li><h3>Relances</h3><span>Vous voyez qui doit quoi et relancez au bon moment, automatiquement en formule Pro.</span></li>
       <li><h3>Achats et stock</h3><span>Fournisseurs, commandes d'achat, réceptions et stock par entrepôt.</span></li>
       <li><h3>Comptabilité SYSCOHADA</h3><span>Les écritures sont passées pour vous, et votre comptable est invité gratuitement.</span></li>
-      <li><h3>Sur le téléphone d'abord</h3><span>Pensé pour le smartphone, utilisable aussi sur ordinateur.</span></li>
+      <li><h3>Sur le téléphone d'abord</h3><span>Application Android sur Google Play (bientôt sur iPhone), et le même compte sur ordinateur.</span></li>
     </ul>
     <p class="more"><a href="/#fonctions">Découvrir toutes les fonctionnalités</a></p>
   </div>
@@ -502,11 +515,11 @@ def page(p, style, entete, pied, script):
 
 <section class="band" id="tarifs">
   <div class="wrap">
-    <div class="head"><h2>Des prix en FCFA {esc(p['dans'])}.</h2><p class="lead">{esc(abo)} L'abonnement annuel vaut dix mois.</p></div>
+    <div class="head"><h2>Des prix en FCFA {esc(p['dans'])}.</h2><p class="lead">{esc(abo)} En annuel, vous payez dix mois sur douze.</p></div>
     <div class="prix">
-      <div><span>Starter</span><b>Gratuit</b><span>10 factures par mois</span></div>
-      <div><span>Essentiel</span><b>6 000 FCFA</b><span>par mois · 50 factures, achats</span></div>
-      <div><span>Pro</span><b>15 000 FCFA</b><span>par mois · 100 factures, stock, relances automatiques</span></div>
+      <div><span>Starter</span><b>Gratuit</b><span>5 factures, devis et commandes par mois</span></div>
+      <div><span>Essentiel</span><b>6 000 FCFA</b><span>par mois · 15 factures, devis et commandes, achats et fournisseurs</span></div>
+      <div><span>Pro</span><b>15 000 FCFA</b><span>par mois · 50 factures, devis et commandes, stock, relances automatiques</span></div>
       <div><span>Business</span><b>Sur devis</b><span>Volumes illimités, devises étrangères</span></div>
     </div>
     <p class="more"><a href="/#tarifs">Comparer les formules en détail</a></p>
@@ -771,25 +784,25 @@ def main():
     for p in PAYS:
         d = RACINE / f"logiciel-facturation-{p['slug']}"
         d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(page(p, style, entete, pied, script))
-    (RACINE / "404.html").write_text(page_404(style, entete, pied, script))
+        (d / "index.html").write_text(typo(page(p, style, entete, pied, script)))
+    (RACINE / "404.html").write_text(typo(page_404(style, entete, pied, script)))
     ctx = dict(SITE=SITE, APP=APP, CSS_PAGE=CSS_PAGE, style=style, entete=entete, pied=pied, script=script)
     ops_html = "\n".join(f"<tr><td><a href=\"/logiciel-facturation-{q['slug']}/\">{esc(q['nom'])}</a></td><td>{esc(', '.join(OPS[o] for o in q['ops']))}</td></tr>"
                           for q in PAYS if q["ops"])
     (RACINE / "guides").mkdir(exist_ok=True)
-    (RACINE / "guides" / "index.html").write_text(guides.page_index(ctx))
+    (RACINE / "guides" / "index.html").write_text(typo(guides.page_index(ctx)))
     for g in guides.GUIDES:
         (RACINE / "guides" / g["slug"]).mkdir(exist_ok=True)
-        (RACINE / "guides" / g["slug"] / "index.html").write_text(guides.page_guide(g, ctx, ops_html))
+        (RACINE / "guides" / g["slug"] / "index.html").write_text(typo(guides.page_guide(g, ctx, ops_html)))
     (RACINE / "a-propos").mkdir(exist_ok=True)
-    (RACINE / "a-propos" / "index.html").write_text(page_apropos(style, entete, pied, script))
+    (RACINE / "a-propos" / "index.html").write_text(typo(page_apropos(style, entete, pied, script)))
     jour = date.today().isoformat()
     urls = [f"""  <url>
     <loc>{SITE}</loc>
     <lastmod>{jour}</lastmod>
     <image:image><image:loc>{SITE}og-image.jpg</image:loc></image:image>
     <image:image><image:loc>{SITE}img/app-desktop.webp</image:loc></image:image>
-    <image:image><image:loc>{SITE}img/app-mobile.webp</image:loc></image:image>
+    <image:image><image:loc>{SITE}img/mobile-01-accueil.webp</image:loc></image:image>
   </url>"""] + [f"  <url>\n    <loc>{SITE}logiciel-facturation-{p['slug']}/</loc>\n    <lastmod>{jour}</lastmod>\n  </url>" for p in PAYS] + [f"  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{jour}</lastmod>\n  </url>"
        for u in ["a-propos/", "guides/"] + [f"guides/{g['slug']}/" for g in guides.GUIDES]]
     (RACINE / "sitemap.xml").write_text(

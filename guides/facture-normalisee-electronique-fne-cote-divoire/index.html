@@ -100,17 +100,17 @@ p{margin:0}
 .dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:#ffffff66}
 .dots button[aria-current=true]::before{background:var(--og);width:22px;border-radius:9px}
 .float{position:absolute;z-index:3;background:#fff;color:#1c2033;border-radius:16px;box-shadow:0 24px 50px -18px #000b;font-size:13px}
-.inv{left:-36px;top:12%;width:230px;padding:14px}
+.inv{left:-36px;bottom:15%;width:230px;padding:14px}
 .inv .r{display:flex;justify-content:space-between;gap:8px}
 .inv b{font-size:20px;display:block;margin:6px 0 8px;white-space:nowrap}
 .inv small{color:#5b6178}
 .tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
 .t-ok{background:#e3f4ea;color:#1d7a4c}.t-wait{background:#fff1e3;color:#b5540b}.t-sent{background:#eef0fd;color:#2a3fbf}
-.wa{right:-22px;top:52%;width:220px;overflow:hidden}
+.wa{right:-22px;top:44%;width:220px;overflow:hidden}
 .wa header{background:#075e54;color:#fff;padding:9px 12px;font-weight:600}
 .wa p{background:#dcf8c6;margin:10px;padding:8px 10px;border-radius:10px 10px 2px 10px;line-height:1.4}
 .wa p u{display:block;text-decoration:none;font-weight:700;margin-bottom:4px}
-@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.reel{justify-self:stretch;max-height:560px;aspect-ratio:4/4.4}.inv{left:12px;top:14px}.wa{right:12px;top:auto;bottom:80px}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.reel{justify-self:stretch;max-height:560px;aspect-ratio:4/4.4}.inv{left:12px;bottom:76px}.wa{right:12px;top:auto;bottom:190px}}
 @media(max-width:480px){.inv{width:190px}.wa{width:190px}}
 
 /* Bandeau des pays */
@@ -200,6 +200,26 @@ p{margin:0}
 @media(max-width:900px){.ph{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.shots{padding:0}.browser{display:none}.mobile{position:static;width:min(78%,300px);margin:0 auto}}
 
+/* Application mobile */
+.appm{background:var(--wax),radial-gradient(700px 420px at 0% 100%,#19b2ec33,transparent 60%),var(--night);color:#fff;overflow:hidden}
+.appm .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.appm .lead{color:#c9d3f5;margin-top:18px}
+.appm ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.appm li{display:flex;gap:10px;color:#e6ecff}
+.appm li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%230f1b4c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),var(--og)}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.store{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:8px 20px 8px 16px;border-radius:14px;background:#000;color:#fff;text-decoration:none;box-shadow:inset 0 0 0 1px #ffffff40;transition:transform .15s}
+a.store:hover{transform:translateY(-1px)}
+.store svg{flex:none}
+.store span{display:grid;line-height:1.15;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.stores.hs{margin-top:24px}
+.store small{font-size:11px;font-weight:500;letter-spacing:.02em}
+.store.soon{background:transparent;color:#c9d3f5}
+.store.soon small{color:var(--cyan);font-weight:700}
+.appm .note{margin-top:14px}
+.appm .browser{box-shadow:0 40px 80px -30px #000c,0 0 0 1px #ffffff1f}
+@media(max-width:900px){.appm .wrap{grid-template-columns:minmax(0,1fr)}}
+
 /* Achats et stock */
 .stock{background:var(--wax),var(--night);color:#fff}
 .stock .lead{color:#c9d3f5}
@@ -244,6 +264,7 @@ p{margin:0}
 .pic img{width:100%;height:100%;object-fit:cover}
 @media(max-width:800px){.duo{grid-template-columns:minmax(0,1fr)}}
 .trust{margin-top:16px}
+.pricing .trust{margin-top:32px;background:var(--card);border:1px solid var(--line)}
 
 /* Tarifs */
 .pricing{background:var(--soft)}
@@ -407,6 +428,7 @@ footer .logo{color:#fff;margin-bottom:12px}
         <div class="menu" id="dd-menu">
           <a href="/#fonctions"><b>Facturation</b><span>Devis, factures, relances, WhatsApp</span></a>
           <a href="/#stock"><b>Achats et stock</b><span>Fournisseurs, réceptions, entrepôts</span></a>
+          <a href="/#application"><b>Application mobile</b><span>Android, bientôt sur iPhone</span></a>
           <a href="/#comptable"><b>Comptabilité</b><span>SYSCOHADA, accès gratuit pour votre comptable</span></a>
           <a href="/#metiers"><b>Pour qui</b><span>Commerces, artisans, prestataires, PME</span></a>
         </div>
@@ -427,8 +449,8 @@ footer .logo{color:#fff;margin-bottom:12px}
     <div>
       <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/guides/">Guides</a> › La FNE en Côte d&#x27;Ivoire</nav>
       <p class="chip"><i></i>Côte d&#x27;Ivoire · Facturation</p>
-      <h1>FNE en Côte d&#x27;Ivoire : la facture normalisée électronique expliquée</h1>
-      <p class="lead">Depuis fin 2025, la facture papier a disparu en Côte d&#x27;Ivoire : seule la facture normalisée électronique, certifiée par la DGI, compte pour vos clients. Voici ce qu&#x27;il faut savoir.</p>
+      <h1>FNE en Côte d&#x27;Ivoire : la facture normalisée électronique expliquée</h1>
+      <p class="lead">Depuis février 2026, la facture normalisée papier n&#x27;est plus admise en Côte d&#x27;Ivoire : seule la facture normalisée électronique, certifiée par la DGI, compte pour vos clients. Voici ce qu&#x27;il faut savoir.</p>
       <p class="g-meta">Publié le 14 décembre 2026 · 6 min de lecture · par l'équipe Yanga Facturation</p>
     </div>
     <div class="ph-visu">
@@ -440,15 +462,15 @@ footer .logo{color:#fff;margin-bottom:12px}
 <section class="band">
   <div class="wrap g-body">
     <article class="prose">
-      <nav class="sommaire" aria-labelledby="som-t"><h2 id="som-t">Sommaire</h2><ol><li><a href="#quoi">Qu&#x27;est-ce que la FNE ?</a></li><li><a href="#qui">Qui est concerné, et depuis quand ?</a></li><li><a href="#deduction">Pourquoi vos clients l&#x27;exigent</a></li><li><a href="#emettre">Comment émettre une FNE</a></li><li><a href="#sanctions">Les sanctions</a></li><li><a href="#logiciel">Et votre logiciel de facturation ?</a></li><li><a href="#verifier">Ce qu&#x27;il reste à vérifier</a></li><li><a href="#yanga">Avec Yanga Facturation</a></li></ol></nav>
+      <nav class="sommaire" aria-labelledby="som-t"><h2 id="som-t">Sommaire</h2><ol><li><a href="#quoi">Qu&#x27;est-ce que la FNE ?</a></li><li><a href="#qui">Qui est concerné, et depuis quand ?</a></li><li><a href="#deduction">Pourquoi vos clients l&#x27;exigent</a></li><li><a href="#emettre">Comment émettre une FNE</a></li><li><a href="#sanctions">Les sanctions</a></li><li><a href="#logiciel">Et votre logiciel de facturation ?</a></li><li><a href="#verifier">Ce qu&#x27;il reste à vérifier</a></li><li><a href="#yanga">Avec Yanga Facturation</a></li></ol></nav>
       
-<h2 id="quoi">Qu'est-ce que la FNE ?</h2>
+<h2 id="quoi">Qu'est-ce que la FNE ?</h2>
 <p>La <b>facture normalisée électronique</b> (FNE) est une facture certifiée par la plateforme de la Direction générale des impôts (DGI). Elle remplace l'ancienne facture normalisée papier. Chaque FNE porte un <b>sticker électronique</b> délivré par la DGI, avec un <b>QR code</b> et un numéro qui permettent de vérifier son authenticité.</p>
 <p>Pour les ventes aux particuliers par certains commerces, son équivalent est le <b>reçu normalisé électronique</b> (RNE).</p>
 
-<h2 id="qui">Qui est concerné, et depuis quand ?</h2>
-<p>La FNE a été étendue à tous les contribuables par l'annexe fiscale à la loi de finances pour 2025 ; ses modalités sont fixées par un arrêté du ministre des Finances du 9 mai 2025. Le déploiement s'est fait par étapes, régime par régime, à partir de juin 2025.</p>
-<p>Selon une note du Directeur général des impôts de janvier 2026, les factures normalisées papier ne sont plus admises :</p>
+<h2 id="qui">Qui est concerné, et depuis quand ?</h2>
+<p>La FNE a été étendue à tous les contribuables par l'annexe fiscale à la loi de finances pour 2025 ; ses modalités sont fixées par un arrêté du ministre des Finances du 9 mai 2025. Le déploiement s'est fait par étapes, régime par régime, à partir de juin 2025.</p>
+<p>Selon une note du Directeur général des impôts de janvier 2026, les factures normalisées papier ne sont plus admises :</p>
 <table>
 <thead><tr><th>Régime d'imposition</th><th>Fin de la facture papier</th></tr></thead>
 <tbody>
@@ -461,7 +483,7 @@ footer .logo{color:#fff;margin-bottom:12px}
 
 <h2 id="deduction">Pourquoi vos clients l'exigent</h2>
 <p>D'après la DGI, <b>seules les FNE sont admises</b> pour justifier les charges et pour déduire la TVA payée sur les achats. Une facture ordinaire, même complète et bien présentée, ne permet donc plus à votre client professionnel de déduire la dépense ni de récupérer la TVA.</p>
-<p>Conséquence pratique : une entreprise ou une administration ivoirienne vous demandera une FNE avant de vous payer.</p>
+<p>Conséquence pratique : une entreprise ou une administration ivoirienne vous demandera une FNE avant de vous payer.</p>
 
 <h2 id="emettre">Comment émettre une FNE</h2>
 <ul>
@@ -473,19 +495,19 @@ footer .logo{color:#fff;margin-bottom:12px}
 <h2 id="sanctions">Les sanctions</h2>
 <p>La DGI renvoie aux sanctions du Livre de procédures fiscales. Selon des analyses spécialisées de l'arrêté et du Livre de procédures fiscales, l'absence de FNE est sanctionnée <b>par facture</b>, avec des montants qui croissent avec le régime d'imposition (de l'ordre de 10 000 FCFA pour les plus petites entreprises à 50 000 FCFA au régime normal, avec des plafonds par contrôle), et le commerce peut être fermé si l'amende n'est pas payée. La déconnexion volontaire du dispositif est punie bien plus lourdement. Faites confirmer les montants qui vous concernent par votre conseil.</p>
 
-<h2 id="logiciel">Et votre logiciel de facturation ?</h2>
-<p>Un logiciel ne peut émettre de FNE que s'il est <b>relié à la plateforme de la DGI</b> par son API, avec l'agrément de la DGI. Avant de choisir un logiciel, demandez à l'éditeur s'il est agréé pour la FNE ; sinon, vous devrez ressaisir vos factures sur la plateforme de la DGI.</p>
+<h2 id="logiciel">Et votre logiciel de facturation ?</h2>
+<p>Un logiciel ne peut émettre de FNE que s'il est <b>relié à la plateforme de la DGI</b> par son API, avec l'agrément de la DGI. Avant de choisir un logiciel, demandez à l'éditeur s'il est agréé pour la FNE ; sinon, vous devrez ressaisir vos factures sur la plateforme de la DGI.</p>
 
 <h2 id="verifier">Ce qu'il reste à vérifier</h2>
-<div class="encart"><p>Les textes officiels (annexe fiscale 2025, arrêté du 9 mai 2025) et les pages de la DGI n'étaient pas consultables en ligne au moment de la rédaction. Les dates de fin du papier et la règle de déduction viennent d'une note du DG des impôts rapportée par la presse ; le calendrier de déploiement, les montants des sanctions et les conditions d'agrément viennent de sites spécialisés. Vérifiez-les auprès de la DGI ou de votre conseil.</p></div>
+<div class="encart"><p>Les textes officiels (annexe fiscale 2025, arrêté du 9 mai 2025) et les pages de la DGI n'étaient pas consultables en ligne au moment de la rédaction. Les dates de fin du papier et la règle de déduction viennent d'une note du DG des impôts rapportée par la presse ; le calendrier de déploiement, les montants des sanctions et les conditions d'agrément viennent de sites spécialisés. Vérifiez-les auprès de la DGI ou de votre conseil.</p></div>
 
 <h2 id="yanga">Avec Yanga Facturation</h2>
-<p>Soyons clairs : <b>Yanga Facturation n'est pas encore relié à la plateforme FNE</b> et n'émet pas de FNE. Vos factures doivent donc être émises sur la plateforme de la DGI ou par un logiciel agréé.</p>
-<p>Yanga Facturation reste utile en Côte d'Ivoire pour tout le reste : devis et commandes, fichier clients avec leur NCC, stock et achats, suivi des paiements par Orange Money, MTN MoMo, Moov Money et Wave, relances et comptabilité SYSCOHADA.</p>
+<p>Soyons clairs : <b>Yanga Facturation n'est pas encore relié à la plateforme FNE</b> et n'émet pas de FNE. Vos factures doivent donc être émises sur la plateforme de la DGI ou par un logiciel agréé.</p>
+<p>Yanga Facturation reste utile en Côte d'Ivoire pour tout le reste : devis et commandes, fichier clients avec leur NCC, stock et achats, suivi des paiements par Orange Money, MTN MoMo, Moov Money et Wave, relances et comptabilité SYSCOHADA.</p>
 
       <div class="encart"><p><b>À savoir.</b> Ce guide donne des repères généraux, à jour au 14 décembre 2026. Il ne remplace pas l'avis d'un expert-comptable ou d'un conseil fiscal, qui connaît votre situation.</p></div>
       <h2 id="sources">Sources</h2>
-      <ul><li><a href="https://www.koaci.com/article/2026/01/29/cote-divoire/economie/cote-divoire-contribuables-assujettis-a-la-taxe-detat-de-lentreprenant-la-date-limite-dutilisation-des-factures-normalisees-physiques-fixee-au-13-fevrier_193942.html" rel="noopener">Koaci, 29 janvier 2026 : note de la DGI sur la fin des factures normalisées physiques</a></li><li><a href="https://www.lookuptax.com/docs/einvoicing/fne-einvoicing-cote-divoire" rel="noopener">LookupTax : la FNE en Côte d&#x27;Ivoire, échéances et règles de l&#x27;API (en anglais)</a></li><li><a href="https://www.dgi.gouv.ci" rel="noopener">Direction générale des impôts de Côte d&#x27;Ivoire</a></li></ul>
+      <ul><li><a href="https://www.koaci.com/article/2026/01/29/cote-divoire/economie/cote-divoire-contribuables-assujettis-a-la-taxe-detat-de-lentreprenant-la-date-limite-dutilisation-des-factures-normalisees-physiques-fixee-au-13-fevrier_193942.html" rel="noopener">Koaci, 29 janvier 2026 : note de la DGI sur la fin des factures normalisées physiques</a></li><li><a href="https://www.lookuptax.com/docs/einvoicing/fne-einvoicing-cote-divoire" rel="noopener">LookupTax : la FNE en Côte d&#x27;Ivoire, échéances et règles de l&#x27;API (en anglais)</a></li><li><a href="https://www.dgi.gouv.ci" rel="noopener">Direction générale des impôts de Côte d&#x27;Ivoire</a></li></ul>
     </article>
     <aside class="side">
       <div class="cta-card">
@@ -500,7 +522,7 @@ footer .logo{color:#fff;margin-bottom:12px}
 <section class="band" style="background:var(--soft)">
   <div class="wrap">
     <div class="head"><h2>À lire aussi.</h2></div>
-    <div class="g-cards"><a class="g-card" href="/guides/mentions-obligatoires-facture-cameroun/"><img decoding="async" loading="lazy" src="/img/boutique-640.webp" alt="Commerçant dans sa boutique, devant ses rayons"><div><p class="k">Cameroun · Facturation</p><h3>Mentions obligatoires d&#x27;une facture au Cameroun</h3><p>Les 9 mentions obligatoires d&#x27;une facture au Cameroun (CGI, art. 150) : NIU du fournisseur et du client, TVA à 19,25 %, exemple de facture conforme.</p></div></a><a class="g-card" href="/guides/facture-normalisee-benin-mecef/"><img decoding="async" loading="lazy" src="/img/couture-640.webp" alt="Couturier dans son atelier, entouré de tissus wax"><div><p class="k">Bénin · Facturation</p><h3>La facture normalisée au Bénin</h3><p>Facture normalisée au Bénin : qui est concerné, MECeF ou e-MECeF, mentions obligatoires, types de factures, groupes de taxation et sanctions.</p></div></a><a class="g-card" href="/guides/facture-normalisee-mali/"><img decoding="async" loading="lazy" src="/img/menuiserie-640.webp" alt="Artisan ponçant une pièce de bois dans son atelier"><div><p class="k">Mali · Facturation</p><h3>La facture normalisée au Mali</h3><p>Facture normalisée au Mali (décret de 2022) : qui est concerné, hologramme, imprimeur agréé, mentions obligatoires et risques pour l&#x27;acheteur.</p></div></a><a class="g-card" href="/guides/facture-certifiee-niger-secef/"><img decoding="async" loading="lazy" src="/img/materiaux-640.webp" alt="Livraison de sacs de ciment depuis un camion"><div><p class="k">Niger · Facturation</p><h3>La facture certifiée au Niger</h3><p>Facture certifiée au Niger : obligatoire depuis 2021 au régime réel, SECeF, logiciel homologué, e-SECeF et déduction de la TVA.</p></div></a><a class="g-card" href="/guides/facturation-guinee-bissau-kontaktu/"><img decoding="async" loading="lazy" src="/img/meubles-640.webp" alt="Menuisier façonnant une planche dans son atelier"><div><p class="k">Guinée-Bissau · Facturation</p><h3>Facturer en Guinée-Bissau</h3><p>Guinée-Bissau : autorisation de la DGCI, numéros attribués, QR code, Kontaktu, séries, avoirs et sanctions du système de facturation de 2023.</p></div></a><a class="g-card" href="/guides/facture-electronique-normalisee-fen-tchad/"><img decoding="async" loading="lazy" src="/img/metallerie-640.webp" alt="Soudeur au travail dans un atelier de métallerie"><div><p class="k">Tchad · Facturation</p><h3>La FEN au Tchad</h3><p>Facture électronique normalisée (FEN) au Tchad : loi de finances 2026, qui est concerné, déduction de la TVA, dépenses publiques et portail FEN.</p></div></a><a class="g-card" href="/guides/facture-electronique-normalisee-gabon/"><img decoding="async" loading="lazy" src="/img/bureau-640.webp" alt="Deux professionnelles souriantes avec leurs ordinateurs portables"><div><p class="k">Gabon · Facturation</p><h3>La facture électronique au Gabon</h3><p>Gabon : facture électronique normalisée de la loi de finances 2026, entreprises concernées, déduction de la TVA, logiciels homologués et sanctions.</p></div></a><a class="g-card" href="/guides/facture-electronique-certifiee-congo-sfec/"><img decoding="async" loading="lazy" src="/img/boutique-640.webp" alt="Commerçant dans sa boutique, devant ses rayons"><div><p class="k">Congo · Facturation</p><h3>Le SFEC au Congo</h3><p>Congo : facture électronique certifiée par le SFEC (décret n° 2026-101), entreprises concernées, calendrier, modes d&#x27;émission, déduction et vérification.</p></div></a><a class="g-card" href="/guides/facture-electronique-certifiee-burkina-faso/"><img decoding="async" loading="lazy" src="/img/mecanique-640.webp" alt="Deux mécaniciens réparant un moteur dans un garage"><div><p class="k">Burkina Faso · Facturation</p><h3>La FEC au Burkina Faso</h3><p>Facture électronique certifiée au Burkina Faso : grandes entreprises au 1er janvier 2027, SECeF, homologation et sanctions.</p></div></a><a class="g-card" href="/guides/facture-normalisee-togo/"><img decoding="async" loading="lazy" src="/img/vendeuse-640.webp" alt="Vendeuse souriante sur un marché"><div><p class="k">Togo · Facturation</p><h3>Facturer au Togo</h3><p>Togo : mentions de la facture normalisée, vignette, « NE FACTURE PAS LA TVA », sanctions, et la facture électronique certifiée de la loi de finances 2026.</p></div></a><a class="g-card" href="/guides/plan-comptable-syscohada/"><img decoding="async" loading="lazy" src="/img/bureau-640.webp" alt="Deux professionnelles souriantes avec leurs ordinateurs portables"><div><p class="k">Comptabilité · OHADA</p><h3>Le plan comptable SYSCOHADA expliqué</h3><p>Le SYSCOHADA révisé en clair : les 8 classes de comptes, les comptes d&#x27;une petite entreprise et des exemples d&#x27;écritures en FCFA.</p></div></a><a class="g-card" href="/guides/encaisser-paiements-mobile-money/"><img decoding="async" loading="lazy" src="/img/marche-640.webp" alt="Commerçante souriante à son étal, sur un marché animé"><div><p class="k">Paiements · Mobile money</p><h3>Encaisser les paiements par mobile money</h3><p>Orange Money, MTN MoMo, Wave : encaisser vos clients par mobile money sans erreur, éviter les faux SMS de paiement et passer les bonnes écritures.</p></div></a></div>
+    <div class="g-cards"><a class="g-card" href="/guides/mentions-obligatoires-facture-cameroun/"><img decoding="async" loading="lazy" src="/img/boutique-640.webp" alt="Commerçant dans sa boutique, devant ses rayons"><div><p class="k">Cameroun · Facturation</p><h3>Mentions obligatoires d&#x27;une facture au Cameroun</h3><p>Les 9 mentions obligatoires d&#x27;une facture au Cameroun (CGI, art. 150) : NIU du fournisseur et du client, TVA à 19,25 %, exemple de facture conforme.</p></div></a><a class="g-card" href="/guides/facture-normalisee-benin-mecef/"><img decoding="async" loading="lazy" src="/img/couture-640.webp" alt="Couturier dans son atelier, entouré de tissus wax"><div><p class="k">Bénin · Facturation</p><h3>La facture normalisée au Bénin</h3><p>Facture normalisée au Bénin : qui est concerné, MECeF ou e-MECeF, mentions obligatoires, types de factures, groupes de taxation et sanctions.</p></div></a><a class="g-card" href="/guides/facture-normalisee-mali/"><img decoding="async" loading="lazy" src="/img/menuiserie-640.webp" alt="Artisan ponçant une pièce de bois dans son atelier"><div><p class="k">Mali · Facturation</p><h3>La facture normalisée au Mali</h3><p>Facture normalisée au Mali (décret de 2022) : qui est concerné, hologramme, imprimeur agréé, mentions obligatoires et risques pour l&#x27;acheteur.</p></div></a><a class="g-card" href="/guides/facture-certifiee-niger-secef/"><img decoding="async" loading="lazy" src="/img/materiaux-640.webp" alt="Livraison de sacs de ciment depuis un camion"><div><p class="k">Niger · Facturation</p><h3>La facture certifiée au Niger</h3><p>Facture certifiée au Niger : obligatoire depuis 2021 au régime réel, SECeF, logiciel homologué, e-SECeF et déduction de la TVA.</p></div></a><a class="g-card" href="/guides/facturation-guinee-bissau-kontaktu/"><img decoding="async" loading="lazy" src="/img/meubles-640.webp" alt="Menuisier façonnant une planche dans son atelier"><div><p class="k">Guinée-Bissau · Facturation</p><h3>Facturer en Guinée-Bissau</h3><p>Guinée-Bissau : autorisation de la DGCI, numéros attribués, QR code, Kontaktu, séries, avoirs et sanctions du système de facturation de 2023.</p></div></a><a class="g-card" href="/guides/facture-electronique-normalisee-fen-tchad/"><img decoding="async" loading="lazy" src="/img/metallerie-640.webp" alt="Soudeur au travail dans un atelier de métallerie"><div><p class="k">Tchad · Facturation</p><h3>La FEN au Tchad</h3><p>Facture électronique normalisée (FEN) au Tchad : loi de finances 2026, qui est concerné, déduction de la TVA, dépenses publiques et portail FEN.</p></div></a><a class="g-card" href="/guides/facture-electronique-normalisee-gabon/"><img decoding="async" loading="lazy" src="/img/bureau-640.webp" alt="Deux professionnelles souriantes avec leurs ordinateurs portables"><div><p class="k">Gabon · Facturation</p><h3>La facture électronique au Gabon</h3><p>Gabon : facture électronique normalisée de la loi de finances 2026, entreprises concernées, déduction de la TVA, logiciels homologués et sanctions.</p></div></a><a class="g-card" href="/guides/facture-electronique-certifiee-congo-sfec/"><img decoding="async" loading="lazy" src="/img/boutique-640.webp" alt="Commerçant dans sa boutique, devant ses rayons"><div><p class="k">Congo · Facturation</p><h3>Le SFEC au Congo</h3><p>Congo : facture électronique certifiée par le SFEC (décret n° 2026-101), entreprises concernées, calendrier, modes d&#x27;émission, déduction et vérification.</p></div></a><a class="g-card" href="/guides/facture-electronique-certifiee-burkina-faso/"><img decoding="async" loading="lazy" src="/img/mecanique-640.webp" alt="Deux mécaniciens réparant un moteur dans un garage"><div><p class="k">Burkina Faso · Facturation</p><h3>La FEC au Burkina Faso</h3><p>Facture électronique certifiée au Burkina Faso : grandes entreprises au 1er janvier 2027, SECeF, homologation et sanctions.</p></div></a><a class="g-card" href="/guides/facture-normalisee-togo/"><img decoding="async" loading="lazy" src="/img/vendeuse-640.webp" alt="Vendeuse souriante sur un marché"><div><p class="k">Togo · Facturation</p><h3>Facturer au Togo</h3><p>Togo : mentions de la facture normalisée, vignette, « NE FACTURE PAS LA TVA », sanctions, et la facture électronique certifiée de la loi de finances 2026.</p></div></a><a class="g-card" href="/guides/plan-comptable-syscohada/"><img decoding="async" loading="lazy" src="/img/bureau-640.webp" alt="Deux professionnelles souriantes avec leurs ordinateurs portables"><div><p class="k">Comptabilité · OHADA</p><h3>Le plan comptable SYSCOHADA expliqué</h3><p>Le SYSCOHADA révisé en clair : les 8 classes de comptes, les comptes d&#x27;une petite entreprise et des exemples d&#x27;écritures en FCFA.</p></div></a><a class="g-card" href="/guides/encaisser-paiements-mobile-money/"><img decoding="async" loading="lazy" src="/img/marche-640.webp" alt="Commerçante souriante à son étal, sur un marché animé"><div><p class="k">Paiements · Mobile money</p><h3>Encaisser les paiements par mobile money</h3><p>Orange Money, MTN MoMo, Wave : encaisser vos clients par mobile money sans erreur, éviter les faux SMS de paiement et passer les bonnes écritures.</p></div></a></div>
   </div>
 </section>
 
@@ -523,12 +545,12 @@ footer .logo{color:#fff;margin-bottom:12px}
       <a class="logo" href="/"><img decoding="async" src="/icon.svg" alt="" width="32" height="32"><span><b>Yanga |</b> Facturation</span></a>
       <p>La facturation simple et conforme, pensée pour les TPE et PME de l'UEMOA et de la CEMAC.</p>
     </div>
-    <div><h4>Produit</h4><ul><li><a href="/#metiers">Pour qui</a></li><li><a href="/#pays">Pays</a></li><li><a href="/#fonctions">Fonctionnalités</a></li><li><a href="/#stock">Achats et stock</a></li><li><a href="/#tarifs">Tarifs</a></li><li><a href="/#comptable">Experts-comptables</a></li></ul></div>
+    <div><h4>Produit</h4><ul><li><a href="/#metiers">Pour qui</a></li><li><a href="/#pays">Pays</a></li><li><a href="/#fonctions">Fonctionnalités</a></li><li><a href="/#stock">Achats et stock</a></li><li><a href="/#application">Application mobile</a></li><li><a href="/#tarifs">Tarifs</a></li><li><a href="/#comptable">Experts-comptables</a></li></ul></div>
     <div><h4>Pays</h4><ul><li><a href="/logiciel-facturation-cameroun/">Cameroun</a></li><li><a href="/logiciel-facturation-cote-divoire/">Côte d'Ivoire</a></li><li><a href="/logiciel-facturation-senegal/">Sénégal</a></li><li><a href="/logiciel-facturation-benin/">Bénin</a></li><li><a href="/logiciel-facturation-togo/">Togo</a></li><li><a href="/logiciel-facturation-gabon/">Gabon</a></li><li><a href="/logiciel-facturation-mali/">Mali</a></li><li><a href="/logiciel-facturation-niger/">Niger</a></li><li><a href="/logiciel-facturation-burkina-faso/">Burkina Faso</a></li><li><a href="/logiciel-facturation-congo/">Congo</a></li><li><a href="/logiciel-facturation-tchad/">Tchad</a></li><li><a href="/logiciel-facturation-centrafrique/">Centrafrique</a></li><li><a href="/logiciel-facturation-guinee-equatoriale/">Guinée équatoriale</a></li><li><a href="/logiciel-facturation-guinee-bissau/">Guinée-Bissau</a></li></ul></div>
     <div><h4>Aide</h4><ul><li><a href="/a-propos/">À propos</a></li><li><a href="/guides/">Guides</a></li><li><a href="/#faq">Questions fréquentes</a></li><li><a href="https://app.yanga-facturation.com/connexion">Se connecter</a></li><li>contact@yanga-facturation.com</li></ul></div>
     <div><h4>Légal</h4><ul><li><a href="https://app.yanga-facturation.com/mentions-legales">Mentions légales</a></li><li><a href="https://app.yanga-facturation.com/confidentialite">Confidentialité</a></li><li><a href="https://app.yanga-facturation.com/cgv">Conditions de vente</a></li></ul></div>
   </div>
-  <div class="wrap legal"><span>© 2026 Yanga | Facturation</span><span>Noms de clients et montants des aperçus donnés à titre d'exemple. Photos : Pexels.</span></div>
+  <div class="wrap legal"><span>© 2026 Yanga | Facturation</span><span>Noms de clients et montants des aperçus donnés à titre d'exemple. Photos : Pexels.</span></div>
 </footer>
 
 <script>
