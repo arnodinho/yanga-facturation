@@ -9,8 +9,9 @@ Sources des faits, à reprendre si un texte change :
   l'application (../invoices, src/domain/accounting.ts).
 - Bénin, facture normalisée : guide de facturation normalisée de la DGI (avril 2022, arrêté n° 711 du 05/03/2018),
   gouv.bj (27/02/2020, sanctions), communiqué de la DGI (2025, CGI art. 481-3 et 502-6).
-- Côte d'Ivoire, FNE : note du DG des impôts du 29/01/2026 (rapportée par Koaci) ; calendrier, sanctions et agrément
-  d'après LookupTax (non vérifié sur les textes : sites de la DGI inaccessibles le 14/12/2026).
+- Côte d'Ivoire, FNE (revu le 25/12/2026) : portail fne.dgi.gouv.ci (FAQ, inscription, stickers, dispenses) ; arrêté
+  n° 0337 du 09/05/2025 (texte repris par loidici.biz) ; notes de la DGI rapportées par Koaci (janvier et août 2026) ;
+  amendes (LPF art. 168) et TVA réservée au réel d'après LookupTax, non vérifiées sur les textes.
 - Burkina Faso, FEC : communiqué de la DGI du 28/10/2026 (PDF scanné, lu par reconnaissance de texte).
 - Togo : facture normalisée d'après AUDITCOM-TOGO (LPF art. 64, 124, 125) ; FEC d'après CNP-Togo (11/09/2026).
 - Mali : décret n° 2022-0733/PT-RM du 25/11/2022 (PDF scanné de la DGI, lu par reconnaissance de texte).
@@ -305,7 +306,7 @@ GUIDE_MOMO = dict(
 <li><b>Séparez le professionnel du personnel.</b> Utilisez un numéro, et si possible un compte marchand ou professionnel proposé par votre opérateur, réservé à l'entreprise.</li>
 <li><b>Vérifiez le paiement vous-même.</b> Ne remettez pas la marchandise sur la foi d'une capture d'écran ou d'un SMS montré par le client : les faux messages de paiement existent. Contrôlez la réception sur votre propre téléphone (SMS de l'opérateur, historique ou solde de votre compte).</li>
 <li><b>Notez la référence de la transaction.</b> Chaque paiement a un identifiant unique. Enregistrez-le avec le paiement : c'est votre preuve en cas de litige.</li>
-<li><b>Rattachez chaque paiement à une facture.</b> Indiquez le numéro de facture dans le motif du transfert quand l'opérateur le permet, et enregistrez le paiement sur la facture correspondante.</li>
+<li><b>Rattachez chaque paiement à une facture.</b> Indiquez le numéro de facture dans le motif du transfert quand l'opérateur le permet, et enregistrez le paiement sur la facture correspondante. En Côte d'Ivoire, le mode de règlement figure aussi parmi les <a href="/guides/facture-normalisee-electronique-fne-cote-divoire/#mentions">mentions obligatoires de la FNE</a>.</li>
 <li><b>Acceptez les paiements partiels, mais suivez-les.</b> Un client qui paie en deux fois laisse une facture partiellement payée : le reste dû doit rester visible.</li>
 <li><b>Rapprochez chaque mois.</b> Comparez le solde de votre portefeuille avec les paiements enregistrés. Un écart signale un paiement oublié, des frais non comptés ou une erreur.</li>
 </ol>
@@ -464,70 +465,161 @@ GUIDE_BENIN = dict(
 # ---------------------------------------------------------------------------------------------------------------
 GUIDE_FNE = dict(
     slug="facture-normalisee-electronique-fne-cote-divoire",
-    titre_court="FNE en Côte d'Ivoire : la facture normalisée électronique",
-    titre="FNE en Côte d'Ivoire : la facture normalisée électronique expliquée",
+    maj="2026-12-25", maj_txt="25 décembre 2026",
+    titre_court="FNE en Côte d'Ivoire : inscription, stickers et sanctions",
+    titre="FNE en Côte d'Ivoire : le guide de la facture normalisée électronique",
     court="La FNE en Côte d'Ivoire",
     cat="Côte d'Ivoire · Facturation",
-    desc=("Facture normalisée électronique (FNE) en Côte d'Ivoire : qui est concerné, dates, déduction de la TVA, "
-          "modes d'émission et sanctions."),
-    lead=("Depuis février 2026, la facture normalisée papier n'est plus admise en Côte d'Ivoire : seule la facture "
-          "normalisée électronique, certifiée par la DGI, compte pour vos clients. Voici ce qu'il faut savoir."),
+    desc=("Facture normalisée électronique (FNE) en Côte d'Ivoire : inscription sur la plateforme de la DGI, prix des "
+          "stickers, mentions, dispenses et amendes."),
+    lead=("La facture normalisée papier n'est plus admise en Côte d'Ivoire et les contrôles ont commencé en septembre "
+          "2026. Voici comment vous inscrire sur la plateforme FNE, combien coûtent les stickers et ce que vous risquez "
+          "sans FNE."),
     photo=("marche", "Commerçante souriante à son étal, sur un marché animé"),
-    minutes=6,
+    minutes=9,
     cta=("Devis, stock et paiements depuis votre téléphone",
          "Yanga Facturation n'émet pas encore de FNE, mais gère vos devis, commandes, clients, stock, paiements "
          "mobile money et votre comptabilité SYSCOHADA."),
-    sommaire=[("quoi", "Qu'est-ce que la FNE ?"), ("qui", "Qui est concerné, et depuis quand ?"),
-              ("deduction", "Pourquoi vos clients l'exigent"), ("emettre", "Comment émettre une FNE"),
-              ("sanctions", "Les sanctions"), ("logiciel", "Et votre logiciel de facturation ?"),
-              ("verifier", "Ce qu'il reste à vérifier"), ("yanga", "Avec Yanga Facturation")],
+    sommaire=[("essentiel", "L'essentiel"), ("quoi", "Qu'est-ce que la FNE ?"),
+              ("qui", "Qui est concerné, et depuis quand ?"), ("dispenses", "Qui est dispensé de FNE ?"),
+              ("inscription", "S'inscrire sur la plateforme FNE"), ("emettre", "Émettre une FNE : les trois voies"),
+              ("stickers", "Le prix des stickers électroniques"), ("mentions", "Les mentions obligatoires"),
+              ("corriger", "Corriger ou annuler une FNE"), ("deduction", "Pourquoi vos clients l'exigent"),
+              ("sanctions", "Contrôles et amendes"), ("questions", "Questions fréquentes"),
+              ("yanga", "Avec Yanga Facturation"), ("verifier", "Ce qu'il reste à vérifier")],
     corps="""
-<h2 id="quoi">Qu'est-ce que la FNE ?</h2>
-<p>La <b>facture normalisée électronique</b> (FNE) est une facture certifiée par la plateforme de la Direction générale des impôts (DGI). Elle remplace l'ancienne facture normalisée papier. Chaque FNE porte un <b>sticker électronique</b> délivré par la DGI, avec un <b>QR code</b> et un numéro qui permettent de vérifier son authenticité.</p>
-<p>Pour les ventes aux particuliers par certains commerces, son équivalent est le <b>reçu normalisé électronique</b> (RNE).</p>
-
-<h2 id="qui">Qui est concerné, et depuis quand ?</h2>
-<p>La FNE a été étendue à tous les contribuables par l'annexe fiscale à la loi de finances pour 2025 ; ses modalités sont fixées par un arrêté du ministre des Finances du 9 mai 2025. Le déploiement s'est fait par étapes, régime par régime, à partir de juin 2025.</p>
-<p>Selon une note du Directeur général des impôts de janvier 2026, les factures normalisées papier ne sont plus admises :</p>
-<table>
-<thead><tr><th>Régime d'imposition</th><th>Fin de la facture papier</th></tr></thead>
-<tbody>
-<tr><td>Régimes du réel (normal et simplifié)</td><td>1er décembre 2025</td></tr>
-<tr><td>Régime des microentreprises (RME)</td><td>11 décembre 2025</td></tr>
-<tr><td>Taxe d'État de l'entreprenant (TEE), entre entreprises ou avec l'État</td><td>13 février 2026</td></tr>
-</tbody>
-</table>
-<p>La même note fait de l'inscription sur la plateforme FNE une condition pour obtenir l'attestation de régularité fiscale.</p>
-
-<h2 id="deduction">Pourquoi vos clients l'exigent</h2>
-<p>D'après la DGI, <b>seules les FNE sont admises</b> pour justifier les charges et pour déduire la TVA payée sur les achats. Une facture ordinaire, même complète et bien présentée, ne permet donc plus à votre client professionnel de déduire la dépense ni de récupérer la TVA.</p>
-<p>Conséquence pratique : une entreprise ou une administration ivoirienne vous demandera une FNE avant de vous payer.</p>
-
-<h2 id="emettre">Comment émettre une FNE</h2>
+<h2 id="essentiel">L'essentiel</h2>
 <ul>
-<li><b>Sur la plateforme de la DGI</b> : saisie en ligne, import de fichier ou application mobile. C'est la voie commune, ouverte à toutes les entreprises inscrites.</li>
-<li><b>Par un logiciel relié à la DGI</b> : le logiciel de l'entreprise transmet la facture à la DGI par une API, qui la certifie et renvoie le sticker. Cette voie demande l'accord préalable du Directeur général des impôts, et l'éditeur du logiciel doit être agréé.</li>
-<li><b>Par un terminal agréé</b>, pour les reçus des petits commerces.</li>
+<li>La FNE concerne <b>toutes les entreprises</b>, quel que soit leur régime d'imposition, sauf dispense prévue par la loi.</li>
+<li>L'inscription se fait en ligne avec votre <b>NCC</b> et votre <b>NTD</b>.</li>
+<li>Chaque facture certifiée coûte <b>20 FCFA</b> de sticker électronique.</li>
+<li>Sans FNE, votre client professionnel ne peut ni justifier sa dépense ni déduire la TVA, et vous risquez une amende <b>par facture</b>.</li>
 </ul>
 
-<h2 id="sanctions">Les sanctions</h2>
-<p>La DGI renvoie aux sanctions du Livre de procédures fiscales. Selon des analyses spécialisées de l'arrêté et du Livre de procédures fiscales, l'absence de FNE est sanctionnée <b>par facture</b>, avec des montants qui croissent avec le régime d'imposition (de l'ordre de 10 000 FCFA pour les plus petites entreprises à 50 000 FCFA au régime normal, avec des plafonds par contrôle), et le commerce peut être fermé si l'amende n'est pas payée. La déconnexion volontaire du dispositif est punie bien plus lourdement. Faites confirmer les montants qui vous concernent par votre conseil.</p>
+<h2 id="quoi">Qu'est-ce que la FNE ?</h2>
+<p>La <b>facture normalisée électronique</b> (FNE) est une facture certifiée par la plateforme de la Direction générale des impôts (DGI). Elle remplace la facture normalisée papier. Sa certification prend la forme d'un <b>sticker électronique</b>, composé de trois éléments : le visuel FNE, un QR code et un numéro attribué dans une série annuelle sans interruption.</p>
+<p>Le <b>reçu normalisé électronique</b> (RNE) est son équivalent pour les ventes en caisse. Il est émis par un terminal appelé TERNE.</p>
 
-<h2 id="logiciel">Et votre logiciel de facturation ?</h2>
-<p>Un logiciel ne peut émettre de FNE que s'il est <b>relié à la plateforme de la DGI</b> par son API, avec l'agrément de la DGI. Avant de choisir un logiciel, demandez à l'éditeur s'il est agréé pour la FNE ; sinon, vous devrez ressaisir vos factures sur la plateforme de la DGI.</p>
+<h2 id="qui">Qui est concerné, et depuis quand ?</h2>
+<p>L'arrêté n° 0337 du 9 mai 2025 applique la FNE à toutes les entreprises, personnes physiques ou morales. L'obligation est entrée en vigueur régime par régime, puis la DGI a toléré le papier quelques mois de plus :</p>
+<table>
+<thead><tr><th>Régime d'imposition</th><th>FNE obligatoire au plus tard le</th><th>Fin de la facture papier</th></tr></thead>
+<tbody>
+<tr><td>Réel normal (RNI)</td><td>1er juin 2025</td><td>1er décembre 2025</td></tr>
+<tr><td>Réel simplifié (RSI)</td><td>1er juillet 2025</td><td>1er décembre 2025</td></tr>
+<tr><td>Microentreprises (RME)</td><td>1er août 2025</td><td>11 décembre 2025</td></tr>
+<tr><td>Entreprenant (TCE, TEE)</td><td>1er septembre 2025</td><td>22 décembre 2025, repoussée au 13 février 2026 pour les ventes de la TEE aux entreprises et à l'État</td></tr>
+</tbody>
+</table>
+<p><b>Cas de la taxe communale (TCE).</b> L'arrêté cite ces entreprises, mais la DGI précise qu'elles ne peuvent pas encore s'inscrire : la plateforme n'accepte que les entreprises rattachées à un centre des impôts.</p>
 
-<h2 id="verifier">Ce qu'il reste à vérifier</h2>
-<div class="encart"><p>Les textes officiels (annexe fiscale 2025, arrêté du 9 mai 2025) et les pages de la DGI n'étaient pas consultables en ligne au moment de la rédaction. Les dates de fin du papier et la règle de déduction viennent d'une note du DG des impôts rapportée par la presse ; le calendrier de déploiement, les montants des sanctions et les conditions d'agrément viennent de sites spécialisés. Vérifiez-les auprès de la DGI ou de votre conseil.</p></div>
+<h2 id="dispenses">Qui est dispensé de FNE ?</h2>
+<p>La DGI publie la liste des opérations dispensées. Elle comprend notamment :</p>
+<ul>
+<li>les pharmacies, les banques et les compagnies d'assurance ;</li>
+<li>les compagnies aériennes, ainsi que les agences de voyage pour les billets d'avion ;</li>
+<li>les stations-service, pour les ventes de carburant uniquement ;</li>
+<li>les concessionnaires d'eau, d'électricité et de téléphone, et La Poste de Côte d'Ivoire ;</li>
+<li>certaines entreprises de transport ;</li>
+<li>les entreprises sans installation professionnelle en Côte d'Ivoire.</li>
+</ul>
+<p>Le loyer d'un immeuble nu donne lieu à une simple quittance, sauf si le propriétaire a opté pour la TVA. En revanche, la location meublée et les commissions d'agence immobilière demandent une FNE ou un RNE.</p>
+
+<h2 id="inscription">S'inscrire sur la plateforme FNE</h2>
+<p>Préparez votre numéro de compte contribuable (<b>NCC</b>) et votre numéro de télédéclarant (<b>NTD</b>), puis :</p>
+<ol>
+<li>Ouvrez le portail <a href="https://www.fne.dgi.gouv.ci/" rel="noopener">fne.dgi.gouv.ci</a> et choisissez l'inscription.</li>
+<li>Remplissez le formulaire d'identification avec le NCC et le NTD.</li>
+<li>Renseignez le gestionnaire principal du compte et le siège de l'entreprise.</li>
+<li>Indiquez vos outils de facturation, puis envoyez le formulaire.</li>
+<li>Achetez vos premiers stickers dans l'onglet « Achat de stickers ».</li>
+</ol>
+<p>D'après la DGI, l'inscription est validée automatiquement, sans contrôle préalable. La date limite était fixée au 31 janvier 2026 : si vous n'êtes pas encore inscrit, la DGI demande de régulariser sans délai. L'inscription est aussi une condition pour obtenir l'attestation de régularité fiscale.</p>
+<div class="encart"><p><b>Besoin d'aide ?</b> Le Centre des téléservices fiscaux répond au 25 21 01 86 60 (option 4) et à l'adresse support.fne@dgi.gouv.ci.</p></div>
+
+<h2 id="emettre">Émettre une FNE : les trois voies</h2>
+<table>
+<thead><tr><th>Voie</th><th>Pour qui</th><th>À savoir</th></tr></thead>
+<tbody>
+<tr><td><b>Plateforme de la DGI</b>, sur le web ou l'application mobile FNE</td><td>Toutes les entreprises</td><td>Vous pouvez y charger votre catalogue de produits et services</td></tr>
+<tr><td><b>Votre logiciel, relié par API</b></td><td>Entreprises ayant leur propre logiciel de facturation</td><td>Accord du Directeur général des impôts nécessaire ; en interne ou avec un intégrateur agréé</td></tr>
+<tr><td><b>Terminal TERNE</b>, pour les reçus (RNE)</td><td>RME et TEE, entreprises au réel avec caisse enregistreuse, magasins à rayons multiples</td><td>Terminal fourni gratuitement par la DGI, par ses partenaires agréés</td></tr>
+</tbody>
+</table>
+<p>La facture certifiée est un PDF. Elle apparaît dans l'espace FNE de votre client, et vous pouvez aussi la lui envoyer par e-mail ou par un autre canal.</p>
+<p><b>Avant de choisir un logiciel</b>, demandez à l'éditeur s'il est agréé pour la FNE et vérifiez son nom sur la liste publiée par la DGI. Sinon, vous devrez ressaisir vos factures sur la plateforme.</p>
+
+<h2 id="stickers">Le prix des stickers électroniques</h2>
+<table>
+<thead><tr><th>Document</th><th class="n">Prix du sticker</th></tr></thead>
+<tbody>
+<tr><td>Facture (FNE)</td><td class="n">20 FCFA</td></tr>
+<tr><td>Reçu (RNE) jusqu'à 5 000 FCFA</td><td class="n">Gratuit</td></tr>
+<tr><td>Reçu (RNE) de plus de 5 000 FCFA</td><td class="n">15 FCFA</td></tr>
+<tr><td>Reçu (RNE) de plus de 100 000 FCFA payé en espèces</td><td class="n">25 FCFA</td></tr>
+</tbody>
+</table>
+<p>Vous créditez un montant sur la plateforme, et chaque document certifié en est déduit. Une entreprise qui émet 100 factures par mois paie donc 2 000 FCFA de stickers.</p>
+<p>Si votre solde est épuisé, vous avez <b>48 heures</b> pour recharger avant le blocage. Le sticker ne remplace pas le timbre de quittance, qui reste dû par ailleurs.</p>
+
+<h2 id="mentions">Les mentions obligatoires</h2>
+<p>L'article 6 de l'arrêté impose de faire apparaître :</p>
+<ul>
+<li><b>le vendeur</b> : nom ou raison sociale, adresse, registre du commerce, références bancaires, NCC, régime d'imposition et service des impôts de rattachement ;</li>
+<li><b>le client</b> : nom ou raison sociale et adresse, avec son <b>NCC</b> s'il achète à titre professionnel ;</li>
+<li><b>la facture</b> : numéro d'ordre, date et heure d'émission ;</li>
+<li><b>la vente</b> : désignation détaillée, prix, taux de taxe le cas échéant, total payé et mode de règlement.</li>
+</ul>
+<p>Demandez le NCC de vos clients professionnels dès le devis : vous gagnerez du temps au moment de certifier la facture.</p>
+
+<h2 id="corriger">Corriger ou annuler une FNE</h2>
+<p>Une facture certifiée se corrige par une <b>facture d'avoir</b>, émise sur la plateforme pour tout ou partie du montant. Les rabais, remises et ristournes accordés après coup passent par le type « Facture 3R ».</p>
+<p>La plateforme gère aussi les factures proforma. Une proforma ne remplace pas la facture de vente.</p>
+
+<h2 id="deduction">Pourquoi vos clients l'exigent</h2>
+<p>D'après la DGI, <b>seules les FNE sont admises</b> pour justifier les charges et pour déduire la TVA payée sur les achats. Une facture ordinaire, même complète et bien présentée, ne suffit plus à votre client professionnel.</p>
+<p>Vérifiez aussi vos factures d'achat : sans FNE de votre fournisseur, c'est vous qui perdez la déduction.</p>
+
+<h2 id="sanctions">Contrôles et amendes</h2>
+<p>La DGI a annoncé une opération de contrôle sur tout le territoire <b>à partir du 1er septembre 2026</b>. Elle vise tous les régimes, de l'entreprenant au réel normal.</p>
+<p>L'amende s'applique à chaque facture non délivrée, avec un plafond par contrôle (article 168 du Livre de procédures fiscales, d'après LookupTax) :</p>
+<table>
+<thead><tr><th>Régime</th><th class="n">Par facture</th><th class="n">Plafond par contrôle</th></tr></thead>
+<tbody>
+<tr><td>TEE et RME</td><td class="n">10 000 FCFA</td><td class="n">500 000 FCFA</td></tr>
+<tr><td>RSI</td><td class="n">30 000 FCFA</td><td class="n">3 000 000 FCFA</td></tr>
+<tr><td>RNI</td><td class="n">50 000 FCFA</td><td class="n">10 000 000 FCFA</td></tr>
+</tbody>
+</table>
+<p>Selon la même source, le commerce est fermé si l'amende n'est pas payée sous 72 heures, et la déconnexion frauduleuse du dispositif relève de sanctions pénales.</p>
+
+<h2 id="questions">Questions fréquentes</h2>
+<h3>Faut-il une FNE pour une petite vente ?</h3>
+<p>Les textes ne disent pas tout à fait la même chose. L'arrêté prévoit un seuil de 5 000 FCFA pour les entreprises au forfait, hors ventes entre professionnels. La DGI indique pourtant, dans ses questions fréquentes, que le reçu est obligatoire quel que soit le montant pour le RME et la TEE. Son sticker étant gratuit jusqu'à 5 000 FCFA, le plus prudent est de toujours l'émettre.</p>
+<h3>Comment facturer un client à l'étranger ?</h3>
+<p>Choisissez le type de facturation « B2F » sur la plateforme. L'identifiant fiscal du client étranger n'est pas demandé.</p>
+<h3>Une microentreprise peut-elle facturer la TVA ?</h3>
+<p>Non. D'après un communiqué de la DGI de septembre 2026 cité par LookupTax, seules les entreprises au réel (RNI et RSI) peuvent facturer la TVA.</p>
 
 <h2 id="yanga">Avec Yanga Facturation</h2>
 <p>Soyons clairs : <b>Yanga Facturation n'est pas encore relié à la plateforme FNE</b> et n'émet pas de FNE. Vos factures doivent donc être émises sur la plateforme de la DGI ou par un logiciel agréé.</p>
-<p>Yanga Facturation reste utile en Côte d'Ivoire pour tout le reste : devis et commandes, fichier clients avec leur NCC, stock et achats, suivi des paiements par Orange Money, MTN MoMo, Moov Money et Wave, relances et comptabilité SYSCOHADA.</p>
+<p>Yanga Facturation reste utile en Côte d'Ivoire pour tout le reste : devis et commandes, fichier clients avec leur NCC, stock et achats, suivi des paiements par Orange Money, MTN MoMo, Moov Money et Wave, relances et comptabilité SYSCOHADA. Voyez la page <a href="/logiciel-facturation-cote-divoire/">Yanga Facturation en Côte d'Ivoire</a> et notre guide pour <a href="/guides/encaisser-paiements-mobile-money/">encaisser par mobile money</a>.</p>
+
+<h2 id="verifier">Ce qu'il reste à vérifier</h2>
+<div class="encart"><p>L'inscription, les voies d'émission, les prix des stickers et les dispenses viennent du portail FNE de la DGI. Le texte de l'arrêté a été lu sur un site juridique ivoirien. Les amendes viennent d'un site spécialisé qui cite le Livre de procédures fiscales. La dispense des transporteurs aurait été élargie en janvier 2026, ce que la liste de la DGI ne reflète pas encore : si vous êtes dans ce cas, interrogez la DGI.</p></div>
 """,
-    sources=[("Koaci, 29 janvier 2026 : note de la DGI sur la fin des factures normalisées physiques",
+    sources=[("DGI, portail FNE : questions fréquentes", "https://www.fne.dgi.gouv.ci/faq.php"),
+             ("DGI, portail FNE : processus d'inscription", "https://www.fne.dgi.gouv.ci/inscriptions.php"),
+             ("DGI, portail FNE : signature électronique et prix des stickers", "https://www.fne.dgi.gouv.ci/infos.php"),
+             ("DGI, portail FNE : liste des opérations dispensées", "https://www.fne.dgi.gouv.ci/entreprises.php"),
+             ("Arrêté n° 0337 du 9 mai 2025 sur la facturation normalisée électronique (texte repris par Loidici)",
+              "https://loidici.biz/?p=74608"),
+             ("Koaci, 26 août 2026 : opération de contrôle de la FNE à partir du 1er septembre",
+              "https://www.koaci.com/index.php/article/2026/08/26/cote-divoire/economie/cote-divoire-operation-de-controle-de-la-facturation-normalisee-electronique-a-partir-du-1er-septembre-voici-les-entreprises-visees_199883.html"),
+             ("Koaci, 29 janvier 2026 : note de la DGI sur la fin des factures normalisées physiques",
               "https://www.koaci.com/article/2026/01/29/cote-divoire/economie/cote-divoire-contribuables-assujettis-a-la-taxe-detat-de-lentreprenant-la-date-limite-dutilisation-des-factures-normalisees-physiques-fixee-au-13-fevrier_193942.html"),
-             ("LookupTax : la FNE en Côte d'Ivoire, échéances et règles de l'API (en anglais)",
-              "https://www.lookuptax.com/docs/einvoicing/fne-einvoicing-cote-divoire"),
-             ("Direction générale des impôts de Côte d'Ivoire", "https://www.dgi.gouv.ci")],
+             ("LookupTax : la FNE en Côte d'Ivoire, échéances, amendes et règles de l'API (en anglais)",
+              "https://www.lookuptax.com/docs/einvoicing/fne-einvoicing-cote-divoire")],
 )
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1208,7 +1300,7 @@ def page_guide(g, c, operateurs_html):
         titre += " | Yanga Facturation"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "@id": url + "#article", "headline": g["titre"], "description": g["desc"],
-         "inLanguage": "fr", "datePublished": PUBLIE, "dateModified": PUBLIE, "mainEntityOfPage": url,
+         "inLanguage": "fr", "datePublished": PUBLIE, "dateModified": g.get("maj", PUBLIE), "mainEntityOfPage": url,
          "image": f"{SITE}img/{g['photo'][0]}.webp",
          "author": {"@id": SITE + "#org"}, "publisher": {"@id": SITE + "#org"}},
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -1217,6 +1309,7 @@ def page_guide(g, c, operateurs_html):
             {"@type": "ListItem", "position": 3, "name": g["court"], "item": url}]},
     ]}
     p, alt = g["photo"]
+    maj = f" · Mis à jour le {g['maj_txt']}" if g.get("maj") else ""
     sommaire = "".join(f'<li><a href="#{a}">{esc(t)}</a></li>' for a, t in g["sommaire"])
     corps = g["corps"].replace("{operateurs}", operateurs_html)
     sources = "".join(f'<li><a href="{u}" rel="noopener">{esc(t)}</a></li>' for t, u in g["sources"])
@@ -1233,7 +1326,7 @@ def page_guide(g, c, operateurs_html):
       <p class="chip"><i></i>{esc(g['cat'])}</p>
       <h1>{esc(g['titre'])}</h1>
       <p class="lead">{esc(g['lead'])}</p>
-      <p class="g-meta">Publié le {PUBLIE_TXT} · {g['minutes']} min de lecture · par l'équipe Yanga Facturation</p>
+      <p class="g-meta">Publié le {PUBLIE_TXT}{maj} · {g['minutes']} min de lecture · par l'équipe Yanga Facturation</p>
     </div>
     <div class="ph-visu">
       <figure><img decoding="async" fetchpriority="high" src="/img/{p}.webp" srcset="/img/{p}-640.webp 640w, /img/{p}.webp 1000w" sizes="(max-width: 900px) 100vw, 40vw" alt="{esc(alt)}"></figure>
@@ -1246,7 +1339,7 @@ def page_guide(g, c, operateurs_html):
     <article class="prose">
       <nav class="sommaire" aria-labelledby="som-t"><h2 id="som-t">Sommaire</h2><ol>{sommaire}</ol></nav>
       {corps}
-      {AVERTISSEMENT.format(date=PUBLIE_TXT)}
+      {AVERTISSEMENT.format(date=g.get('maj_txt', PUBLIE_TXT))}
       <h2 id="sources">Sources</h2>
       <ul>{sources}</ul>
     </article>
