@@ -22,6 +22,8 @@ Sources des faits, à reprendre si un texte change :
   fen.finances.gouv.td vérifié (page de connexion).
 - Gabon : Deloitte Société d'Avocats (09/04/2026), Gabon Daily News, Direct Infos Gabon, Gabonmediatime (LFR 2026).
 - Congo : portail officiel sfec.gouv.cg (accueil, réglementation, FAQ, actualités).
+- Sénégal (lu le 25/12/2026) : CGI annoté de la DGID, janvier 2025 (art. 134-138, 369, 376, 447, 448, 667) ; arrêté
+  d'application de la facture électronique (art. 447 II-5) introuvable au 25/12/2026, à surveiller.
 - Opérateurs de mobile money : ../invoices, src/billing/rules.ts (MOBILE_MONEY_COUNTRIES, liste indicative).
 """
 import html
@@ -1229,7 +1231,152 @@ GUIDE_CONGO = dict(
              ("SFEC, actualités", "https://sfec.gouv.cg/actualites")],
 )
 
-GUIDES = [GUIDE_MENTIONS, GUIDE_FNE, GUIDE_BENIN, GUIDE_MALI, GUIDE_NIGER, GUIDE_GW, GUIDE_TCHAD, GUIDE_GABON, GUIDE_CONGO, GUIDE_FEC_BF, GUIDE_TOGO, GUIDE_SYSCOHADA, GUIDE_MOMO]
+GUIDE_SENEGAL = dict(
+    slug="mentions-obligatoires-facture-senegal",
+    publie="2026-12-25", publie_txt="25 décembre 2026",
+    titre_court="Facture au Sénégal : mentions, TVA, facture électronique",
+    titre="Facture au Sénégal : mentions obligatoires, TVA et facture électronique",
+    court="Facturer au Sénégal",
+    cat="Sénégal · Facturation",
+    desc=("Facture au Sénégal : NINEA, numérotation, TVA à 18 %, règles de la CGU (article 447 du CGI) et où en est la "
+          "facture électronique obligatoire."),
+    lead=("NINEA, numérotation continue, TVA à 18 % ou pas de TVA du tout : voici ce que le Code général des impôts "
+          "exige sur une facture sénégalaise, et où en est la facture électronique."),
+    photo=("restaurant", "Restaurateur en boubou devant son buffet"),
+    minutes=7,
+    cta=("Vos factures sénégalaises, depuis votre téléphone",
+         "NINEA et RCCM sur vos factures, numérotation continue, TVA ligne par ligne et suivi des paiements Orange "
+         "Money, Wave et Free Money."),
+    sommaire=[("essentiel", "L'essentiel"), ("liste", "Les mentions obligatoires"),
+              ("tva", "TVA : 18 %, 10 % ou exonération"), ("cgu", "À la CGU, pas de TVA sur la facture"),
+              ("exemple", "Exemple de facture"), ("corriger", "Corriger une facture"),
+              ("client", "Pourquoi vos clients y tiennent"), ("electronique", "La facture électronique : où en est-on ?"),
+              ("sanctions", "Les amendes"), ("yanga", "Avec Yanga Facturation"), ("verifier", "Ce qu'il reste à vérifier")],
+    corps="""
+<h2 id="essentiel">L'essentiel</h2>
+<ul>
+<li>Les mentions sont fixées par l'<b>article 447 du Code général des impôts</b> (CGI).</li>
+<li>Votre <b>NINEA</b> et un <b>numéro unique</b>, dans une suite continue, sont obligatoires.</li>
+<li>Une entreprise à la <b>contribution globale unique</b> (CGU) ne doit pas faire apparaître de TVA.</li>
+<li>La <b>facture électronique</b> est inscrite dans la loi depuis janvier 2025, mais nous n'avons pas trouvé son arrêté d'application au 25 décembre 2026.</li>
+</ul>
+
+<h2 id="liste">Les mentions obligatoires</h2>
+<p>Selon l'article 447, votre facture doit faire apparaître distinctement :</p>
+<table>
+<thead><tr><th>#</th><th>Mention</th><th>En pratique</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Votre nom et votre adresse exacts, avec votre NINEA</td><td>Le nom de l'entreprise tel qu'il est enregistré, et non le seul nom commercial.</td></tr>
+<tr><td>2</td><td>Un numéro unique, dans une suite chronologique et continue</td><td>Par exemple FA-2026-0142, puis FA-2026-0143, sans trou ni doublon.</td></tr>
+<tr><td>3</td><td>Les taxes sur le chiffre d'affaires, avec leur taux</td><td>Par exemple TVA 18 % et son montant en FCFA.</td></tr>
+<tr><td>4</td><td>La taxe spécifique, avec son taux</td><td>Seulement si votre produit y est soumis.</td></tr>
+<tr><td>5</td><td>Le prix toutes taxes comprises</td><td>Le total TTC dû par le client.</td></tr>
+<tr><td>6</td><td>La référence de l'article du CGI, en cas d'exonération ou de régime particulier</td><td>Exonération, TVA pour compte ou régime de la marge.</td></tr>
+</tbody>
+</table>
+<p>Cette liste est courte, mais ne vous y limitez pas. Ajoutez toujours <b>la date, le nom et l'adresse du client, le détail des produits ou services, les quantités et les prix hors taxe</b>. Sans eux, la facture prouve mal la vente, et votre client aura du mal à justifier son achat.</p>
+<p>La facture doit être émise au plus tard au moment de la livraison ou de la prestation.</p>
+
+<h2 id="tva">TVA : 18 %, 10 % ou exonération</h2>
+<ul>
+<li><b>18 %</b> : le taux normal (article 369 du CGI).</li>
+<li><b>10 %</b> : le taux réduit, réservé aux prestations des établissements d'hébergement touristique agréés.</li>
+<li><b>Exonération</b> : indiquez sur la facture l'article du CGI qui la prévoit.</li>
+</ul>
+<table>
+<thead><tr><th>Exemple au taux normal</th><th class="n">Montant</th></tr></thead>
+<tbody>
+<tr><td>Prix hors taxe</td><td class="n">100 000 FCFA</td></tr>
+<tr><td>TVA 18 %</td><td class="n">18 000 FCFA</td></tr>
+<tr><td><b>Total TTC</b></td><td class="n"><b>118 000 FCFA</b></td></tr>
+</tbody>
+</table>
+
+<h2 id="cgu">À la CGU, pas de TVA sur la facture</h2>
+<p>La contribution globale unique concerne les <b>personnes physiques</b> qui vendent des biens ou des services et dont le chiffre d'affaires annuel ne dépasse pas <b>50 millions de FCFA</b>, taxes comprises. Certaines activités en sont exclues, comme les professions relevant des bénéfices non commerciaux.</p>
+<p>Si vous êtes à la CGU, l'article 448 est clair :</p>
+<ul>
+<li>votre facture porte les mêmes mentions obligatoires ;</li>
+<li>vous <b>n'avez pas le droit d'y indiquer un montant de TVA</b>, sous peine de sanctions ;</li>
+<li>vos prix sont établis toutes taxes comprises.</li>
+</ul>
+<p>Votre client professionnel ne pourra pas déduire de TVA sur vos factures : seules celles des entreprises au régime réel ouvrent ce droit. S'il vous le demande, parlez avec votre comptable d'une option pour le réel. Elle se notifie au plus tard le 31 janvier et elle est irrévocable.</p>
+
+<h2 id="exemple">Exemple de facture</h2>
+<p>Voici la facture d'une entreprise au régime réel. Les numéros renvoient au tableau des mentions. Entreprises, identifiants et montants sont fictifs.</p>
+<div class="facture" role="img" aria-label="Exemple de facture sénégalaise avec ses mentions obligatoires numérotées">
+  <div class="fh">
+    <div><span class="num">1</span><b>Teranga Traiteur SARL</b><br>Avenue Lamine Guèye, Dakar<br>RCCM SN-DKR-2021-B-1234<br>NINEA 001234567 2G3</div>
+    <div><span class="num">2</span><b>Facture FA-2026-0142</b><br>Date : 25/12/2026</div>
+  </div>
+  <p style="margin-top:12px"><b>Client :</b> Imprimerie du Fleuve SARL, rue Khalifa Ababacar Sy, Saint-Louis</p>
+  <table>
+    <thead><tr><th>Désignation</th><th class="n">Qté</th><th class="n">PU HT</th><th class="n">Total HT</th><th><span class="num">3</span>TVA</th></tr></thead>
+    <tbody>
+      <tr><td>Plateau repas, déjeuner</td><td class="n">40</td><td class="n">5 000</td><td class="n">200 000</td><td>18 %</td></tr>
+      <tr><td>Service en salle, demi-journée</td><td class="n">2</td><td class="n">50 000</td><td class="n">100 000</td><td>18 %</td></tr>
+      <tr class="tot"><td colspan="3">Total HT</td><td class="n">300 000</td><td></td></tr>
+      <tr class="tot"><td colspan="3"><span class="num">3</span>TVA 18 %</td><td class="n">54 000</td><td></td></tr>
+      <tr class="tot"><td colspan="3"><span class="num">5</span>Total TTC dû (FCFA)</td><td class="n">354 000</td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="corriger">Corriger une facture</h2>
+<p>Un document qui modifie une facture, comme un avoir, est traité comme une facture. Il doit <b>citer clairement la facture d'origine</b> et porter toutes les mentions obligatoires. Ne supprimez donc pas une facture déjà envoyée et ne réutilisez pas son numéro : la suite ne serait plus continue.</p>
+
+<h2 id="client">Pourquoi vos clients y tiennent</h2>
+<p>Votre client ne peut déduire la TVA que si votre facture porte <b>toutes les mentions de l'article 447</b> et vient d'une entreprise au réel (article 376). La loi lui demande d'ailleurs de vérifier les factures qu'il reçoit : une facture incomplète risque de vous revenir, et votre paiement d'attendre.</p>
+<p>Faites de même pour vos achats : contrôlez le NINEA et la TVA de vos fournisseurs avant de payer.</p>
+
+<h2 id="electronique">La facture électronique : où en est-on ?</h2>
+<p>La <b>loi n° 2025-02 du 6 janvier 2025</b> (loi de finances pour 2025) a ajouté la facturation électronique à l'article 447. Le principe est posé :</p>
+<ul>
+<li>les assujettis doivent émettre, transmettre et recevoir leurs factures sous forme électronique ;</li>
+<li>les factures passent par un <b>portail public</b> ou une autre plateforme mise en place par l'administration ; des machines électroniques de facturation peuvent aussi être autorisées ;</li>
+<li>les données sont transmises à l'administration.</li>
+</ul>
+<p>Mais la loi renvoie les conditions d'application à un <b>arrêté du ministre des Finances</b>. Au 25 décembre 2026, nous n'avons trouvé ni cet arrêté, ni date de démarrage officielle, ni procédure d'agrément des logiciels. Méfiez-vous donc des calendriers précis et des logiciels présentés comme « agréés DGID » : demandez le texte officiel.</p>
+<p><b>Ne confondez pas avec SENTAX.</b> Cette plateforme de la Direction générale des impôts et des domaines (DGID), ouverte aux grandes entreprises en septembre 2026 puis à d'autres contribuables en octobre, sert à déclarer et à payer l'impôt, pas à certifier les factures.</p>
+<p>Certains grands clients ont aussi leurs propres règles : la Senelec a annoncé à ses fournisseurs que leurs factures devraient être saisies sur sa plateforme à partir du 31 juillet 2026.</p>
+<p>En attendant l'arrêté, préparez-vous simplement : numérotation continue, NINEA à jour, fichier clients propre et factures archivées.</p>
+
+<h2 id="sanctions">Les amendes</h2>
+<table>
+<thead><tr><th>Manquement</th><th>Sanction (article 667)</th></tr></thead>
+<tbody>
+<tr><td>Obligation du CGI non respectée, sans amende spécifique</td><td>200 000 FCFA, ou 500 000 FCFA en cas de procès-verbal</td></tr>
+<tr><td>Facture électronique non émise, non transmise ou non reçue</td><td>25 % de la TVA, dans la limite de 5 000 000 FCFA par facture</td></tr>
+</tbody>
+</table>
+<p>De plus, une TVA facturée sans vente réelle reste due par celui qui l'a mentionnée, et son client ne peut pas la déduire.</p>
+
+<h2 id="yanga">Avec Yanga Facturation</h2>
+<ul>
+<li>Votre NINEA et votre RCCM sont repris sur vos factures.</li>
+<li>Les factures sont numérotées dans l'ordre, sans trou, et ne se modifient plus une fois validées : une correction passe par un avoir.</li>
+<li>Vous créez vos taux de TVA, dont le taux de 18 %, et les appliquez ligne par ligne. À la CGU, n'en activez aucun.</li>
+<li>Vous suivez les paiements reçus par Orange Money, Wave et Free Money, et votre abonnement se règle aussi par mobile money.</li>
+<li>La facture part en PDF par WhatsApp ou par e-mail.</li>
+</ul>
+<p>Yanga Facturation n'est relié à aucun portail de la DGID : à notre connaissance, celui de la facture électronique n'est pas encore ouvert. Voyez aussi la page <a href="/logiciel-facturation-senegal/">Yanga Facturation au Sénégal</a> et notre guide pour <a href="/guides/encaisser-paiements-mobile-money/">encaisser par mobile money</a>.</p>
+
+<h2 id="verifier">Ce qu'il reste à vérifier</h2>
+<div class="encart"><p>Les règles de ce guide viennent du Code général des impôts publié par la DGID, dans son édition de janvier 2025. Une loi de finances plus récente a pu modifier un taux, un seuil ou une amende. L'absence d'arrêté sur la facture électronique est un constat de nos recherches, pas une confirmation de la DGID : vérifiez auprès d'elle ou de votre conseil.</p></div>
+""",
+    sources=[("DGID, Code général des impôts du Sénégal, édition de janvier 2025 (articles 134 à 138, 369, 376, 447, 448 et 667)",
+              "https://www.dgid.sn/storage/docs/CGI-2025.pdf"),
+             ("Loi n° 2025-02 du 6 janvier 2025 portant loi de finances pour l'année 2025 (Juridoc)",
+              "https://juridoc.sn/en/document/loi-de-finances-pour-l-annee-2025-loi-n--2025-02-du-06-janvier-2025-portant-loi-de-finances-pour-l-annee-2025/86748"),
+             ("DGID, site officiel : ouverture de la plateforme SENTAX", "https://www.dgid.sn/"),
+             ("LookupTax, novembre 2026 : la facture électronique au Sénégal, sans arrêté d'application publié (en anglais)",
+              "https://lookuptax.com/tax-changes/senegal/einvoicing-mandate-2025"),
+             ("Financial Afrik, 25 juin 2026 : la Senelec impose l'e-facturation à ses fournisseurs",
+              "https://www.financialafrik.com/2026/06/25/senegal-la-senelec-impose-le-facturation-a-ses-fournisseurs/")],
+)
+
+# ---------------------------------------------------------------------------------------------------------------
+GUIDES = [GUIDE_MENTIONS, GUIDE_FNE, GUIDE_SENEGAL, GUIDE_BENIN, GUIDE_MALI, GUIDE_NIGER, GUIDE_GW, GUIDE_TCHAD, GUIDE_GABON, GUIDE_CONGO, GUIDE_FEC_BF, GUIDE_TOGO, GUIDE_SYSCOHADA, GUIDE_MOMO]
 
 
 def _head(c, url, titre, desc, ld, og_type="article"):
@@ -1310,7 +1457,8 @@ def page_guide(g, c, operateurs_html):
         titre += " | Yanga Facturation"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "@id": url + "#article", "headline": g["titre"], "description": g["desc"],
-         "inLanguage": "fr", "datePublished": PUBLIE, "dateModified": g.get("maj", PUBLIE), "mainEntityOfPage": url,
+         "inLanguage": "fr", "datePublished": g.get("publie", PUBLIE),
+         "dateModified": g.get("maj", g.get("publie", PUBLIE)), "mainEntityOfPage": url,
          "image": f"{SITE}img/{g['photo'][0]}.webp",
          "author": {"@id": SITE + "#org"}, "publisher": {"@id": SITE + "#org"}},
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -1336,7 +1484,7 @@ def page_guide(g, c, operateurs_html):
       <p class="chip"><i></i>{esc(g['cat'])}</p>
       <h1>{esc(g['titre'])}</h1>
       <p class="lead">{esc(g['lead'])}</p>
-      <p class="g-meta">Publié le {PUBLIE_TXT}{maj} · {g['minutes']} min de lecture · par l'équipe Yanga Facturation</p>
+      <p class="g-meta">Publié le {g.get('publie_txt', PUBLIE_TXT)}{maj} · {g['minutes']} min de lecture · par l'équipe Yanga Facturation</p>
     </div>
     <div class="ph-visu">
       <figure><img decoding="async" fetchpriority="high" src="/img/{p}.webp" srcset="/img/{p}-640.webp 640w, /img/{p}.webp 1000w" sizes="(max-width: 900px) 100vw, 40vw" alt="{esc(alt)}"></figure>
@@ -1349,7 +1497,7 @@ def page_guide(g, c, operateurs_html):
     <article class="prose">
       <nav class="sommaire" aria-labelledby="som-t"><h2 id="som-t">Sommaire</h2><ol>{sommaire}</ol></nav>
       {corps}
-      {AVERTISSEMENT.format(date=g.get('maj_txt', PUBLIE_TXT))}
+      {AVERTISSEMENT.format(date=g.get('maj_txt', g.get('publie_txt', PUBLIE_TXT)))}
       <h2 id="sources">Sources</h2>
       <ul>{sources}</ul>
     </article>

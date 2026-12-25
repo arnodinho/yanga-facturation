@@ -304,6 +304,13 @@ NORMALISEE = {
         encart=("Au Congo, les factures doivent être émises sous forme électronique certifiée par le SFEC de la DGID "
                 "depuis le 1er août 2026 (sur le portail sfec.gouv.cg). Yanga Facturation n'est pas encore relié au "
                 "SFEC : ses factures ne remplacent pas la facture électronique certifiée.")),
+    # Sénégal : facture électronique votée (CGI art. 447 II), arrêté d'application introuvable au 25/12/2026.
+    "senegal": dict(
+        guide="GUIDE_SENEGAL", veille=True,
+        faq=("La facture électronique est inscrite dans la loi depuis janvier 2025, mais nous n'avons pas trouvé son arrêté "
+             "d'application au 25 décembre 2026 : en attendant, une facture conforme à l'article 447 du Code général "
+             "des impôts reste la règle. Une entreprise à la contribution globale unique (CGU) n'y mentionne pas de TVA."),
+        lien="Facturer au Sénégal"),
     "cameroun": dict(
         veille=True,
         faq=("La facture électronique votée par la loi de finances 2026 n'entrera en application qu'avec l'arrêté du "
