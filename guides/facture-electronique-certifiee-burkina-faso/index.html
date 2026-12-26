@@ -77,7 +77,21 @@ p{margin:0}
 .menu span{font-size:14px;color:#4a5375}
 .top .btn{min-height:44px;padding:0 18px}
 @media(max-width:940px){.links{gap:0;margin-left:0}.links>a,.dd button{padding-inline:7px}}
-@media(max-width:830px){.links{display:none}}
+.burger{display:none;width:44px;height:44px;place-items:center;border:0;border-radius:12px;background:#ffffff14;color:#fff;cursor:pointer;padding:0}
+.burger .x,.burger[aria-expanded=true] .b{display:none}
+.burger[aria-expanded=true] .x{display:block}
+.links .cta-m{display:none}
+@media(max-width:830px){
+.burger{display:grid;order:3}.top .wrap{gap:12px}
+.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#0f1b4c;border-top:1px solid #ffffff1f;padding:12px max(5vw,16px) 20px;max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);overflow-y:auto;box-shadow:0 30px 50px -20px #000c}
+.burger[aria-expanded=true]+.links{display:flex}
+.links>a,.dd button{padding:12px;min-height:48px;font-size:17px;width:100%}
+.dd button{justify-content:space-between}
+.menu{position:static;width:auto;background:none;box-shadow:none;padding:4px 0 8px 12px}
+.links .menu a{color:#fff}.links .menu a:hover{background:#ffffff14;color:#fff}
+.menu span{color:#aab8ea}
+}
+@media(max-width:480px){.top .right{display:none}.burger{margin-left:auto}.links .cta-m{display:flex;margin-top:12px;color:#0f1b4c;font-weight:700}.links .cta-m:hover{background:var(--og);color:#0f1b4c}}
 
 /* Héros */
 .hero{background:var(--wax),radial-gradient(900px 500px at 100% 0%,#19b2ec44,transparent 60%),var(--night);color:#fff;overflow:hidden}
@@ -427,7 +441,8 @@ footer .logo{color:#fff;margin-bottom:12px}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/"><img decoding="async" src="/icon.svg" alt="" width="34" height="34"><span><b>Yanga |</b> Facturation</span></a>
-    <nav class="links" aria-label="Sections">
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="b" d="M3 6h16M3 11h16M3 16h16"/><path class="x" d="M5 5l12 12M17 5L5 17"/></svg></button>
+    <nav class="links" id="nav" aria-label="Sections">
       <div class="dd">
         <button type="button" id="dd-prod" aria-expanded="false" aria-controls="dd-menu">Produit<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="menu" id="dd-menu">
@@ -442,6 +457,7 @@ footer .logo{color:#fff;margin-bottom:12px}
       <a href="/#tarifs">Tarifs</a>
       <a href="/guides/">Guides</a>
       <a href="/contact/">Contact</a>
+      <a class="btn pri cta-m" href="https://app.yanga-facturation.com/inscription">Essai gratuit</a>
     </nav>
     <div class="right">
       <a class="btn pri" href="https://app.yanga-facturation.com/inscription">Essai gratuit</a>
@@ -567,6 +583,12 @@ ddb.addEventListener('click',e=>{e.stopPropagation();ddSet(ddb.getAttribute('ari
 document.getElementById('dd-menu').addEventListener('click',()=>ddSet(false));
 document.addEventListener('click',()=>ddSet(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){ddSet(false)}});
+/* Bouton de menu (petits écrans) : se ferme après un choix, un appui à côté ou Échap */
+const bur=document.getElementById('burger'),nav=document.getElementById('nav');
+const navSet=o=>{bur.setAttribute('aria-expanded',o);if(!o)ddSet(false)};
+bur.addEventListener('click',()=>navSet(bur.getAttribute('aria-expanded')!=='true'));
+document.addEventListener('click',e=>{if(!bur.contains(e.target)&&(!nav.contains(e.target)||e.target.closest('a')))navSet(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bur.getAttribute('aria-expanded')==='true'){navSet(false);bur.focus()}});
 
 }
 </script>
