@@ -581,7 +581,7 @@ footer .logo{color:#fff;margin-bottom:12px}
 
 <section class="band" id="faq">
   <div class="wrap faq">
-    <div><h2>Questions fréquentes</h2><p class="lead" style="margin-top:14px">Une autre question ? Écrivez-nous : contact@yanga-facturation.com</p></div>
+    <div><h2>Questions fréquentes</h2><p class="lead" style="margin-top:14px">Une autre question ? <a href="/contact/">Écrivez-nous</a>.</p></div>
     <div>
       <details open><summary>Comment fonctionne l'essai gratuit ?</summary><p>Chaque nouveau compte démarre en formule Essentiel pendant deux mois, sans carte bancaire. Ensuite, vous passez automatiquement en Starter, gratuit, sauf si vous choisissez une formule payante. Aucune donnée n'est perdue.</p></details>
       <details><summary>Puis-je payer mon abonnement par mobile money ?</summary><p>Oui, au Cameroun, au Gabon, au Congo, en Côte d'Ivoire, au Sénégal et au Bénin, avec MTN MoMo, Orange Money, Airtel Money, Moov Money, Wave ou Free Money selon le pays. Dans les autres pays de l'UEMOA et de la CEMAC, l'abonnement se règle par carte bancaire (Visa, Mastercard).</p></details>
@@ -614,7 +614,7 @@ footer .logo{color:#fff;margin-bottom:12px}
     </div>
     <div><h4>Produit</h4><ul><li><a href="#metiers">Pour qui</a></li><li><a href="#pays">Pays</a></li><li><a href="#fonctions">Fonctionnalités</a></li><li><a href="#stock">Achats et stock</a></li><li><a href="#application">Application mobile</a></li><li><a href="#tarifs">Tarifs</a></li><li><a href="#comptable">Experts-comptables</a></li></ul></div>
     <div><h4>Pays</h4><ul><li><a href="/logiciel-facturation-cameroun/">Cameroun</a></li><li><a href="/logiciel-facturation-cote-divoire/">Côte d'Ivoire</a></li><li><a href="/logiciel-facturation-senegal/">Sénégal</a></li><li><a href="/logiciel-facturation-benin/">Bénin</a></li><li><a href="/logiciel-facturation-togo/">Togo</a></li><li><a href="/logiciel-facturation-gabon/">Gabon</a></li><li><a href="/logiciel-facturation-mali/">Mali</a></li><li><a href="/logiciel-facturation-niger/">Niger</a></li><li><a href="/logiciel-facturation-burkina-faso/">Burkina Faso</a></li><li><a href="/logiciel-facturation-congo/">Congo</a></li><li><a href="/logiciel-facturation-tchad/">Tchad</a></li><li><a href="/logiciel-facturation-centrafrique/">Centrafrique</a></li><li><a href="/logiciel-facturation-guinee-equatoriale/">Guinée équatoriale</a></li><li><a href="/logiciel-facturation-guinee-bissau/">Guinée-Bissau</a></li></ul></div>
-    <div><h4>Aide</h4><ul><li><a href="/a-propos/">À propos</a></li><li><a href="/guides/">Guides</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="https://app.yanga-facturation.com/connexion">Se connecter</a></li><li>contact@yanga-facturation.com</li></ul></div>
+    <div><h4>Aide</h4><ul><li><a href="/a-propos/">À propos</a></li><li><a href="/guides/">Guides</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="https://app.yanga-facturation.com/connexion">Se connecter</a></li><li><a href="/contact/">Nous contacter</a></li><li>contact@yanga-facturation.com</li></ul></div>
     <div><h4>Légal</h4><ul><li><a href="https://app.yanga-facturation.com/mentions-legales">Mentions légales</a></li><li><a href="https://app.yanga-facturation.com/confidentialite">Confidentialité</a></li><li><a href="https://app.yanga-facturation.com/cgv">Conditions de vente</a></li></ul></div>
   </div>
   <div class="wrap legal"><span>© 2026 Yanga | Facturation</span><span>Noms de clients et montants des aperçus donnés à titre d'exemple. Photos : Pexels.</span></div>
@@ -664,7 +664,7 @@ function render(){
   if(p.q){price='Sur devis';sub='Nous contacter'}
   else if(!p.v){price='Gratuit';sub='Pour toujours'}
   else{price=F(y?p.v*10/12:p.v)+'<small> / mois</small>';sub=y?'Soit '+F(p.v*10)+' par an':'Sans engagement'}
-  const href=p.q?'mailto:contact@yanga-facturation.com?subject=Formule%20Business':'https://app.yanga-facturation.com/inscription';
+  const href=p.q?'/contact/?objet=devis':'https://app.yanga-facturation.com/inscription';
   return '<article class="plan'+(p.hot?' hot':'')+'"><div class="top-p"><h3>'+p.n+'</h3>'+(p.hot?'<span class="badge">Recommandé</span>':'')+'</div><p class="d">'+p.d+'</p><div class="price">'+price+'</div><p class="sub">'+sub+'</p><a class="btn '+(p.hot?'pri':'blue')+'" href="'+href+'">'+(p.q?'Demander un devis':p.v?'Essayer '+p.n:'Commencer')+'</a><ul>'+p.f.map(f=>'<li>'+f+'</li>').join('')+'</ul></article>';
  }).join('');
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Génère les pages pays (logiciel-facturation-<pays>/index.html), les guides (guides/, contenu dans
-outils/guides.py), la page À propos, 404.html et sitemap.xml.
+outils/guides.py), les pages À propos et Contact, 404.html et sitemap.xml.
 
 Le style, l'en-tête et le pied de page sont repris de index.html : relancer ce script
 après toute modification de ces parties de la page d'accueil.
@@ -135,6 +135,34 @@ CSS_APROPOS = """
 .ap-dl dt{color:var(--muted)}
 .ap-dl dd{margin:0;font-weight:600}
 @media(max-width:800px){.ap-2{grid-template-columns:minmax(0,1fr);gap:24px}.ap-dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+"""
+
+CSS_CONTACT = """
+.ct{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;align-items:start}
+.ct-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ct-f .full{grid-column:1/-1}
+.ct-f label{display:block;font-weight:700;margin-bottom:6px}
+.ct-f label small{font-weight:500;color:var(--muted);font-size:14px}
+.ct-f input,.ct-f select,.ct-f textarea{width:100%;min-height:50px;padding:12px 16px;border:1px solid var(--muted);border-radius:14px;background:var(--card);color:var(--ink);font:inherit}
+.ct-f textarea{min-height:180px;resize:vertical;display:block}
+.ct-f :is(input,select,textarea):focus-visible{outline:3px solid var(--cyan);outline-offset:1px}
+.ct-f [aria-invalid=true]{border:2px solid #d3372f}
+.ct-f .err{color:#c22b23;font-size:14px;font-weight:600;margin-top:6px}
+:root[data-theme=dark] .ct-f .err{color:#ff9d96}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ct-f .err{color:#ff9d96}}
+.ct-f :is(input,select,textarea){scroll-margin-top:120px}
+.ct-f .btn{font-family:inherit}
+.ct-f .btn[disabled]{opacity:.6;cursor:progress}
+.ct-f .rgpd{color:var(--muted);font-size:14px}
+.ct-piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ct-msg{border-radius:14px;padding:16px 20px;font-weight:600}
+.ct-msg:focus{outline:none}
+.ct-msg.ok{background:#e3f4ea;color:#14593a}
+.ct-msg.ko{background:#fdeae8;color:#8c1d17}
+.ct-a{display:grid;gap:14px}
+.ct-a a{overflow-wrap:anywhere}
+@media(max-width:900px){.ct{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media(max-width:560px){.ct-f{grid-template-columns:minmax(0,1fr)}}
 """
 
 CSS_PAGE = """
@@ -535,7 +563,7 @@ def page(p, style, entete, pied, script):
 
 <section class="band" id="faq" style="background:var(--soft)">
   <div class="wrap faq">
-    <div><h2>Questions fréquentes</h2><p class="lead" style="margin-top:14px">Une autre question ? Écrivez-nous : contact@yanga-facturation.com</p></div>
+    <div><h2>Questions fréquentes</h2><p class="lead" style="margin-top:14px">Une autre question ? <a href="/contact/">Écrivez-nous</a>.</p></div>
     <div>
 {chr(10).join(f'      <details{" open" if i == 0 else ""}><summary>{esc(q)}</summary><p>{esc(r)}</p></details>' for i, (q, r) in enumerate(faq))}
     </div>
@@ -764,7 +792,7 @@ def page_apropos(style, entete, pied, script):
     <h2>Une question ? Écrivez-nous.</h2>
     <p class="lead">{e['contact']} · Démonstration, formule Business ou simple question : nous vous répondons.</p>
     <div class="cta">
-      <a class="btn pri" href="mailto:{e['contact']}">Nous écrire</a>
+      <a class="btn pri" href="/contact/">Nous écrire</a>
       <a class="btn sec" href="{APP}/inscription">Créer mon compte</a>
     </div>
   </div>
@@ -775,6 +803,162 @@ def page_apropos(style, entete, pied, script):
 
 <script>
 {script}
+</script>
+</body>
+</html>
+"""
+
+
+# Formulaire de contact : envoyé par l'API de l'application (../invoices, src/api/routes/site-contact.ts)
+SCRIPT_CONTACT = r"""
+{
+const f=document.getElementById('ct-form'),bilan=document.getElementById('ct-bilan'),btn=f.querySelector('button[type=submit]');
+const messages={
+ name:()=>'Indiquez votre nom.',
+ email:c=>c.value.trim()?'Cette adresse e-mail est incomplète ou mal écrite.':'Indiquez votre adresse e-mail.',
+ message:()=>'Écrivez votre message.'
+};
+const objets={devis:'quote',demo:'demo',question:'question',support:'support',partenariat:'partnership'};
+const voulu=objets[new URLSearchParams(location.search).get('objet')];
+if(voulu)f.elements.subject.value=voulu;
+function controle(c){
+ const e=document.getElementById('err-'+c.name),ok=c.value.trim()!==''&&c.validity.valid;
+ c.setAttribute('aria-invalid',!ok);e.textContent=ok?'':messages[c.name](c);e.hidden=ok;
+ return ok;
+}
+const requis=Object.keys(messages).map(n=>f.elements[n]);
+requis.forEach(c=>c.addEventListener('input',()=>{if(c.getAttribute('aria-invalid')==='true')controle(c)}));
+function dire(ok,texte){bilan.className='ct-msg full '+(ok?'ok':'ko');bilan.textContent=texte;bilan.hidden=false;bilan.focus()}
+f.addEventListener('submit',async ev=>{
+ ev.preventDefault();
+ bilan.hidden=true;
+ const faux=requis.filter(c=>!controle(c));
+ if(faux.length){faux[0].focus();return}
+ const d=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,v.trim()]));
+ if(!d.phone)delete d.phone;
+ const secours=' Écrivez-nous à '+f.dataset.email+'.';
+ btn.disabled=true;btn.textContent='Envoi en cours…';
+ try{
+  const r=await fetch(f.action,{method:'POST',headers:{'content-type':'application/json'},credentials:'omit',body:JSON.stringify(d),signal:AbortSignal.timeout?.(30000)});
+  if(r.ok){f.reset();dire(true,'Merci, votre message est envoyé. Nous vous répondons à '+d.email+'.')}
+  else if(r.status===429)dire(false,'Trop de messages envoyés depuis votre connexion : réessayez dans une heure.'+secours);
+  else if(r.status===400)dire(false,"Le message n'a pas été accepté : vérifiez votre adresse e-mail et votre numéro de téléphone."+secours);
+  else dire(false,"Votre message n'a pas pu être envoyé."+secours);
+ }catch{dire(false,"Votre message n'a pas pu être envoyé : vérifiez votre connexion et réessayez."+secours)}
+ btn.disabled=false;btn.textContent='Envoyer le message';
+});
+}
+"""
+
+
+def page_contact(style, entete, pied, script):
+    e = EDITEUR
+    url = f"{SITE}contact/"
+    titre = "Contact | Yanga Facturation, logiciel de facturation"
+    desc = ("Une question, une démonstration ou un devis pour la formule Business ? Écrivez à l'équipe de "
+            "Yanga Facturation avec le formulaire de contact ou par e-mail.")
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "ContactPage", "@id": url, "url": url, "name": titre, "description": desc, "inLanguage": "fr",
+         "isPartOf": {"@id": SITE + "#site"}, "about": {"@id": SITE + "#org"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": "Contact", "item": url}]},
+    ]}
+    return f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(titre)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="theme-color" content="#0f1b4c">
+<link rel="canonical" href="{url}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Yanga | Facturation">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="Contacter Yanga Facturation">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{SITE}og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}og-image.jpg">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{style.replace('</style>', CSS_PAGE + CSS_CONTACT + '</style>')}
+</head>
+<body>
+
+{entete}
+
+<main>
+<section class="band hero" style="padding-block:clamp(40px,5vw,72px)">
+  <div class="wrap" style="display:block">
+    <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › Contact</nav>
+    <h1>Contactez-nous.</h1>
+    <p class="lead">Une question, une démonstration, un devis pour la formule Business : écrivez-nous, nous vous répondons par e-mail.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap ct">
+    <form class="ct-f" id="ct-form" method="post" action="{APP}/api/v1/site-contact" data-email="{e['contact']}" novalidate>
+      <noscript><p class="ct-msg ko full">Ce formulaire a besoin de JavaScript. Écrivez-nous à {e['contact']}.</p></noscript>
+      <div>
+        <label for="ct-name">Votre nom</label>
+        <input id="ct-name" name="name" type="text" autocomplete="name" maxlength="150" required aria-describedby="err-name">
+        <p class="err" id="err-name" hidden></p>
+      </div>
+      <div>
+        <label for="ct-email">Votre e-mail</label>
+        <input id="ct-email" name="email" type="email" autocomplete="email" maxlength="200" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" aria-describedby="err-email">
+        <p class="err" id="err-email" hidden></p>
+      </div>
+      <div>
+        <label for="ct-phone">Votre téléphone <small>(facultatif)</small></label>
+        <input id="ct-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+      </div>
+      <div>
+        <label for="ct-subject">Objet</label>
+        <select id="ct-subject" name="subject">
+          <option value="question">Question sur le produit</option>
+          <option value="demo">Démonstration</option>
+          <option value="quote">Devis, formule Business</option>
+          <option value="support">Aide sur mon compte</option>
+          <option value="partnership">Partenariat</option>
+        </select>
+      </div>
+      <div class="full">
+        <label for="ct-message">Votre message</label>
+        <textarea id="ct-message" name="message" maxlength="5000" required aria-describedby="err-message"></textarea>
+        <p class="err" id="err-message" hidden></p>
+      </div>
+      <div class="ct-piege" aria-hidden="true"><label for="ct-trap">Ne pas remplir</label><input id="ct-trap" name="trap" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="ct-msg full" id="ct-bilan" role="status" tabindex="-1" hidden></p>
+      <div class="full"><button class="btn pri" type="submit">Envoyer le message</button></div>
+      <p class="rgpd full">Vos coordonnées servent uniquement à vous répondre. <a href="{APP}/confidentialite">Politique de confidentialité</a></p>
+    </form>
+    <div class="ct-a">
+      <div class="fact"><h2 style="font-size:20px">Par e-mail</h2><p><a href="mailto:{e['contact']}">{e['contact']}</a></p></div>
+      <div class="fact"><h2 style="font-size:20px">Déjà client</h2><p>La page Contact de l'application joint votre compte à la demande. <a href="{APP}/contact">Ouvrir l'application</a></p></div>
+      <div class="fact"><h2 style="font-size:20px">Une réponse tout de suite</h2><p>Consultez les <a href="/#faq">questions fréquentes</a> ou les <a href="/guides/">guides par pays</a>.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+{pied}
+
+<script>
+{script}
+{SCRIPT_CONTACT}
 </script>
 </body>
 </html>
@@ -803,6 +987,8 @@ def main():
         (RACINE / "guides" / g["slug"] / "index.html").write_text(typo(guides.page_guide(g, ctx, ops_html)))
     (RACINE / "a-propos").mkdir(exist_ok=True)
     (RACINE / "a-propos" / "index.html").write_text(typo(page_apropos(style, entete, pied, script)))
+    (RACINE / "contact").mkdir(exist_ok=True)
+    (RACINE / "contact" / "index.html").write_text(typo(page_contact(style, entete, pied, script)))
     jour = date.today().isoformat()
     urls = [f"""  <url>
     <loc>{SITE}</loc>
@@ -811,12 +997,12 @@ def main():
     <image:image><image:loc>{SITE}img/app-desktop.webp</image:loc></image:image>
     <image:image><image:loc>{SITE}img/mobile-01-accueil.webp</image:loc></image:image>
   </url>"""] + [f"  <url>\n    <loc>{SITE}logiciel-facturation-{p['slug']}/</loc>\n    <lastmod>{jour}</lastmod>\n  </url>" for p in PAYS] + [f"  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{jour}</lastmod>\n  </url>"
-       for u in ["a-propos/", "guides/"] + [f"guides/{g['slug']}/" for g in guides.GUIDES]]
+       for u in ["a-propos/", "contact/", "guides/"] + [f"guides/{g['slug']}/" for g in guides.GUIDES]]
     (RACINE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(urls) + "\n</urlset>\n")
-    print(f"{len(PAYS)} pages pays, {len(guides.GUIDES)} guides, a-propos, 404.html et sitemap.xml générés")
+    print(f"{len(PAYS)} pages pays, {len(guides.GUIDES)} guides, a-propos, contact, 404.html et sitemap.xml générés")
 
 
 if __name__ == "__main__":
